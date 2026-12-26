@@ -20,8 +20,12 @@ import {
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { useLogout } from "@/features/Auth/hooks/useLogout";
+import { useReceivedContactCount } from "@/features/Contact/hooks/useContacts";
+import { useUnreadMessageCount } from "@/features/Mailbox/hooks/useMailbox";
+import CountBadge from "@/components/layout/CountBadge";
 import { NAV_ITEM_CLASS } from "@/components/layout/navItems";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 
 const UserNav = () => {
   const location = useLocation();
@@ -29,6 +33,9 @@ const UserNav = () => {
   const { logout } = useLogout();
   const { t } = useTranslation("user");
   const [open, setOpen] = useState(false);
+  const { data: unreadMessages = 0 } = useUnreadMessageCount();
+  const { data: receivedContacts = 0 } = useReceivedContactCount();
+  const pending = unreadMessages + receivedContacts;
 
   if (!authUser) return null;
 
@@ -50,14 +57,24 @@ const UserNav = () => {
         <PopoverTrigger asChild>
           <button
             type="button"
-            className={NAV_ITEM_CLASS}
+            className={cn(NAV_ITEM_CLASS, "relative")}
             data-active={isAuthActive}
             aria-haspopup="menu"
             aria-expanded={open}
-            aria-label={t("userNav.menu")}
+            aria-label={
+              pending > 0
+                ? t("userNav.menuPending", { count: pending })
+                : t("userNav.menu")
+            }
           >
             <User className="h-5 w-5" />
             <ChevronDown className="h-4 w-4 hidden md:inline" />
+            {/* Sur mobile, les liens de la barre vers la messagerie et les
+                contacts sont masqués : le menu prend leurs compteurs. */}
+            <CountBadge
+              count={pending}
+              className="absolute -right-1 -top-1 sm:hidden"
+            />
           </button>
         </PopoverTrigger>
         <PopoverContent
@@ -122,18 +139,34 @@ const UserNav = () => {
             <Link
               to="/user/mailbox"
               onClick={() => setOpen(false)}
+              aria-label={
+                unreadMessages > 0
+                  ? t("userNav.mailboxPending", { count: unreadMessages })
+                  : undefined
+              }
               className="flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent transition-colors"
             >
               <MessageSquare className="h-4 w-4" />
               {t("userNav.mailbox")}
+              <CountBadge count={unreadMessages} className="ml-auto" />
             </Link>
             <Link
-              to="/user/contact"
+              to={
+                receivedContacts > 0
+                  ? "/user/contact?tab=received"
+                  : "/user/contact"
+              }
               onClick={() => setOpen(false)}
+              aria-label={
+                receivedContacts > 0
+                  ? t("userNav.contactsPending", { count: receivedContacts })
+                  : undefined
+              }
               className="flex items-center gap-2 px-2 py-1.5 text-sm rounded-sm hover:bg-accent transition-colors"
             >
               <Users className="h-4 w-4" />
               {t("userNav.contacts")}
+              <CountBadge count={receivedContacts} className="ml-auto" />
             </Link>
             <Separator className="my-1" />
             <button

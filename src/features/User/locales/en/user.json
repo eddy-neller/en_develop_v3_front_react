@@ -228,6 +228,11 @@
   },
   "userNav": {
     "menu": "User menu",
+    "menuPending": "User menu, {{count}} pending",
+    "mailboxPending_one": "Mailbox, {{count}} unread message",
+    "mailboxPending_other": "Mailbox, {{count}} unread messages",
+    "contactsPending_one": "Contacts, {{count}} pending request",
+    "contactsPending_other": "Contacts, {{count}} pending requests",
     "dashboard": "Dashboard",
     "profile": "Profile",
     "addresses": "Addresses",

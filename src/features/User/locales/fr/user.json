@@ -224,7 +224,12 @@
     }
   },
   "userNav": {
-    "menuAria": "Menu utilisateur",
+    "menu": "Menu utilisateur",
+    "menuPending": "Menu utilisateur, {{count}} en attente",
+    "mailboxPending_one": "Messagerie, {{count}} message non lu",
+    "mailboxPending_other": "Messagerie, {{count}} messages non lus",
+    "contactsPending_one": "Contacts, {{count}} demande en attente",
+    "contactsPending_other": "Contacts, {{count}} demandes en attente",
     "dashboard": "Tableau de bord",
     "profile": "Profil",
     "addresses": "Adresses",

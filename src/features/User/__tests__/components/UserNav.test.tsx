@@ -15,6 +15,11 @@ vi.mock("@/features/Auth/hooks/useLogout", () => ({
   useLogout: () => ({ logout: logoutSpy }),
 }));
 
+vi.mock("@/features/Contact/lib/api/contacts");
+vi.mock("@/features/Mailbox/lib/api/mailbox");
+import { getReceivedContactCount } from "@/features/Contact/lib/api/contacts";
+import { getReceivedMessageCount } from "@/features/Mailbox/lib/api/mailbox";
+
 describe("UserNav", () => {
   const setup = () => {
     renderComponentQuery(<UserNav />);
@@ -36,6 +41,40 @@ describe("UserNav", () => {
 
     beforeEach(() => {
       mockAuthUser.mockReturnValue(authUser);
+      vi.mocked(getReceivedMessageCount).mockResolvedValue(0);
+      vi.mocked(getReceivedContactCount).mockResolvedValue(0);
+    });
+
+    it("should count what is pending on the button and in the menu", async () => {
+      const user = userEvent.setup();
+      vi.mocked(getReceivedMessageCount).mockResolvedValue(9);
+      vi.mocked(getReceivedContactCount).mockResolvedValue(1);
+      setup();
+
+      await user.click(
+        await screen.findByRole("button", { name: "User menu, 10 pending" })
+      );
+
+      expect(
+        screen.getByRole("link", { name: "Mailbox, 9 unread messages" })
+      ).toHaveAttribute("href", "/user/mailbox");
+      expect(
+        screen.getByRole("link", { name: "Contacts, 1 pending request" })
+      ).toHaveAttribute("href", "/user/contact?tab=received");
+    });
+
+    it("should show no count when nothing is pending", async () => {
+      const user = userEvent.setup();
+      setup();
+
+      await waitFor(() => expect(getReceivedContactCount).toHaveBeenCalled());
+      await user.click(screen.getByRole("button", { name: "User menu" }));
+
+      expect(screen.getByRole("link", { name: "Contacts" })).toHaveAttribute(
+        "href",
+        "/user/contact"
+      );
+      expect(screen.queryByText("0")).not.toBeInTheDocument();
     });
 
     it("renders user dropdown trigger", () => {
