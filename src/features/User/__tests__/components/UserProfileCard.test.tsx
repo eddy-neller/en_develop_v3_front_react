@@ -52,6 +52,9 @@ describe("UserProfileCard", () => {
     expect(screen.getByText("Quote:").parentElement).toHaveTextContent(
       "Quote: Carpe diem"
     );
+    expect(screen.getByText("Forum posts:").parentElement).toHaveTextContent(
+      "Forum posts: 7"
+    );
     expect(screen.getByText("Signature:").parentElement).toHaveTextContent(
       "Signature: Anna, from Lyon"
     );

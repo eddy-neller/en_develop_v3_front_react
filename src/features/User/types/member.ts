@@ -11,6 +11,8 @@ export interface CommunityMember {
   signature: string | null;
   website: string | null;
   userbarUrl: string | null;
+  // Sujets ouverts et réponses.
+  nbForumPost: number;
   createdAt: string;
   updatedAt: string;
 }

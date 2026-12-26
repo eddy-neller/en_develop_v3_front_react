@@ -79,6 +79,12 @@ export default function UserProfileCard({
           <span className="font-semibold">{t("profileCard.logins")}</span>{" "}
           {user.nbLogin}
         </div>
+        {member && (
+          <div>
+            <span className="font-semibold">{t("profileCard.forumPosts")}</span>{" "}
+            {member.nbForumPost}
+          </div>
+        )}
       </div>
       {member &&
         (editing ? (
