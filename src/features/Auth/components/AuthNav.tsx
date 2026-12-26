@@ -79,7 +79,12 @@ export default function AuthNav() {
             aria-controls="authPanel"
             // Sous `md`, le libellé est masqué : il ne reste que l'icône.
             aria-label={t("nav.signInUp")}
-            onClick={(e) => e.preventDefault()}
+            // Le survol a déjà ouvert le panneau à la souris : un clic ne le
+            // referme pas, et l'ouvre au clavier.
+            onClick={(e) => {
+              e.preventDefault();
+              openAuth();
+            }}
           >
             <User className="h-5 w-5" aria-hidden="true" />
             <span className="hidden md:inline">{t("nav.signInUp")}</span>

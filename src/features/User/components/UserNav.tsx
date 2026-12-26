@@ -83,6 +83,14 @@ const UserNav = () => {
           sideOffset={8}
           role="menu"
           aria-label={t("userNav.menu")}
+          // Radix donne le focus au premier bouton, sans compter les liens :
+          // ce serait « Déconnexion », qu'un second Entrée validerait.
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            if (event.currentTarget instanceof HTMLElement) {
+              event.currentTarget.querySelector("a")?.focus();
+            }
+          }}
         >
           <div className="p-1">
             <Link

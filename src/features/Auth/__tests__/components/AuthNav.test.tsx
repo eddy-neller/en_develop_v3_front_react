@@ -52,6 +52,38 @@ describe("AuthNav", () => {
       });
     });
 
+    it("should open the panel with the keyboard and close it with Escape", async () => {
+      const user = userEvent.setup();
+      setup();
+      const trigger = screen.getByRole("button", {
+        name: /sign in \/ sign up/i,
+      });
+
+      await user.tab();
+      expect(trigger).toHaveFocus();
+      await user.keyboard("{Enter}");
+      expect(await screen.findByRole("dialog")).toBeInTheDocument();
+      await user.tab();
+      expect(screen.getByRole("link", { name: /^sign in$/i })).toHaveFocus();
+
+      await user.keyboard("{Escape}");
+      await waitFor(() =>
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+      );
+      expect(trigger).toHaveFocus();
+    });
+
+    it("should keep the panel open when the trigger is clicked", async () => {
+      const user = userEvent.setup();
+      setup();
+
+      await user.click(
+        screen.getByRole("button", { name: /sign in \/ sign up/i })
+      );
+
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+    });
+
     it("shows correct hrefs in the authentication panel", async () => {
       setup();
 

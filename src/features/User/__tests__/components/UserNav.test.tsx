@@ -77,6 +77,19 @@ describe("UserNav", () => {
       expect(screen.queryByText("0")).not.toBeInTheDocument();
     });
 
+    it("should focus the first link when opened with the keyboard", async () => {
+      const user = userEvent.setup();
+      setup();
+
+      await user.tab();
+      await user.keyboard("{Enter}");
+
+      expect(
+        await screen.findByRole("link", { name: "Dashboard" })
+      ).toHaveFocus();
+      expect(logoutSpy).not.toHaveBeenCalled();
+    });
+
     it("renders user dropdown trigger", () => {
       setup();
 
