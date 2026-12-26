@@ -17,7 +17,7 @@ export default function TopicLegend() {
       </li>
       <li className="flex items-center gap-2">
         <Pin
-          className="h-4 w-4 text-amber-600 dark:text-amber-400"
+          className="h-4 w-4 text-amber-700 dark:text-amber-400"
           aria-hidden="true"
         />
         {t("legend.pinned")}

@@ -74,7 +74,7 @@ export default function ForgotPasswordPage() {
                 <span className="text-sm text-muted-foreground">
                   {t("forgot.stats.resetRate")}
                 </span>
-                <span className="bg-green-600 text-white text-xs font-semibold px-2 py-1 rounded-full">
+                <span className="bg-success text-success-foreground text-xs font-semibold px-2 py-1 rounded-full">
                   99.9%
                 </span>
               </div>

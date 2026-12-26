@@ -146,7 +146,7 @@ export default function JukeboxTracklist({
                   </button>
                   <span className="flex items-center gap-2 text-xs text-muted-foreground">
                     {mostPlayed && (
-                      <span className="inline-flex items-center gap-1 font-medium text-amber-600 dark:text-amber-400">
+                      <span className="inline-flex items-center gap-1 font-medium text-amber-700 dark:text-amber-400">
                         <Flame className="size-3" aria-hidden="true" />
                         {t("songs.mostPlayed")}
                       </span>

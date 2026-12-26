@@ -93,7 +93,10 @@ export default function ForgotPasswordSuccessPage() {
                 <span className="text-sm text-muted-foreground">
                   {t("forgot.success.security.level")}
                 </span>
-                <Badge variant="secondary" className="bg-green-600 text-white">
+                <Badge
+                  variant="secondary"
+                  className="bg-success text-success-foreground"
+                >
                   {t("forgot.success.security.badge")}
                 </Badge>
               </div>

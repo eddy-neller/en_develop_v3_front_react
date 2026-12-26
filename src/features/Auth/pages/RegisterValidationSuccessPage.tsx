@@ -182,7 +182,10 @@ export default function RegisterValidationSuccessPage() {
                 {t("activationSuccess.trust.text")}
               </div>
               <div className="flex items-center gap-2">
-                <Badge variant="secondary" className="bg-green-600 text-white">
+                <Badge
+                  variant="secondary"
+                  className="bg-success text-success-foreground"
+                >
                   {t("activationSuccess.trust.badge")}
                 </Badge>
                 <span className="text-sm text-muted-foreground">

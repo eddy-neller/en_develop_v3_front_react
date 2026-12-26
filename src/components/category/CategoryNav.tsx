@@ -85,10 +85,7 @@ export default function CategoryNav({
                 {/* Espaces explicites : sans eux, le nom accessible colle les
                     mots (« Manga53 images »). */}
                 {item.title}{" "}
-                <span
-                  aria-hidden="true"
-                  className="text-xs tabular-nums opacity-60"
-                >
+                <span aria-hidden="true" className="text-xs tabular-nums">
                   {formatNumber(item.count, i18n.language)}
                 </span>{" "}
                 <span className="sr-only">{item.countLabel}</span>

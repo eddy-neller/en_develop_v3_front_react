@@ -60,7 +60,7 @@ export default function TopicRow({
           <div className="min-w-0">
             <p className="flex flex-wrap items-center gap-1">
               {topic.pinned && (
-                <span className="inline-flex items-center gap-1 text-sm font-bold text-amber-600 dark:text-amber-400">
+                <span className="inline-flex items-center gap-1 text-sm font-bold text-amber-700 dark:text-amber-400">
                   <Pin className="h-3.5 w-3.5" aria-hidden="true" />
                   {t("topicCard.pinned")}
                 </span>
