@@ -166,6 +166,10 @@ Sans CI, annuler la pipeline que la MR déclenche (`ci.skip` ne l'empêche pas) 
 .claude/skills/livrer/scripts/cancel-pipelines.sh <branche> refs/merge-requests/<N>/head
 ```
 
+Le script observe GitLab une cinquantaine de secondes et n'a le plus souvent rien à annuler : le
+lancer **en arrière-plan**, ici comme après le merge, et rendre compte de la MR sans l'attendre.
+N'y revenir que s'il sort en code 1.
+
 Sans quota, cette pipeline peut aussi finir d'elle-même en `failed` avant d'être annulée, tous ses
 jobs en `failure_reason: ci_quota_exceeded` : aucun job n'a tourné, la MR reste mergeable. Code 1
 du script avec « lecture impossible » : l'API de GitLab a répondu 429, relancer un peu plus tard.
@@ -210,7 +214,7 @@ qu'afficher l'état : une MR encore `unchecked` partirait sans contrôle. Le scr
 
 | Code | Sens                                       | Suite                                                                                                                                                                                                |
 | ---- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0    | mergée                                     | sans CI : `cancel-pipelines.sh main` ; MR suivante, puis étape 9                                                                                                                                     |
+| 0    | mergée                                     | sans CI : `cancel-pipelines.sh main` en arrière-plan ; MR suivante, puis étape 9                                                                                                                     |
 | 1    | non fusionnable — le script affiche l'état | `need_rebase` : retour à l'étape 5 (rebase, force-push avec `ci.skip`, annuler la pipeline de la MR), puis relancer le script. Autre état (`conflict`, `ci_still_running`…) : s'arrêter et expliquer |
 | 2    | la MR ne porte pas le commit poussé        | s'arrêter : un push est arrivé entre-temps, ou n'est pas parti                                                                                                                                       |
 | 3    | merge refusé ou non confirmé               | montrer la sortie, s'arrêter                                                                                                                                                                         |
