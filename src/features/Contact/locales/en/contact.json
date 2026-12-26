@@ -4,7 +4,8 @@
     "contacts": "Contacts",
     "badge_one": "Contacts: {{count}} pending request",
     "badge_other": "Contacts: {{count}} pending requests",
-    "addContact": "Add as contact"
+    "addContact": "Add as contact",
+    "inContacts": "In your contacts"
   },
   "helmet": {
     "home": { "title": "E.N Develop - Contacts", "description": "Contacts" },

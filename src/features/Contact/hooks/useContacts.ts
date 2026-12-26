@@ -18,6 +18,8 @@ import type {
 import { contactKeys } from "@/lib/utils/queryKeys";
 
 export const CONTACTS_PER_PAGE = 12;
+// Le plus que l'API donne en une page.
+export const MAX_CONTACTS_PER_PAGE = 100;
 // Le compteur de la navigation se relit toutes les 30 s, comme sur en_develop.
 export const CONTACT_COUNT_INTERVAL = 30_000;
 
@@ -49,6 +51,26 @@ export const useContacts = (tab: ContactTab, page: number) => {
     // Le compteur annonce une nouvelle demande : la liste ouverte ensuite doit
     // la montrer.
     staleTime: 0,
+  });
+};
+
+// Le membre fait-il partie des contacts ? L'API ne le dit pas pour un seul
+// membre : on lit la plus grande page. Au-delà, l'envoi d'une demande dit qu'il
+// en fait déjà partie.
+export const useIsContact = (memberId: string) => {
+  const userId = useAuthUser()?.id;
+  const params = { page: 1, itemsPerPage: MAX_CONTACTS_PER_PAGE };
+
+  return useQuery({
+    queryKey: contactKeys.list(userId, "accepted", params),
+    queryFn: ({ signal }) => getContacts(params, signal),
+    enabled: !!userId,
+    select: ({ items }) =>
+      items.some(
+        ({ requester, recipient }) =>
+          requester.userAccountId === memberId ||
+          recipient.userAccountId === memberId
+      ),
   });
 };
 

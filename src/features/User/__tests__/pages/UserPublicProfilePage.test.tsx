@@ -7,6 +7,8 @@ import { makeAxiosError } from "@/lib/utils/tests/axiosHelper";
 import rawMember from "@/features/User/__tests__/fixtures/member.json";
 import rawOtherMember from "@/features/User/__tests__/fixtures/member-other.json";
 import rawAnonymous from "@/features/User/__tests__/fixtures/member-anonymous.json";
+import rawContacts from "@/features/Contact/__tests__/fixtures/contacts.json";
+import type { Contact } from "@/features/Contact/types/contact";
 import type { CommunityMember } from "@/features/User/types/member";
 
 vi.mock("@/features/User/lib/api/member", () => ({
@@ -14,11 +16,18 @@ vi.mock("@/features/User/lib/api/member", () => ({
   getMyMember: vi.fn(),
 }));
 
+vi.mock("@/features/Contact/lib/api/contacts");
+
 import { getMember } from "@/features/User/lib/api/member";
+import {
+  getContacts,
+  getReceivedContactCount,
+} from "@/features/Contact/lib/api/contacts";
 
 const member = rawMember as CommunityMember;
 const anonymous = rawAnonymous as CommunityMember;
 const otherMember = rawOtherMember as CommunityMember;
+const contacts = rawContacts as Contact[];
 
 describe("UserPublicProfilePage", () => {
   let rendered: ReturnType<typeof renderPage> | undefined;
@@ -30,6 +39,12 @@ describe("UserPublicProfilePage", () => {
 
   beforeEach(() => {
     vi.mocked(getMember).mockResolvedValue(member);
+    vi.mocked(getContacts).mockResolvedValue({
+      items: [],
+      totalItems: 0,
+      totalPages: 1,
+    });
+    vi.mocked(getReceivedContactCount).mockResolvedValue(0);
   });
 
   // renderPage garde un QueryClient pour tout le fichier : le profil d'un
@@ -127,6 +142,35 @@ describe("UserPublicProfilePage", () => {
         "href",
         `/user/contact/add?member=${otherMember.userAccountId}`
       );
+    });
+
+    it("should say that the member is already a contact", async () => {
+      signedInAs(member.userAccountId);
+      vi.mocked(getMember).mockResolvedValue(otherMember);
+      vi.mocked(getContacts).mockResolvedValue({
+        items: contacts,
+        totalItems: 2,
+        totalPages: 1,
+      });
+      setup(otherMember.userAccountId);
+
+      expect(
+        await screen.findByRole("link", { name: "In your contacts" })
+      ).toHaveAttribute("href", "/user/contact");
+      expect(
+        screen.queryByRole("link", { name: /add as contact/i })
+      ).not.toBeInTheDocument();
+    });
+
+    it("should still offer to add the member when the contacts cannot be read", async () => {
+      signedInAs(member.userAccountId);
+      vi.mocked(getMember).mockResolvedValue(otherMember);
+      vi.mocked(getContacts).mockRejectedValue(new Error("Failed"));
+      setup(otherMember.userAccountId);
+
+      expect(
+        await screen.findByRole("link", { name: /add as contact/i })
+      ).toBeInTheDocument();
     });
 
     it("should offer to send a message to another member", async () => {
