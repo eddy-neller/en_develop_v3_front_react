@@ -36,7 +36,7 @@
     "retry": "Réessayer"
   },
   "dashboard": {
-    "welcome": "Bienvenue, {{username}} !",
+    "welcome": "Bienvenue, {{username}}\u00a0!",
     "welcomeBack": "Content de vous revoir",
     "fallbackUsername": "Utilisateur",
     "showProfile": "Voir le profil",

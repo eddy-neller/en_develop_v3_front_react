@@ -81,19 +81,22 @@ const HeaderCard = ({ username }: { username: string }) => {
 
   return (
     <Card className="mb-4 rounded-2xl border-0 py-0 shadow-xs">
-      <CardContent className="flex items-center p-6">
-        <div className="mr-4 flex items-center justify-center rounded-full w-14 h-14 bg-blue-100 dark:bg-blue-900">
-          <UserIcon className="text-xl text-blue-600 dark:text-blue-400" />
-        </div>
-        <div className="grow">
-          <h3 className="text-xl font-semibold mb-1">
-            {t("dashboard.welcome", { username })}
-          </h3>
-          <div className="text-muted-foreground">
-            {t("dashboard.welcomeBack")}
+      {/* Sur mobile, les boutons passent sous le message d'accueil. */}
+      <CardContent className="flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center">
+          <div className="mr-3 flex shrink-0 items-center justify-center rounded-full w-14 h-14 bg-blue-100 dark:bg-blue-900">
+            <UserIcon className="text-xl text-blue-600 dark:text-blue-400" />
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-xl font-semibold mb-1">
+              {t("dashboard.welcome", { username })}
+            </h3>
+            <div className="text-muted-foreground">
+              {t("dashboard.welcomeBack")}
+            </div>
           </div>
         </div>
-        <div className="flex flex-wrap justify-end gap-2">
+        <div className="flex flex-wrap gap-2 sm:shrink-0">
           <Button asChild variant="outline" className="gap-2">
             <Link to="/user/profile">
               <Eye className="h-4 w-4" />

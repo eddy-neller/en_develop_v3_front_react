@@ -20,7 +20,7 @@ export default function AuthHero({
     <div className="flex items-center mb-6">
       <div
         className={cn(
-          "rounded-full inline-flex items-center justify-center mr-3 w-10 h-10 text-white [&_svg]:h-5 [&_svg]:w-5",
+          "rounded-full inline-flex shrink-0 items-center justify-center mr-3 w-10 h-10 text-white [&_svg]:h-5 [&_svg]:w-5",
           iconClassName
         )}
       >
