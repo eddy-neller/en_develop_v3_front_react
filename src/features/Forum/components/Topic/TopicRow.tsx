@@ -42,7 +42,7 @@ export default function TopicRow({
             checked={selection.checked}
             onCheckedChange={selection.onToggle}
             aria-label={t("topicCard.select", { title: topic.title })}
-            className="mt-1"
+            className="mt-1 border-muted-foreground"
           />
         </Can>
         <StateIcon

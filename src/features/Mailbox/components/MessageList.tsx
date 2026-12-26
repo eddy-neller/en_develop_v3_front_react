@@ -199,7 +199,7 @@ export default function MessageList() {
                     aria-label={t("list.table.select", {
                       subject: message.subject,
                     })}
-                    className="row-span-2 md:row-span-1"
+                    className="row-span-2 border-muted-foreground md:row-span-1"
                   />
                   <span className="truncate text-sm">
                     {memberName(message.sender, t)}
