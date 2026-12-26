@@ -288,7 +288,7 @@ utilisateur, et le Forum en dernier.
       (`?page=last`) sur l'ancre du message. Gardé d'en_develop : seuls les
       modérateurs suppriment une réponse, bien que l'API le permette à son
       auteur ; le message initial ne se supprime pas (on supprime le sujet).
-      Non porté dans cette étape : la partie Forum de l'accueil (carrousel).
+      Abandonnée le 2026-12-26 : la partie Forum de l'accueil (carrousel).
 - [x] Accueil et navigation : barre sombre et logo E.N Develop, menu
       « Modules », accueil repris d'en_develop (présentation, carte Boutique).
       Le site s'appelle E.N Develop, la boutique en est une section.
@@ -304,5 +304,4 @@ utilisateur, et le Forum en dernier.
    aux helpers d'ici.
 6. Entrée ajoutée à `MODULE_NAV_ITEMS` (`components/layout/navItems.ts`) : le
    module apparaît dans le menu « Modules ». L'accueil n'a pas de carte par
-   module ; News et Forum y ajoutent leur propre partie (dernières actualités ;
-   carrousel, avec ses images converties en WebP).
+   module : seules les dernières actualités y ont leur partie.
