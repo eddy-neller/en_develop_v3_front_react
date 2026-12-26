@@ -75,7 +75,8 @@
     "volume": "Volume",
     "mute": "Couper le son",
     "unmute": "Remettre le son",
-    "close": "Fermer le lecteur"
+    "close": "Fermer le lecteur",
+    "unplayable": "Impossible de lire « {{title}} »."
   },
   "pagination": {
     "previous": "Précédent",

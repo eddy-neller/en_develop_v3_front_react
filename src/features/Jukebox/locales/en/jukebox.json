@@ -75,7 +75,8 @@
     "volume": "Volume",
     "mute": "Mute",
     "unmute": "Unmute",
-    "close": "Close the player"
+    "close": "Close the player",
+    "unplayable": "“{{title}}” cannot be played."
   },
   "pagination": {
     "previous": "Previous",

@@ -1,4 +1,5 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
+import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
 import {
   act,
   fireEvent,
@@ -176,6 +177,54 @@ describe("JukeboxPlayerBar", () => {
       screen.queryByRole("region", { name: "Player" })
     ).not.toBeInTheDocument();
   });
+
+  describe("unplayable songs", () => {
+    it("should name the song and go on with the next one", async () => {
+      const { container } = await setup();
+
+      fireEvent.error(audio(container));
+
+      expect(toast.error).toHaveBeenCalledWith(
+        "“Blue Lantern - Night Walk” cannot be played."
+      );
+      expect(bar()).toHaveTextContent("Quiet Harbour");
+    });
+
+    it("should stop on the last song", async () => {
+      const { container } = await setup(2);
+
+      fireEvent.error(audio(container));
+
+      expect(toast.error).toHaveBeenCalledTimes(1);
+      expect(bar()).toHaveTextContent("Late Train");
+      expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument();
+    });
+
+    it("should stop after three failures in a row", async () => {
+      const { container, user } = await setup();
+      // En boucle, la file ne finit jamais.
+      await user.click(screen.getByRole("button", { name: /^Repeat/ }));
+
+      for (let i = 0; i < 3; i++) fireEvent.error(audio(container));
+
+      expect(toast.error).toHaveBeenCalledTimes(3);
+      expect(bar()).toHaveTextContent("Late Train");
+      expect(screen.getByRole("button", { name: "Play" })).toBeInTheDocument();
+    });
+
+    it("should count the failures again once a song plays", async () => {
+      const { container, user } = await setup();
+      await user.click(screen.getByRole("button", { name: /^Repeat/ }));
+
+      fireEvent.error(audio(container));
+      fireEvent.error(audio(container));
+      fireEvent.playing(audio(container));
+      fireEvent.error(audio(container));
+
+      expect(bar()).toHaveTextContent("Blue Lantern - Night Walk");
+    });
+  });
+
   describe("shuffle", () => {
     // Le tirage truqué ne déborde pas sur les tests suivants.
     afterEach(() => vi.restoreAllMocks());

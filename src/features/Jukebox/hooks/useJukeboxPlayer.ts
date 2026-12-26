@@ -1,5 +1,6 @@
 import { useRef, useState, type SyntheticEvent } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { useSongListen } from "@/features/Jukebox/hooks/useJukebox";
 import { useMediaSession } from "@/features/Jukebox/hooks/useMediaSession";
 import type { JukeboxSong } from "@/features/Jukebox/types/jukebox";
@@ -23,6 +24,10 @@ import { resolveStaticUrl } from "@/lib/utils/url";
 // Au-delà, « précédent » revient au début du morceau en cours.
 const RESTART_AFTER_SECONDS = 3;
 
+// Morceaux illisibles d'affilée avant d'arrêter : le réseau est sans doute
+// coupé, inutile de parcourir toute la file.
+const MAX_FAILURES = 3;
+
 // Ensemble : le mode aléatoire décide de l'ordre de la file.
 interface Playback {
   readonly queue: PlayQueue | null;
@@ -40,6 +45,8 @@ export const useJukeboxPlayer = () => {
   // chargées quand un morceau joue.
   const { t } = useTranslation("jukebox", { useSuspense: false });
   const audioRef = useRef<HTMLAudioElement>(null);
+  // Morceaux illisibles depuis le dernier qui a joué.
+  const failuresRef = useRef(0);
   const [playback, setPlayback] = useState<Playback>({
     queue: null,
     shuffle: false,
@@ -115,6 +122,7 @@ export const useJukeboxPlayer = () => {
     const order = shuffle
       ? shuffledOrder(songs.length, index)
       : listOrder(songs.length);
+    failuresRef.current = 0;
     setQueue(createQueue(songs, index, source, order));
   };
 
@@ -231,7 +239,26 @@ export const useJukeboxPlayer = () => {
         songListen.mutate(song.id);
       }
     },
+    onPlaying: () => {
+      failuresRef.current = 0;
+    },
     onPause: () => setPlaying(false),
+    // Fichier absent ou illisible : on le dit, et la musique continue.
+    onError: () => {
+      if (!song || !queue) return;
+      toast.error(t("player.unplayable", { title: song.title }));
+      failuresRef.current += 1;
+
+      if (
+        following !== null &&
+        following !== queue.position &&
+        failuresRef.current < MAX_FAILURES
+      ) {
+        goTo(following);
+      } else {
+        setPlaying(false);
+      }
+    },
     onTimeUpdate: (event: AudioEvent) =>
       setCurrentTime(event.currentTarget.currentTime),
     onDurationChange: (event: AudioEvent) => {
