@@ -286,6 +286,71 @@ describe("JukeboxPage", () => {
       expect(player()).toHaveTextContent("Track 31");
     });
 
+    describe("title link", () => {
+      const scrollIntoView = vi.fn();
+
+      beforeEach(() => {
+        // jsdom ne défile pas.
+        Element.prototype.scrollIntoView = scrollIntoView;
+        vi.mocked(getCategorySongs).mockResolvedValue(
+          longList.map((song) => ({ ...song, categoryId: category.id }))
+        );
+      });
+
+      afterEach(() => {
+        Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+      });
+
+      const title = () => within(player()).getByRole("link");
+      const row = (name: string) =>
+        screen.getByRole("button", { name }).closest("li");
+
+      it("should open the page of the playing song and scroll to it", async () => {
+        const user = userEvent.setup();
+        const { router } = setup(`/jukebox?cat=${category.id}`);
+        await user.click(
+          await screen.findByRole("button", { name: "Play Track 30" })
+        );
+        fireEvent.ended(audio());
+        expect(
+          screen.queryByRole("button", { name: "Play Track 31" })
+        ).not.toBeInTheDocument();
+
+        await user.click(title());
+
+        await screen.findByRole("button", { name: "Play Track 31" });
+        expect(scrollIntoView.mock.contexts).toEqual([row("Play Track 31")]);
+
+        // De nouveau : le visiteur a pu défiler ailleurs.
+        await user.click(title());
+        await waitFor(() => expect(scrollIntoView).toHaveBeenCalledTimes(2));
+
+        // La pagination reprend la main.
+        await user.click(screen.getAllByRole("link", { name: "Page 1" })[0]);
+        expect(
+          await screen.findByRole("button", { name: "Play Track 1" })
+        ).toBeInTheDocument();
+        expect(router.state.location.hash).toBe("");
+      });
+
+      it("should come back to the song from another category", async () => {
+        const user = userEvent.setup();
+        setup(`/jukebox?cat=${category.id}&page=2`);
+        await user.click(
+          await screen.findByRole("button", { name: "Play Track 32" })
+        );
+        await user.click(within(pills()).getByRole("link", { name: /^Rock/ }));
+        await screen.findByRole("heading", { level: 2, name: "Rock" });
+
+        await user.click(title());
+
+        await screen.findByRole("heading", { level: 2, name: "Jazz" });
+        await waitFor(() =>
+          expect(scrollIntoView.mock.contexts).toContain(row("Play Track 32"))
+        );
+      });
+    });
+
     it("should play the song clicked on another page", async () => {
       vi.mocked(getCategorySongs).mockResolvedValue(longList);
       const user = userEvent.setup();

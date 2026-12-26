@@ -8,11 +8,13 @@ import {
   X,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
 import RepeatButton from "@/features/Jukebox/components/RepeatButton";
 import ShuffleButton from "@/features/Jukebox/components/ShuffleButton";
 import Vinyl from "@/features/Jukebox/components/Vinyl";
 import type { JukeboxPlayer } from "@/features/Jukebox/hooks/useJukeboxPlayer";
+import { songLink } from "@/features/Jukebox/utils/songLink";
 import { formatDuration } from "@/lib/utils/helper";
 import { cn } from "@/lib/utils";
 
@@ -109,7 +111,14 @@ export default function JukeboxPlayerBar({ player }: JukeboxPlayerBarProps) {
               {t("player.nowPlaying")}
             </p>
             <p className="truncate font-semibold text-foreground">
-              {song.title}
+              <Link
+                to={songLink(song)}
+                aria-label={t("player.locate", { title: song.title })}
+                title={t("player.locate", { title: song.title })}
+                className="rounded-sm hover:underline focus-visible:underline"
+              >
+                {song.title}
+              </Link>
             </p>
             {player.source && (
               <p className="truncate text-xs text-muted-foreground">

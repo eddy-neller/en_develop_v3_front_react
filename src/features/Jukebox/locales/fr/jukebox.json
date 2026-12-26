@@ -60,6 +60,7 @@
   "player": {
     "label": "Lecteur",
     "nowPlaying": "En cours de lecture",
+    "locate": "Voir {{title}} dans la liste",
     "play": "Lecture",
     "pause": "Pause",
     "previous": "Précédent",

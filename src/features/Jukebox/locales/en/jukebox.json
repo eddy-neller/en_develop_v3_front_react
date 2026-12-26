@@ -60,6 +60,7 @@
   "player": {
     "label": "Player",
     "nowPlaying": "Now playing",
+    "locate": "Show {{title}} in the list",
     "play": "Play",
     "pause": "Pause",
     "previous": "Previous",

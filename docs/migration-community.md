@@ -184,7 +184,9 @@ utilisateur, et le Forum en dernier.
       relire la liste, qui se retrierait et pourrait arrêter le morceau en
       cours. Depuis le 2026-12-26, la catégorie est chargée en entier
       (`/jukebox/categories/{id}/songs`, non paginée) et découpée par le front :
-      la lecture, la suite et l'aléatoire portent sur tous ses morceaux. Le back expose `hasChildren` dans la liste des catégories
+      la lecture, la suite et l'aléatoire portent sur tous ses morceaux.
+      Le titre du lecteur mène au morceau dans sa liste (`#song-<id>`), à la
+      page où il se trouve. Le back expose `hasChildren` dans la liste des catégories
       (`service_community`, branche `feat/jukebox-list-fields`). Cache commun à
       tous les lecteurs. Le dépôt et la gestion des morceaux se font dans
       l'admin, pas ici.

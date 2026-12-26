@@ -1,4 +1,5 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
+import "@/lib/utils/tests/mocks/mockRouterHelper";
 import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
 import {
   act,
@@ -67,6 +68,19 @@ describe("JukeboxPlayerBar", () => {
     expect(
       screen.queryByRole("region", { name: "Player" })
     ).not.toBeInTheDocument();
+  });
+
+  it("should link the title to the song in its list", async () => {
+    await setup(1);
+
+    expect(
+      within(bar()).getByRole("link", {
+        name: "Show Quiet Harbour in the list",
+      })
+    ).toHaveAttribute(
+      "href",
+      `/jukebox?cat=${songs[1].categoryId}#song-${songs[1].id}`
+    );
   });
 
   it("should load the song and show it with its list", async () => {

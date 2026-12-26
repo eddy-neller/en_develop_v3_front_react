@@ -4,6 +4,7 @@ import Paginate from "@/components/Paginate";
 import Equalizer from "@/features/Jukebox/components/Equalizer";
 import { SONGS_PER_PAGE } from "@/features/Jukebox/hooks/useJukebox";
 import type { JukeboxSong } from "@/features/Jukebox/types/jukebox";
+import { songAnchor } from "@/features/Jukebox/utils/songLink";
 import {
   formatDuration,
   formatFileSize,
@@ -105,6 +106,7 @@ export default function JukeboxTracklist({
             return (
               <li
                 key={song.id}
+                id={songAnchor(song.id)}
                 aria-current={current ? "true" : undefined}
                 className={cn(
                   ROW_GRID,

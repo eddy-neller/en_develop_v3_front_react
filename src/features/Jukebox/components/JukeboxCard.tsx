@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { ArrowDownWideNarrow } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import LastPageRedirect from "@/components/LastPageRedirect";
 import CategorySection from "@/components/category/CategorySection";
@@ -13,6 +15,7 @@ import {
   useSongs,
 } from "@/features/Jukebox/hooks/useJukebox";
 import type { JukeboxSong } from "@/features/Jukebox/types/jukebox";
+import { songAnchor } from "@/features/Jukebox/utils/songLink";
 import { isPastLastPage } from "@/lib/utils/pageParam";
 
 interface JukeboxCardProps {
@@ -40,7 +43,7 @@ interface JukeboxCardProps {
 // la lecture, la suite et le mode aléatoire dépassent la page affichée.
 export default function JukeboxCard({
   categoryId,
-  page,
+  page: requestedPage,
   onPageChange,
   currentSongId,
   playing,
@@ -52,6 +55,21 @@ export default function JukeboxCard({
   const { t } = useTranslation("jukebox");
   const category = useCategory(categoryId);
   const songs = useSongs(categoryId);
+  const { hash, key } = useLocation();
+  // Morceau visé par l'URL (`#song-<id>`), depuis le titre du lecteur.
+  const linkedIndex =
+    songs.data?.findIndex((song) => hash === `#${songAnchor(song.id)}`) ?? -1;
+  const isLinkedSongReady = linkedIndex >= 0 && category.isSuccess;
+
+  // `key` change à chaque clic : cliquer de nouveau sur le titre y ramène.
+  // Au centre : le haut et le bas de l'écran sont pris par l'en-tête et le
+  // lecteur.
+  useEffect(() => {
+    if (!isLinkedSongReady) return;
+    document
+      .getElementById(hash.slice(1))
+      ?.scrollIntoView?.({ block: "center" });
+  }, [hash, key, isLinkedSongReady]);
 
   if (category.isPending || songs.isPending) return <JukeboxSkeleton />;
   if (category.isError || songs.isError) {
@@ -60,6 +78,10 @@ export default function JukeboxCard({
 
   const allSongs = songs.data;
   const totalPages = Math.ceil(allSongs.length / SONGS_PER_PAGE);
+  const page =
+    linkedIndex >= 0
+      ? Math.floor(linkedIndex / SONGS_PER_PAGE) + 1
+      : requestedPage;
 
   if (isPastLastPage(page, totalPages)) {
     return (
