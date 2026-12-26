@@ -4,7 +4,7 @@
 #   check-module.sh <module> --out <dossier>
 #   check-module.sh liste
 # Code de sortie : 0 si les tests et la visite passent, 1 sinon, 2 si l'usage est
-# incorrect ou si le port de la visite sert un autre dossier.
+# incorrect, si le port sert un autre dossier ou si le serveur ne démarre pas.
 set -uo pipefail
 
 # module | dossier du front | dossier des textes | namespaces (tous si vide) | routes | back | v2
@@ -48,7 +48,12 @@ IFS=$'\t' read -r _ dir locales namespaces routes back v2 < <(
 
 root=$(git rev-parse --show-toplevel) && cd "$root" || exit 2
 mkdir -p "$3/captures" && out=$(cd "$3" && pwd)
-port="${E2E_PORT:-4300}"
+# Celui du serveur déjà lancé dans ce dossier : Vite en refuse un deuxième.
+running=$(node --input-type=module -e "
+  import { runningServerPort } from './e2e/support/devServer.ts';
+  console.log(runningServerPort() ?? 4300);")
+export E2E_PORT="${E2E_PORT:-$running}"
+port="$E2E_PORT"
 skill="$root/.claude/skills/check-module"
 
 # Un serveur déjà lancé peut servir un autre dossier (worktree) : la visite
@@ -67,6 +72,10 @@ else
   trap 'kill "$server" 2>/dev/null' EXIT
   for _ in $(seq 60); do
     ss -ltnH "sport = :$port" | grep -q . && break
+    if ! kill -0 "$server" 2>/dev/null; then
+      echo "Le serveur ne démarre pas : $out/serveur.log" >&2
+      exit 2
+    fi
     sleep 0.5
   done
 fi

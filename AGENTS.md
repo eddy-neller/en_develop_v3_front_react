@@ -1148,7 +1148,8 @@ assertions across files.
 
 ## End-to-end Tests (Playwright)
 
-`e2e/` drives a real Chromium against the Vite dev server (port 4300) and the
+`e2e/` drives a real Chromium against the Vite dev server (the one already
+running in this folder, else port 4300) and the
 running `back_php` stack. It covers what jsdom and mocked APIs cannot: the
 auth session in a real browser, several tabs, real API and gateway answers.
 How to run, debug and write them: `e2e/README.md`.

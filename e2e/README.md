@@ -62,17 +62,13 @@ sans elle. Un id du chemin est lu dans l'API par `pages/ids.ts`.
 
 ## Le serveur
 
-Le serveur Vite est lancé sur le port 4300 (`E2E_PORT`) et réutilisé s'il
-tourne déjà.
+Un serveur déjà lancé dans ce dossier (`npm run dev`, sur 4100) est réutilisé :
+Vite en refuse un deuxième pour le même dossier. Sinon, il est lancé sur le port 4300. `E2E_PORT=4310 npm run e2e` impose un port.
 
 **La commande reste muette environ 2 minutes au départ (WSL)** : Playwright
 cherche d'abord un serveur déjà lancé, et la connexion au port fermé peut
 rester en attente au lieu d'être refusée. Lancer le serveur avant, dans un
-autre terminal, évite cette attente :
-
-```bash
-npx vite --port 4300 --strictPort
-```
+autre terminal (`npm run dev`), évite cette attente.
 
 ## Organisation
 

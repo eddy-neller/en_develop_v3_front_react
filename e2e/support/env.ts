@@ -1,11 +1,19 @@
 import { existsSync } from "node:fs";
+import { runningServerPort } from "./devServer";
+
+// Avant la lecture du fichier : un port donné sur la ligne de commande prime.
+const requestedPort = process.env.E2E_PORT;
 
 // Comptes de test et réglages locaux, hors dépôt (modèle : .env.e2e.dist).
 // Lu ici et non dans la config : les tests tournent dans des processus
 // (workers) qui rechargent ce module.
 if (existsSync(".env.e2e")) process.loadEnvFile(".env.e2e");
 
-export const PORT = Number(process.env.E2E_PORT ?? 4300);
+export const PORT = Number(
+  requestedPort ?? runningServerPort() ?? process.env.E2E_PORT ?? 4300
+);
+// Les workers héritent de l'environnement : même port partout.
+process.env.E2E_PORT = String(PORT);
 export const BASE_URL = `http://localhost:${PORT}`;
 
 export type Role = "member" | "moderator";

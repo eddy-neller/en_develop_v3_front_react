@@ -51,7 +51,7 @@ Règles pour ne rien abîmer :
 - préférer une réponse simulée à une vraie écriture. Sinon, noter l'état avant, le remettre après
   par l'API, et vérifier qu'il est revenu ;
 - le navigateur de `/browse` est commun à toutes les sessions : vérifier le port dans le script
-  même (`location.port === "4300" && …`), et retirer le jeton du stockage à la fin.
+  même (`location.port === "<port de la visite>" && …`), et retirer le jeton du stockage à la fin.
 
 ## 4. Comparer avec le back
 

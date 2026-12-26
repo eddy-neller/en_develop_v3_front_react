@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { test as setup, expect } from "@playwright/test";
 import { isRecord } from "@/lib/utils/typeGuards";
-import { STORAGE_STATE, type Role } from "./support/env";
+import { BASE_URL, STORAGE_STATE, type Role } from "./support/env";
 import { AUTH_KEY, storedAuthKeys, submitLoginForm } from "./support/fixtures";
 
 type StorageState = Awaited<
@@ -28,9 +28,10 @@ const isStillValid = (path: string): boolean => {
   if (!existsSync(path)) return false;
   try {
     const state = JSON.parse(readFileSync(path, "utf8")) as StorageState;
+    // Le navigateur range la session par adresse, port compris.
     const token = state.origins
-      .flatMap((origin) => origin.localStorage)
-      .find((item) => item.name === AUTH_KEY)?.value;
+      .find(({ origin }) => origin === BASE_URL)
+      ?.localStorage.find((item) => item.name === AUTH_KEY)?.value;
     const payload: unknown = JSON.parse(
       Buffer.from(token?.split(".")[1] ?? "", "base64url").toString()
     );

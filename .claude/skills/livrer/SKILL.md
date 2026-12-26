@@ -76,7 +76,8 @@ npm run e2e:pages 2>&1 | tail -30  # changement visible seulement, commits compr
 - **Visite des pages** (`e2e:pages`, une trentaine de secondes, après `test:ci`) : dès que la livraison
   touche ce qui se voit (`src/**/*.tsx`, `src/index.css`, un fichier de textes, une route), même si
   tout est déjà committé, car le hook ne la lance pas. Elle est verte sur `main` : un défaut signalé vient donc
-  de la livraison. Le port 4300 doit servir le dossier livré, pas celui d'un autre worktree
+  de la livraison. Elle passe par le serveur déjà lancé dans le dossier, sinon par le port
+  4300 : il ne doit pas être pris par un autre worktree
   (`E2E_PORT=4310` sinon). Pile `back_php` arrêtée : ne pas bloquer la livraison, le dire et
   l'écrire dans la MR.
 - Prettier : seulement les fichiers de la livraison (`git diff --name-only origin/main...HEAD`
