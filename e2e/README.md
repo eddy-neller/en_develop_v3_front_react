@@ -39,15 +39,16 @@ npm run e2e:report                            # détail et captures de la derni�
 Elle ouvre chaque page de `src/routes.tsx` en venant d'une autre, en visiteur,
 membre ou modérateur, et relève tous ses défauts avant de passer à la suivante :
 
-| Contrôle      | Ce qui est vérifié                                               |
-| ------------- | ---------------------------------------------------------------- |
-| titre         | le titre d'onglet change ; un seul `h1`                          |
-| fil d'Ariane  | celui de la page, pas de la précédente                           |
-| largeur       | rien ne dépasse à 320, 375, 768 et 1280 px, en français          |
-| textes        | ni clé de traduction, ni `{{variable}}`, dans les deux langues   |
-| accessibilité | règles WCAG 2.2 AA d'axe, en thème clair et sombre               |
-| formulaire    | envoyé vide, il répond avec nos messages, pas ceux du navigateur |
-| erreurs       | ni erreur dans la console, ni réponse 4xx / 5xx                  |
+| Contrôle       | Ce qui est vérifié                                               |
+| -------------- | ---------------------------------------------------------------- |
+| titre          | le titre d'onglet change ; un seul `h1`                          |
+| fil d'Ariane   | celui de la page, pas de la précédente                           |
+| largeur        | rien ne dépasse à 320, 375, 768 et 1280 px, en français          |
+| textes         | ni clé de traduction, ni `{{variable}}`, dans les deux langues   |
+| accessibilité  | règles WCAG 2.2 AA d'axe, en thème clair et sombre               |
+| formulaire     | envoyé vide, il répond avec nos messages, pas ceux du navigateur |
+| erreurs        | ni erreur dans la console, ni réponse 4xx / 5xx                  |
+| menus (à part) | Entrée ouvre, le focus arrive au bon endroit, Échap ferme        |
 
 Elle n'écrit rien : toute requête autre que `GET` reçoit un 204 simulé. Une page
 sans défaut n'est pas forcément juste : la visite ne lit ni le sens d'un texte,
