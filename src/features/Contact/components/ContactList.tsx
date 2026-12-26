@@ -6,7 +6,7 @@ import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import LastPageRedirect from "@/components/LastPageRedirect";
 import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import ContactCard, {
   type ContactAction,
@@ -160,7 +160,8 @@ export default function ContactList() {
           </TabsTrigger>
         ))}
       </TabsList>
-      {renderContent()}
+      {/* Un seul panneau, relié à l'onglet choisi. */}
+      <TabsContent value={tab}>{renderContent()}</TabsContent>
     </Tabs>
   );
 }

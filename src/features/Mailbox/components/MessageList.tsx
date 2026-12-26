@@ -11,7 +11,7 @@ import ModerationActions, {
 import Paginate from "@/components/Paginate";
 import Spinner from "@/components/Spinner";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   useMailboxMessages,
   useModerateMessages,
@@ -243,7 +243,8 @@ export default function MessageList() {
           </TabsTrigger>
         ))}
       </TabsList>
-      {renderContent()}
+      {/* Un seul panneau, relié à l'onglet choisi. */}
+      <TabsContent value={tab}>{renderContent()}</TabsContent>
     </Tabs>
   );
 }
