@@ -76,6 +76,21 @@ Existing features: `Auth`, `User`, `Shop`, `ContactForm` (the public
 member's address book (`/user/contact`). Tests mirror source ownership in
 `__tests__` folders or `*.test.ts(x)` files under `src`.
 
+Backend service behind each feature, also readable in the URLs its `lib/api/`
+calls:
+
+| Service (`back_php/`) | API prefixes | Features |
+|---|---|---|
+| `service_identity` | `/auth`, `/users` | `Auth`, `User` |
+| `service_shop` | `/shop` | `Shop` |
+| `service_community` | `/community` | `ContactForm` and the community modules |
+| `service_notification` | none | none |
+
+This table is for finding the right service, not for sorting folders:
+`src/features/` stays flat, one folder per feature. The gateway hides how the
+backend is split, so moving a module to another service must not move front
+code.
+
 ## Path Alias
 
 `@/` → `src/`. Wired in `tsconfig.app.json` (`paths`), `vite.config.ts`, and
