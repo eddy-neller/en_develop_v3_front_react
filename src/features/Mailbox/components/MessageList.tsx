@@ -225,7 +225,11 @@ export default function MessageList() {
 
   return (
     <Tabs value={tab} onValueChange={handleTabChange} className="gap-6">
-      <TabsList aria-label={t("list.tabs.label")} className="mx-auto flex-wrap">
+      {/* Hauteur libre : sur mobile, les onglets passent sur deux lignes. */}
+      <TabsList
+        aria-label={t("list.tabs.label")}
+        className="mx-auto flex-wrap group-data-[orientation=horizontal]/tabs:h-auto"
+      >
         {TABS.map(({ value, icon: Icon }) => (
           <TabsTrigger key={value} value={value}>
             <Icon aria-hidden="true" />
