@@ -68,7 +68,9 @@ export default function EditPasswordForm() {
   return (
     <Card className="w-full max-w-2xl mx-auto">
       <CardHeader>
-        <CardTitle>{t("breadcrumb.editPassword")}</CardTitle>
+        <CardTitle>
+          <h1>{t("breadcrumb.editPassword")}</h1>
+        </CardTitle>
       </CardHeader>
       <CardContent>
         <p className="text-muted-foreground mb-6">

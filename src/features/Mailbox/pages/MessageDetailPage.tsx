@@ -180,7 +180,11 @@ export default function MessageDetailPage() {
 
       <PageShell>
         <NewMessageLink />
-        <MessageDetailCard message={message} actions={actions} />
+        <MessageDetailCard
+          message={message}
+          actions={actions}
+          headingLevel="h1"
+        />
       </PageShell>
     </>
   );

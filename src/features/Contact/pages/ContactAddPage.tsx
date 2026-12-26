@@ -10,7 +10,7 @@ import LoadingButton from "@/components/LoadingButton";
 import Spinner from "@/components/Spinner";
 import PageShell from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import ContactMemberPicker from "@/features/Contact/components/ContactMemberPicker";
 import { useAddContact } from "@/features/Contact/hooks/useContacts";
@@ -110,6 +110,11 @@ export default function ContactAddPage() {
 
       <PageShell>
         <Card className="mx-auto max-w-xl">
+          <CardHeader>
+            <CardTitle className="text-center text-xl">
+              <h1>{t("breadcrumb.add")}</h1>
+            </CardTitle>
+          </CardHeader>
           <CardContent className="flex flex-col gap-6">
             {renderContent()}
             <Button asChild variant="link" className="self-center">

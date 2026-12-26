@@ -15,12 +15,16 @@ interface MessageDetailCardProps {
     Partial<Pick<ReceivedMessage, "state">>;
   // Répondre, archiver… ; absents de l'aperçu.
   readonly actions?: ReactNode;
+  // Titre de la page sur le message ouvert ; l'aperçu est sous celui du
+  // formulaire.
+  readonly headingLevel?: "h1" | "h2";
 }
 
 // Un message tel que le lit son destinataire, et son aperçu avant l'envoi.
 export default function MessageDetailCard({
   message,
   actions,
+  headingLevel: Heading = "h2",
 }: MessageDetailCardProps) {
   const { t, i18n } = useTranslation("mailbox");
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
@@ -31,7 +35,9 @@ export default function MessageDetailCard({
   return (
     <Card className="mx-auto w-full max-w-4xl">
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
-        <CardTitle className="wrap-break-word">{message.subject}</CardTitle>
+        <CardTitle className="wrap-break-word">
+          <Heading>{message.subject}</Heading>
+        </CardTitle>
         {actions}
       </CardHeader>
       <CardContent className="flex flex-col gap-4">

@@ -61,7 +61,7 @@ const RoleSection = ({
           >
             {icon}
           </div>
-          <h5 className="text-lg font-semibold mb-0">{title}</h5>
+          <h2 className="text-lg font-semibold mb-0">{title}</h2>
         </div>
         {children}
       </div>
@@ -88,9 +88,9 @@ const HeaderCard = ({ username }: { username: string }) => {
             <UserIcon className="text-xl text-blue-600 dark:text-blue-400" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-xl font-semibold mb-1">
+            <h1 className="text-xl font-semibold mb-1">
               {t("dashboard.welcome", { username })}
-            </h3>
+            </h1>
             <div className="text-muted-foreground">
               {t("dashboard.welcomeBack")}
             </div>

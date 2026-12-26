@@ -24,7 +24,7 @@ export default function ProfileCardFrame({
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-2">
         <CardTitle className="flex items-center gap-2">
           <UserIcon className="h-5 w-5" />
-          <span>{username}</span>
+          <h1>{username}</h1>
         </CardTitle>
         {action}
       </CardHeader>

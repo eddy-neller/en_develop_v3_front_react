@@ -19,7 +19,7 @@ describe("AuthStatusHero", () => {
     setup("success");
 
     expect(
-      screen.getByRole("heading", { level: 3, name: "Account activated" })
+      screen.getByRole("heading", { level: 1, name: "Account activated" })
     ).toBeInTheDocument();
     expect(screen.getByText("You can now sign in.")).toBeInTheDocument();
   });
