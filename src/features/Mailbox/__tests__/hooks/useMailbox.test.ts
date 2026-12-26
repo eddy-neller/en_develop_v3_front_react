@@ -264,6 +264,42 @@ describe("mailbox mutations", () => {
     expect(client.getQueryState(deletedKey)?.isInvalidated).toBe(false);
   });
 
+  it.each([
+    [
+      "change",
+      changeReceivedMessageState,
+      () => {
+        const { mutate } = useChangeMessageState();
+        return () => mutate({ id: message.id, state: "archived" });
+      },
+    ],
+    [
+      "batch",
+      moderateReceivedMessages,
+      () => {
+        const { mutate } = useModerateMessages();
+        return () => mutate({ state: "read", messages: ["a"] });
+      },
+    ],
+    [
+      "deletion",
+      deleteReceivedMessage,
+      () => {
+        const { mutate } = useDeleteMessage();
+        return () => mutate(message.id);
+      },
+    ],
+  ])(
+    "should read the mailbox again after a refused %s",
+    async (_name, request, useAction) => {
+      vi.mocked(request).mockRejectedValueOnce(new Error("Gone"));
+      const { result, queryClient } = renderHookTest({ useHook: useAction });
+      const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+      result.current();
+      await waitFor(() => expectMailboxRefresh(invalidate));
+    }
+  );
+
   it("should send a message", async () => {
     vi.mocked(sendMessage).mockResolvedValueOnce(sent);
     const { result, queryClient } = renderHookTest({

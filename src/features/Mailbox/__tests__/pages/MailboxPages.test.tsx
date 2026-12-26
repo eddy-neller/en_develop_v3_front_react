@@ -224,6 +224,54 @@ describe("Mailbox pages", () => {
       expect(toast.success).toHaveBeenCalledWith("2 messages updated.");
     });
 
+    it("should drop a message deleted elsewhere after a refused action", async () => {
+      const user = userEvent.setup();
+      vi.mocked(moderateReceivedMessages).mockRejectedValueOnce(
+        makeAxiosError(404, "Not Found", {})
+      );
+      setup("/user/mailbox");
+      await screen.findByRole("list", { name: "Inbox" });
+      await user.click(screen.getByRole("checkbox", { name: /forum rules/i }));
+      await user.click(
+        screen.getByRole("checkbox", { name: /release notes/i })
+      );
+      vi.mocked(getReceivedMessages).mockResolvedValue({
+        items: inbox.filter((item) => item.id !== inbox[2].id),
+        totalItems: 3,
+        totalPages: 1,
+      });
+      await user.click(screen.getByRole("button", { name: /actions/i }));
+      await user.click(
+        await screen.findByRole("menuitem", { name: "Archive the selection" })
+      );
+      await answerConfirm(
+        user,
+        "Archive the 2 selected messages?",
+        "Archive the selection"
+      );
+      await waitFor(() =>
+        expect(screen.queryByText("Forum rules")).not.toBeInTheDocument()
+      );
+      await waitFor(() => expect(toast.error).toHaveBeenCalled());
+
+      // La sélection ne garde que le message encore là.
+      await user.click(screen.getByRole("button", { name: /actions/i }));
+      await user.click(
+        await screen.findByRole("menuitem", { name: "Archive the selection" })
+      );
+      await answerConfirm(
+        user,
+        "Archive the selected message?",
+        "Archive the selection"
+      );
+      await waitFor(() =>
+        expect(moderateReceivedMessages).toHaveBeenLastCalledWith({
+          state: "archived",
+          messages: [inbox[0].id],
+        })
+      );
+    });
+
     it("should leave the selection untouched when the confirmation is declined", async () => {
       const user = userEvent.setup();
       setup("/user/mailbox");
@@ -381,6 +429,22 @@ describe("Mailbox pages", () => {
       await waitFor(() =>
         expect(toast.success).toHaveBeenCalledWith("Message archived.")
       );
+    });
+
+    it("should stop showing a message deleted elsewhere", async () => {
+      const user = userEvent.setup();
+      setup(`/user/mailbox/${message.id}`);
+      const archive = await screen.findByRole("button", { name: "Archive" });
+      await waitFor(() => expect(archive).toBeEnabled());
+      const gone = makeAxiosError(404, "Not Found", {});
+      vi.mocked(changeReceivedMessageState).mockRejectedValue(gone);
+      vi.mocked(getReceivedMessage).mockRejectedValue(gone);
+      await user.click(archive);
+      await answerConfirm(user, "Archive this message?", "Archive");
+      expect(
+        await screen.findByText("Error while loading the message.")
+      ).toBeInTheDocument();
+      await waitFor(() => expect(toast.error).toHaveBeenCalled());
     });
 
     it("should delete a message of the trash for good", async () => {

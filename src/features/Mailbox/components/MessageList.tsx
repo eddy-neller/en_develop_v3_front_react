@@ -54,13 +54,18 @@ export default function MessageList() {
   const { items, totalPages, isPending, isFetching, isError } =
     useMailboxMessages(tab, page);
   const moderateMutation = useModerateMessages();
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [checkedIds, setCheckedIds] = useState<string[]>([]);
+  // Un message coché puis disparu de la liste relue ne compte plus : invisible,
+  // il ferait refuser toute la sélection.
+  const selectedIds = checkedIds.filter((id) =>
+    items.some((message) => message.id === id)
+  );
   // La sélection ne vaut que pour la page affichée.
   const listKey = `${tab}-${page}`;
   const [selectionKey, setSelectionKey] = useState(listKey);
   if (selectionKey !== listKey) {
     setSelectionKey(listKey);
-    setSelectedIds([]);
+    setCheckedIds([]);
   }
 
   const archive: ModerationAction<MessageState> = {
@@ -89,7 +94,7 @@ export default function MessageList() {
         ];
 
   const handleAction = async (state: MessageState) => {
-    const messages = [...selectedIds];
+    const messages = selectedIds;
     // Hors de la boîte de réception, « read » remet la sélection dans la boîte.
     const confirmKey = tab !== "inbox" && state === "read" ? "restore" : state;
     const confirmed = await confirm({
@@ -105,7 +110,7 @@ export default function MessageList() {
           toast.success(
             t("list.toast.moderateSuccess", { count: messages.length })
           );
-          setSelectedIds([]);
+          setCheckedIds([]);
         },
         onError: () => toast.error(t("list.toast.moderateError")),
       }
@@ -113,7 +118,7 @@ export default function MessageList() {
   };
 
   const toggle = (id: string) =>
-    setSelectedIds((prev) =>
+    setCheckedIds((prev) =>
       prev.includes(id) ? prev.filter((other) => other !== id) : [...prev, id]
     );
 
@@ -161,7 +166,7 @@ export default function MessageList() {
         <ModerationActions
           ids={items.map((message) => message.id)}
           selectedIds={selectedIds}
-          onSelectedIdsChange={setSelectedIds}
+          onSelectedIdsChange={setCheckedIds}
           actions={actions}
           onAction={handleAction}
           isBusy={moderateMutation.isPending}

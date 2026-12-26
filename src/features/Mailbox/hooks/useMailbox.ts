@@ -85,7 +85,8 @@ export const useUnreadMessageCount = () => {
 };
 
 // Un message qui change d'état change les onglets et le compteur : on relit
-// toute la messagerie du membre connecté.
+// toute la messagerie du membre connecté. Après un refus aussi (`onSettled`) :
+// le message a pu être supprimé entre-temps, et ne doit pas rester affiché.
 const useInvalidateMailbox = () => {
   const queryClient = useQueryClient();
   const userId = useAuthUser()?.id;
@@ -100,7 +101,7 @@ export const useChangeMessageState = () => {
   return useMutation({
     mutationFn: ({ id, state }: { id: string; state: MessageState }) =>
       changeReceivedMessageState(id, { state }),
-    onSuccess: invalidate,
+    onSettled: invalidate,
   });
 };
 
@@ -110,16 +111,18 @@ export const useModerateMessages = () => {
   return useMutation({
     mutationFn: (payload: ReceivedMessageModerationPayload) =>
       moderateReceivedMessages(payload),
-    onSuccess: invalidate,
+    onSettled: invalidate,
   });
 };
 
 export const useDeleteMessage = () => {
   const queryClient = useQueryClient();
   const userId = useAuthUser()?.id;
+  const invalidate = useInvalidateMailbox();
 
   return useMutation({
     mutationFn: (id: string) => deleteReceivedMessage(id),
+    onError: invalidate,
     // Le message n'existe plus : relire sa page, encore ouverte, ne donnerait
     // que des 404, et la redirection attendrait la fin de leurs essais.
     onSuccess: (_data, id) => {
