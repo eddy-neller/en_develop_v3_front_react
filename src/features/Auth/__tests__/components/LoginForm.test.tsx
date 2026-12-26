@@ -61,6 +61,12 @@ describe("LoginForm", () => {
   });
 
   describe("validation", () => {
+    it("should leave the validation messages to the form, not the browser", () => {
+      const { container } = setup();
+
+      expect(container.querySelector("form")).toHaveAttribute("novalidate");
+    });
+
     it("should show validation errors on empty form submission", async () => {
       setup();
 

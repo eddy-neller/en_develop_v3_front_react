@@ -111,7 +111,7 @@
     "p4": "Last point, if the image contains content that may be deemed offensive or inappropriate for visitors, the administrator reserves the right to remove the userbar."
   },
   "avatarPage": {
-    "p1": "An avatar is a small image used to help visitors recognize you easily. It must be square, with a standard size of 96x96 pixels and a maximum file size of 200 KB.",
+    "p1": "An avatar is a small image used to help visitors recognize you easily. Preferably choose a square image, from 96 to 512 pixels wide and 2 MB at most.",
     "p2": "Last point, if the image contains content that may be deemed offensive or inappropriate for visitors, the administrator reserves the right to remove the avatar."
   },
   "forms": {
@@ -217,9 +217,9 @@
     "avatar": {
       "label": "Image file",
       "required": "Please select an image file",
-      "size": "File size must be less than 2MB",
-      "type": "Only jpg and png files are allowed",
-      "hint": "(jpg/png, 512x512px max, 2MB max)",
+      "size": "The file must not exceed 2 MB",
+      "type": "Only jpg, png and webp files are allowed",
+      "hint": "(jpg, png or webp, from 96x96 to 512x512 px, 2 MB max)",
       "submit": {
         "label": "Update avatar",
         "busy": "Uploading..."

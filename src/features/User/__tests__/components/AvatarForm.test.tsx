@@ -67,7 +67,7 @@ describe("AvatarForm", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(/file size must be less than 2mb/i)
+        screen.getByText(/the file must not exceed 2 mb/i)
       ).toBeInTheDocument();
     });
   });
@@ -92,7 +92,7 @@ describe("AvatarForm", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(/only jpg and png files are allowed/i)
+        screen.getByText(/only jpg, png and webp files are allowed/i)
       ).toBeInTheDocument();
     });
   });

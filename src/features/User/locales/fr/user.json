@@ -105,7 +105,7 @@
     "p4": "Dernier point, si l'image contient un contenu pouvant être jugé offensant ou inapproprié pour les visiteurs, l'administrateur se réserve le droit de supprimer l'userbar."
   },
   "avatarPage": {
-    "p1": "Un avatar est une petite image qui aide les visiteurs à vous reconnaître facilement. Il doit être carré, d'une taille standard de 96x96 pixels et d'un poids maximum de 200 KB.",
+    "p1": "Un avatar est une petite image qui aide les visiteurs à vous reconnaître facilement. Choisissez de préférence une image carrée, de 96 à 512 pixels de côté et de 2 Mo au maximum.",
     "p2": "Dernier point, si l'image contient un contenu pouvant être jugé offensant ou inapproprié pour les visiteurs, l'administrateur se réserve le droit de supprimer l'avatar."
   },
   "forms": {
@@ -214,9 +214,9 @@
     "avatar": {
       "label": "Fichier image",
       "required": "Veuillez sélectionner un fichier image",
-      "size": "La taille du fichier doit être inférieure à 2MB",
-      "type": "Seuls les fichiers jpg et png sont autorisés",
-      "hint": "(jpg/png, 512x512px max, 2MB max)",
+      "size": "Le fichier ne doit pas dépasser 2 Mo",
+      "type": "Seuls les fichiers jpg, png et webp sont autorisés",
+      "hint": "(jpg, png ou webp, de 96x96 à 512x512 px, 2 Mo max)",
       "submit": {
         "label": "Mettre à jour l'avatar",
         "busy": "Upload en cours..."
