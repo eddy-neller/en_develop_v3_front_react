@@ -69,9 +69,16 @@ indexés, la suite complète ne tourne qu'ici.
 npm run lint 2>&1 | tail -20
 npm run test:ci 2>&1 | tail -20   # pretest:ci = typecheck
 npx prettier --check <fichiers modifiés .ts .tsx .js .json .css .scss .md>
+npm run e2e:pages 2>&1 | tail -30  # changement visible seulement, commits compris
 ```
 
 - `test:ci` prend environ 1 min : timeout 10 min.
+- **Visite des pages** (`e2e:pages`, une trentaine de secondes, après `test:ci`) : dès que la livraison
+  touche ce qui se voit (`src/**/*.tsx`, `src/index.css`, un fichier de textes, une route), même si
+  tout est déjà committé, car le hook ne la lance pas. Elle est verte sur `main` : un défaut signalé vient donc
+  de la livraison. Le port 4300 doit servir le dossier livré, pas celui d'un autre worktree
+  (`E2E_PORT=4310` sinon). Pile `back_php` arrêtée : ne pas bloquer la livraison, le dire et
+  l'écrire dans la MR.
 - Prettier : seulement les fichiers de la livraison (`git diff --name-only origin/main...HEAD`
   plus l'arbre de travail). Un fichier déjà non conforme sur `main` n'est pas reformaté en entier :
   le signaler, sans élargir le diff.
@@ -142,7 +149,7 @@ glab mr create --source-branch <branche> --target-branch main --remove-source-br
 Comportement livré, routes et features touchées.
 
 ## Tests
-Commandes lancées et leurs résultats (lint, test:ci, prettier, build), vérification dans le
+Commandes lancées et leurs résultats (lint, test:ci, prettier, e2e:pages, build), vérification dans le
 navigateur s'il y en a eu.
 
 ## Captures
