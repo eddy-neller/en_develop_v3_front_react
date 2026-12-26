@@ -163,6 +163,7 @@ export default function AddressForm({
                   <Input
                     id="name"
                     placeholder={t("form.fields.name.placeholder")}
+                    aria-invalid={!!errors.name}
                     {...register("name")}
                   />
                   <FieldError
@@ -179,6 +180,7 @@ export default function AddressForm({
                   <Input
                     id="company"
                     placeholder={t("form.fields.company.placeholder")}
+                    aria-invalid={!!errors.company}
                     {...register("company")}
                   />
                   <FieldError
@@ -195,6 +197,7 @@ export default function AddressForm({
                   <Input
                     id="firstname"
                     placeholder={t("form.fields.firstname.placeholder")}
+                    aria-invalid={!!errors.firstname}
                     {...register("firstname")}
                   />
                   <FieldError
@@ -211,6 +214,7 @@ export default function AddressForm({
                   <Input
                     id="lastname"
                     placeholder={t("form.fields.lastname.placeholder")}
+                    aria-invalid={!!errors.lastname}
                     {...register("lastname")}
                   />
                   <FieldError
@@ -228,6 +232,7 @@ export default function AddressForm({
                 <Input
                   id="address"
                   placeholder={t("form.fields.address.placeholder")}
+                  aria-invalid={!!errors.address}
                   {...register("address")}
                 />
                 <FieldError
@@ -245,6 +250,7 @@ export default function AddressForm({
                   <Input
                     id="zip"
                     placeholder={t("form.fields.zip.placeholder")}
+                    aria-invalid={!!errors.zip}
                     {...register("zip")}
                   />
                   <FieldError errors={errors.zip ? [errors.zip] : undefined} />
@@ -259,6 +265,7 @@ export default function AddressForm({
                   <Input
                     id="city"
                     placeholder={t("form.fields.city.placeholder")}
+                    aria-invalid={!!errors.city}
                     {...register("city")}
                   />
                   <FieldError
@@ -275,6 +282,7 @@ export default function AddressForm({
                   <Input
                     id="country"
                     placeholder={t("form.fields.country.placeholder")}
+                    aria-invalid={!!errors.country}
                     {...register("country")}
                   />
                   <FieldError
@@ -292,6 +300,7 @@ export default function AddressForm({
                 <Input
                   id="phone"
                   placeholder={t("form.fields.phone.placeholder")}
+                  aria-invalid={!!errors.phone}
                   {...register("phone")}
                 />
                 <FieldError
