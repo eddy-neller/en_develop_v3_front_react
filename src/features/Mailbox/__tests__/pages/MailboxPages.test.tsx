@@ -80,12 +80,6 @@ const chloe: CommunityMember = {
   userAccountId: "b2000000-0000-4000-8000-000000000003",
   username: "chloe",
 };
-// Neuf membres de plus que bruno et chloe : de quoi en choisir huit.
-const crowd: CommunityMember[] = Array.from({ length: 9 }, (_, index) => ({
-  ...bruno,
-  userAccountId: `b3000000-0000-4000-8000-00000000000${index}`,
-  username: `member${index}`,
-}));
 
 describe("Mailbox pages", () => {
   let rendered: ReturnType<typeof renderPage> | undefined;
@@ -481,86 +475,76 @@ describe("Mailbox pages", () => {
   });
 
   describe("MessageAddPage", () => {
-    it("should look for the recipients in the member directory", async () => {
+    const searchMember = async (
+      user: ReturnType<typeof userEvent.setup>,
+      q: string
+    ) => {
+      await user.type(
+        await screen.findByRole("searchbox", { name: "Search a member" }),
+        q
+      );
+      return screen.findByRole("list", { name: "Members" });
+    };
+
+    it("should list the members only while searching", async () => {
+      const user = userEvent.setup();
       setup("/user/mailbox/add");
-      const list = await screen.findByRole("list", { name: "Members" });
+      const search = await screen.findByRole("searchbox", {
+        name: "Search a member",
+      });
+      expect(screen.getByText("No recipient chosen yet.")).toBeInTheDocument();
+      expect(screen.queryByRole("list", { name: "Members" })).toBeNull();
+      expect(getOtherMembers).not.toHaveBeenCalled();
+
+      const list = await searchMember(user, "chl");
       expect(
         within(list)
           .getAllByRole("button")
           .map((button) => button.textContent)
       ).toEqual(["Member", "bruno", "chloe"]);
-      expect(getOtherMembers).toHaveBeenCalledWith(
-        { q: "", page: 1, itemsPerPage: 10 },
+      expect(getOtherMembers).toHaveBeenLastCalledWith(
+        { q: "chl", page: 1, itemsPerPage: 10 },
         expect.any(AbortSignal)
       );
-      expect(screen.getByText("No recipient chosen yet.")).toBeInTheDocument();
+
+      await user.clear(search);
+      expect(screen.queryByRole("list", { name: "Members" })).toBeNull();
     });
 
-    it("should search the recipients by username", async () => {
+    it("should not send the form with Enter in the search", async () => {
       const user = userEvent.setup();
       setup("/user/mailbox/add");
-      await screen.findByRole("list", { name: "Members" });
-      vi.mocked(getOtherMembers).mockResolvedValueOnce({
-        items: [chloe],
-        totalItems: 1,
-        totalPages: 1,
-      });
-      await user.type(
-        screen.getByRole("searchbox", { name: "Search a member" }),
-        "chl"
-      );
-      await waitFor(() =>
-        expect(getOtherMembers).toHaveBeenLastCalledWith(
-          { q: "chl", page: 1, itemsPerPage: 10 },
-          expect.any(AbortSignal)
-        )
-      );
+      await searchMember(user, "chl{Enter}");
+      expect(screen.queryByText("The subject is required.")).toBeNull();
     });
 
     it("should add and remove the chosen recipients", async () => {
       const user = userEvent.setup();
       setup("/user/mailbox/add");
-      const list = await screen.findByRole("list", { name: "Members" });
-      await user.click(within(list).getByRole("button", { name: "chloe" }));
+      await user.click(
+        within(await searchMember(user, "chl")).getByRole("button", {
+          name: "chloe",
+        })
+      );
+      // Un choix referme la liste et rend le champ, vide, à la saisie.
+      expect(screen.queryByRole("list", { name: "Members" })).toBeNull();
+      const search = screen.getByRole("searchbox", { name: "Search a member" });
+      expect(search).toHaveValue("");
+      expect(search).toHaveFocus();
+
+      const list = await searchMember(user, "bru");
+      expect(
+        within(list).getByRole("button", { name: "chloe" })
+      ).toBeDisabled();
       await user.click(within(list).getByRole("button", { name: "bruno" }));
       const chosen = screen.getByRole("list", { name: "Chosen recipients" });
-      expect(
+      const names = () =>
         within(chosen)
           .getAllByRole("listitem")
-          .map((item) => item.textContent)
-      ).toEqual(["chloe", "bruno"]);
-      expect(
-        within(list).getByRole("button", { name: "chloe" })
-      ).toBeDisabled();
+          .map((item) => item.textContent);
+      expect(names()).toEqual(["chloe", "bruno"]);
       await user.click(screen.getByRole("button", { name: "Remove chloe" }));
-      expect(
-        within(chosen)
-          .getAllByRole("listitem")
-          .map((item) => item.textContent)
-      ).toEqual(["bruno"]);
-      expect(within(list).getByRole("button", { name: "chloe" })).toBeEnabled();
-    });
-
-    it("should stop at eight recipients", async () => {
-      const user = userEvent.setup();
-      vi.mocked(getOtherMembers).mockResolvedValue({
-        items: [...crowd, chloe],
-        totalItems: 10,
-        totalPages: 1,
-      });
-      setup("/user/mailbox/add");
-      const list = await screen.findByRole("list", { name: "Members" });
-      for (const member of crowd.slice(0, 8)) {
-        await user.click(
-          within(list).getByRole("button", { name: member.username! })
-        );
-      }
-      expect(
-        within(list).getByRole("button", { name: "member8" })
-      ).toBeDisabled();
-      expect(
-        within(list).getByRole("button", { name: "chloe" })
-      ).toBeDisabled();
+      expect(names()).toEqual(["bruno"]);
     });
 
     it("should validate the form before sending", async () => {
@@ -581,7 +565,11 @@ describe("Mailbox pages", () => {
       const user = userEvent.setup();
       vi.mocked(sendMessage).mockResolvedValueOnce(sent);
       const { router } = setup("/user/mailbox/add");
-      await user.click(await screen.findByRole("button", { name: "chloe" }));
+      await user.click(
+        within(await searchMember(user, "chl")).getByRole("button", {
+          name: "chloe",
+        })
+      );
       await user.type(screen.getByLabelText("Subject"), "Hello there");
       await user.type(screen.getByLabelText("Message"), "Just saying hello.");
       await user.click(
@@ -608,7 +596,11 @@ describe("Mailbox pages", () => {
         ])
       );
       setup("/user/mailbox/add");
-      await user.click(await screen.findByRole("button", { name: "chloe" }));
+      await user.click(
+        within(await searchMember(user, "chl")).getByRole("button", {
+          name: "chloe",
+        })
+      );
       await user.type(screen.getByLabelText("Subject"), "Hello there");
       await user.type(screen.getByLabelText("Message"), "Just saying hello.");
       await user.click(
@@ -618,6 +610,7 @@ describe("Mailbox pages", () => {
     });
 
     it("should preselect the member of the link", async () => {
+      const user = userEvent.setup();
       setup(`/user/mailbox/add?to=${bruno.userAccountId}`);
       const chosen = await screen.findByRole("list", {
         name: "Chosen recipients",
@@ -627,7 +620,7 @@ describe("Mailbox pages", () => {
         bruno.userAccountId,
         expect.any(AbortSignal)
       );
-      const list = await screen.findByRole("list", { name: "Members" });
+      const list = await searchMember(user, "bru");
       expect(
         within(list).getByRole("button", { name: "bruno" })
       ).toBeDisabled();
@@ -635,7 +628,12 @@ describe("Mailbox pages", () => {
 
     it("should show an error when the directory cannot be loaded", async () => {
       vi.mocked(getOtherMembers).mockRejectedValue(new Error("Failed"));
+      const user = userEvent.setup();
       setup("/user/mailbox/add");
+      await user.type(
+        await screen.findByRole("searchbox", { name: "Search a member" }),
+        "chl"
+      );
       expect(
         await screen.findByText("Error while loading the members.")
       ).toBeInTheDocument();

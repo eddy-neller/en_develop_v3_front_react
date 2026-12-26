@@ -257,7 +257,8 @@ utilisateur, et le Forum en dernier.
       (`/user/mailbox/add?to=<id>`). Cache isolé par compte (`mailboxKeys`),
       purgé à la déconnexion.
       Les destinataires se cherchent dans l'annuaire, avec le sélecteur de
-      Contact, à la place de la liste déroulante d'en_develop : chacun s'ajoute
+      Contact, à la place de la liste déroulante d'en_develop (ici les membres
+      n'apparaissent que pendant une recherche) : chacun s'ajoute
       à la liste des destinataires choisis, d'où il se retire, jusqu'à 8 (la
       borne du back, 10 sur en_develop) ; le membre du lien est déjà choisi.
       Différence imposée par le back : sujet limité à 80 caractères (100 sur
