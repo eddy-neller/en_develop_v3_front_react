@@ -86,7 +86,7 @@ export default function Header() {
         />
         <Link
           to="/"
-          className="mr-4 flex shrink-0 items-center gap-3 rounded-xl focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="mr-1 flex shrink-0 items-center gap-3 rounded-xl sm:mr-4 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           <img src={logo} alt={BRAND} className="h-10 w-auto" />
           <span
