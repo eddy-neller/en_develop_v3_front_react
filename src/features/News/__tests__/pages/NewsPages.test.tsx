@@ -187,7 +187,18 @@ describe("News pages", () => {
   });
 
   describe("CommentAddEditPage", () => {
-    it("should add a comment and go back to the article", async () => {
+    const scrollIntoView = vi.fn();
+
+    beforeEach(() => {
+      // jsdom ne défile pas.
+      Element.prototype.scrollIntoView = scrollIntoView;
+    });
+
+    afterEach(() => {
+      Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    });
+
+    it("should add a comment and scroll to it on the last page", async () => {
       const user = userEvent.setup();
       vi.mocked(addComment).mockResolvedValueOnce(comment);
       setup(`/news/${article.id}/add`, "UserMember");
@@ -209,6 +220,13 @@ describe("News pages", () => {
       expect(within(dialog).getByText("Carpe diem")).toBeInTheDocument();
       await user.keyboard("{Escape}");
 
+      // L'article relu compte le nouveau commentaire, seul sur la page 2.
+      vi.mocked(getArticle).mockResolvedValue({ ...article, nbComment: 7 });
+      vi.mocked(getComments).mockResolvedValue({
+        items: [comment],
+        totalItems: 7,
+        totalPages: 2,
+      });
       await user.click(screen.getByRole("button", { name: "Add" }));
       await waitFor(() =>
         expect(addComment).toHaveBeenCalledWith({
@@ -219,6 +237,12 @@ describe("News pages", () => {
       expect(
         await screen.findByRole("heading", { level: 1, name: article.title })
       ).toBeInTheDocument();
+      await waitFor(() =>
+        expect(scrollIntoView.mock.contexts).toEqual([
+          document.getElementById(`comment-${comment.id}`),
+        ])
+      );
+      expect(vi.mocked(getComments).mock.lastCall?.[0].page).toBe(2);
     });
 
     it("should still open the form when the profile cannot be read", async () => {

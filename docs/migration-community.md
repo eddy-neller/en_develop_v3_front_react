@@ -213,7 +213,8 @@ utilisateur, et le Forum en dernier.
       6 (`?page=`), et détail avec ses commentaires, du plus ancien au plus
       récent, paginés par 6 (`?page=`) ; « N commentaires » mène à
       `#comments`. Un membre ajoute un commentaire avec aperçu, le corrige et
-      le supprime ; un modérateur corrige et supprime tous les commentaires
+      le supprime (après un ajout ou une correction, retour au commentaire, sur
+      sa page) ; un modérateur corrige et supprime tous les commentaires
       (`NEWS_COMMENT`, condition sur `member.userAccountId`). L'auteur d'un
       commentaire n'a ni avatar ni rôle, que service_community ne connaît pas :
       ses initiales, sa citation, sa signature et sa userbar ; son pseudo, comme

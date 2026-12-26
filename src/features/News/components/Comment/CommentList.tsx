@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
+import { useLocation, useSearchParams } from "react-router";
 import { toast } from "sonner";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import LastPageRedirect from "@/components/LastPageRedirect";
@@ -8,30 +9,48 @@ import Spinner from "@/components/Spinner";
 import CommentActions from "@/features/News/components/Comment/CommentActions";
 import CommentCard from "@/features/News/components/Comment/CommentCard";
 import {
+  COMMENTS_PER_PAGE,
   useComments,
   useDeleteComment,
 } from "@/features/News/hooks/useComments";
 import type { NewsComment } from "@/features/News/types/news";
 import {
   isPastLastPage,
-  readPageParam,
+  readPageParamOrLast,
   setPageParam,
 } from "@/lib/utils/pageParam";
 import { useConfirm } from "@/contexts/ConfirmContext";
 
 interface CommentListProps {
   readonly articleId: string;
+  // Commentaires de l'article, toutes pages comprises.
+  readonly nbComment: number;
 }
 
 // Commentaires d'un article, du plus ancien au plus récent ; la page vit dans
-// l'URL (`?page=2`).
-export default function CommentList({ articleId }: CommentListProps) {
+// l'URL (`?page=2`, ou `?page=last` après un ajout).
+export default function CommentList({
+  articleId,
+  nbComment,
+}: CommentListProps) {
   const { t } = useTranslation("news-comment");
   const confirm = useConfirm();
   const [searchParams, setSearchParams] = useSearchParams();
-  const page = readPageParam(searchParams);
+  const { hash } = useLocation();
+  const page = readPageParamOrLast(searchParams, nbComment, COMMENTS_PER_PAGE);
   const { data, isPending, isFetching, isError } = useComments(articleId, page);
   const deleteMutation = useDeleteComment();
+  const isTargetShown =
+    data?.items.some(({ id }) => hash === `#comment-${id}`) ?? false;
+
+  // Un ajout ou une correction ramène au commentaire (#comment-<id>). Attendre
+  // qu'il soit là : la page peut d'abord sortir du cache sans lui.
+  useEffect(() => {
+    if (!isTargetShown) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView?.({
+      behavior: "smooth",
+    });
+  }, [hash, isTargetShown]);
 
   const handleDelete = async (comment: NewsComment) => {
     const confirmed = await confirm({
@@ -81,7 +100,9 @@ export default function CommentList({ articleId }: CommentListProps) {
   return (
     <div className="space-y-6">
       {pagination}
-      <div className="overflow-hidden rounded-xl border bg-card">
+      {/* `overflow-clip` et non `overflow-hidden`, qui ignorerait le
+          `scroll-mt-24` des ancres (voir PostList). */}
+      <div className="overflow-clip rounded-xl border bg-card">
         <div
           aria-hidden="true"
           className="hidden border-b px-4 py-3 font-bold md:grid md:grid-cols-[10rem_1fr] md:gap-4"
@@ -93,11 +114,13 @@ export default function CommentList({ articleId }: CommentListProps) {
           {data.items.map((comment, index) => (
             <li key={comment.id}>
               <CommentCard
+                id={`comment-${comment.id}`}
                 comment={comment}
                 isStriped={index % 2 === 0}
                 actions={
                   <CommentActions
                     comment={comment}
+                    page={page}
                     onDelete={handleDelete}
                     isDeleting={
                       deleteMutation.isPending &&

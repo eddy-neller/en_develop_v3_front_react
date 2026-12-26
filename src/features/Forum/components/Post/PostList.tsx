@@ -14,10 +14,9 @@ import {
   usePosts,
 } from "@/features/Forum/hooks/useForum";
 import type { ForumPost, ForumTopic } from "@/features/Forum/types/forum";
-import { lastPage } from "@/features/Forum/utils/categoryTree";
 import {
   isPastLastPage,
-  readPageParam,
+  readPageParamOrLast,
   setPageParam,
 } from "@/lib/utils/pageParam";
 import { useConfirm } from "@/contexts/ConfirmContext";
@@ -33,10 +32,7 @@ export default function PostList({ topic }: PostListProps) {
   const confirm = useConfirm();
   const { hash } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
-  const page =
-    searchParams.get("page") === "last"
-      ? lastPage(topic.nbPost, POSTS_PER_PAGE)
-      : readPageParam(searchParams);
+  const page = readPageParamOrLast(searchParams, topic.nbPost, POSTS_PER_PAGE);
   const { data, isPending, isFetching, isError } = usePosts(topic.id, page);
   const deleteMutation = useDeletePost();
   const isLoaded = data !== undefined;

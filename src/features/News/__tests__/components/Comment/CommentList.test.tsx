@@ -23,7 +23,7 @@ const [ownComment] = comments;
 describe("CommentList", () => {
   const setup = (userType?: UserType) =>
     renderComponentAbility(
-      <CommentList articleId={ownComment.articleId} />,
+      <CommentList articleId={ownComment.articleId} nbComment={2} />,
       userType
     );
 

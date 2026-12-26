@@ -36,6 +36,7 @@ import type {
   NewsCommentAuthor,
 } from "@/features/News/types/news";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
+import { pageSearch } from "@/lib/utils/pageParam";
 
 interface CommentFormProps {
   readonly articleId: string;
@@ -43,12 +44,15 @@ interface CommentFormProps {
   readonly author: NewsCommentAuthor | null;
   // Présent pour corriger un commentaire, absent pour en ajouter un.
   readonly comment?: NewsComment;
+  // La page de l'article où s'affiche le commentaire corrigé ; 1 par défaut.
+  readonly page?: number;
 }
 
 export default function CommentForm({
   articleId,
   author,
   comment,
+  page = 1,
 }: CommentFormProps) {
   const { t } = useTranslation("news-comment");
   const navigate = useNavigate();
@@ -68,9 +72,13 @@ export default function CommentForm({
   });
   const content = useWatch({ control, name: "content" });
 
-  const handleSuccess = () => {
+  // Une correction ramène au commentaire, sur sa page ; un nouveau est le
+  // dernier de l'article.
+  const handleSuccess = (saved: NewsComment) => {
     toast.success(isEditing ? t("toast.updateSuccess") : t("toast.addSuccess"));
-    navigate(`/news/${articleId}`);
+    navigate(
+      `/news/${articleId}${isEditing ? pageSearch(page) : "?page=last"}#comment-${saved.id}`
+    );
   };
   const handleError = (error: Error) =>
     handleAxiosError(

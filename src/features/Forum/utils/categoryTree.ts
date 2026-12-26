@@ -24,10 +24,6 @@ export const findCategory = (
   return undefined;
 };
 
-// Page d'un sujet qui montre son dernier message.
-export const lastPage = (nbPost: number, perPage: number): number =>
-  Math.max(1, Math.ceil(nbPost / perPage));
-
 export interface ForumCrumb {
   key: string;
   title: string;

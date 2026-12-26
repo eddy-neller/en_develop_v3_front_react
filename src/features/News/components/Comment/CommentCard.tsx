@@ -11,6 +11,8 @@ import { resolveStaticUrl } from "@/lib/utils/url";
 import { cn } from "@/lib/utils";
 
 interface CommentCardProps {
+  // Ancre du commentaire dans la page ; absente de l'aperçu.
+  readonly id?: string;
   readonly comment: Pick<
     NewsComment,
     "content" | "member" | "createdAt" | "updatedAt"
@@ -23,6 +25,7 @@ interface CommentCardProps {
 // Un commentaire et son auteur, en deux colonnes comme sur en_develop. Le
 // service ne connaît ni l'avatar ni les rôles : l'avatar montre les initiales.
 export default function CommentCard({
+  id,
   comment,
   actions,
   isStriped = false,
@@ -39,8 +42,9 @@ export default function CommentCard({
 
   return (
     <div
+      id={id}
       className={cn(
-        "grid gap-4 border-b px-4 py-4 md:grid-cols-[10rem_1fr]",
+        "grid scroll-mt-24 gap-4 border-b px-4 py-4 md:grid-cols-[10rem_1fr]",
         isStriped && "bg-muted/50"
       )}
     >

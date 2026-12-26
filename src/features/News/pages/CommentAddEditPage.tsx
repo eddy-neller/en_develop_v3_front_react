@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import Spinner from "@/components/Spinner";
@@ -13,10 +13,13 @@ import { useArticle } from "@/features/News/hooks/useArticles";
 import { useComment } from "@/features/News/hooks/useComments";
 import type { NewsCommentAuthor } from "@/features/News/types/news";
 import { useMyMember } from "@/features/User/hooks/useMember";
+import { readPageParam } from "@/lib/utils/pageParam";
 
-// Ajout (`/news/:id/add`) ou correction (`/news/:id/edit/:commentId`) d'un commentaire.
+// Ajout (`/news/:id/add`) ou correction (`/news/:id/edit/:commentId`,
+// `?page=` : la page où il s'affiche) d'un commentaire.
 export default function CommentAddEditPage() {
   const { id, commentId } = useParams<{ id: string; commentId: string }>();
+  const [searchParams] = useSearchParams();
   const isEditing = commentId !== undefined;
   const { t } = useTranslation("news-comment");
   const { setBreadcrumbItems } = useBreadcrumb();
@@ -96,6 +99,7 @@ export default function CommentAddEditPage() {
           articleId={article.id}
           author={author}
           comment={comment.data}
+          page={readPageParam(searchParams)}
         />
       </PageShell>
     </>

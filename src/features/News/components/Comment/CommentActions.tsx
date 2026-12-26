@@ -6,9 +6,12 @@ import { Button } from "@/components/ui/button";
 import { Can } from "@/contexts/AbilityContext";
 import type { NewsComment } from "@/features/News/types/news";
 import { Action, SubjectType } from "@/lib/utils/ability";
+import { pageSearch } from "@/lib/utils/pageParam";
 
 interface CommentActionsProps {
   readonly comment: NewsComment;
+  // La page où il s'affiche : la correction y ramène.
+  readonly page: number;
   readonly onDelete: (comment: NewsComment) => void;
   readonly isDeleting: boolean;
 }
@@ -16,6 +19,7 @@ interface CommentActionsProps {
 // Modifier et supprimer : l'auteur du commentaire et les modérateurs.
 export default function CommentActions({
   comment,
+  page,
   onDelete,
   isDeleting,
 }: CommentActionsProps) {
@@ -30,7 +34,7 @@ export default function CommentActions({
       <Can I={Action.UPDATE} this={caslComment}>
         <Button asChild size="icon" variant="outline">
           <Link
-            to={`/news/${comment.articleId}/edit/${comment.id}`}
+            to={`/news/${comment.articleId}/edit/${comment.id}${pageSearch(page)}`}
             aria-label={t("actions.edit")}
           >
             <Pencil aria-hidden="true" />

@@ -26,6 +26,7 @@ describe("CommentForm", () => {
         articleId={comment.articleId}
         author={author}
         comment={existing}
+        page={existing && 3}
       />
     );
 
@@ -54,7 +55,7 @@ describe("CommentForm", () => {
   });
 
   describe("on submit", () => {
-    it("should add the comment under its article", async () => {
+    it("should add the comment and go to it, on the last page", async () => {
       const user = userEvent.setup();
       vi.mocked(addComment).mockResolvedValueOnce(comment);
       setup();
@@ -67,10 +68,12 @@ describe("CommentForm", () => {
         })
       );
       expect(toast.success).toHaveBeenCalledWith("Comment added successfully!");
-      expect(navigate).toHaveBeenCalledWith(`/news/${comment.articleId}`);
+      expect(navigate).toHaveBeenCalledWith(
+        `/news/${comment.articleId}?page=last#comment-${comment.id}`
+      );
     });
 
-    it("should correct an existing comment", async () => {
+    it("should correct a comment and go back to it, on its page", async () => {
       const user = userEvent.setup();
       vi.mocked(editComment).mockResolvedValueOnce(comment);
       setup(comment);
@@ -87,7 +90,9 @@ describe("CommentForm", () => {
       expect(toast.success).toHaveBeenCalledWith(
         "Comment updated successfully!"
       );
-      expect(navigate).toHaveBeenCalledWith(`/news/${comment.articleId}`);
+      expect(navigate).toHaveBeenCalledWith(
+        `/news/${comment.articleId}?page=3#comment-${comment.id}`
+      );
     });
 
     it("should map the API's violations onto the field", async () => {

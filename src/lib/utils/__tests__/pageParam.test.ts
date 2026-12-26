@@ -1,4 +1,8 @@
-import { isPastLastPage, pageSearch } from "@/lib/utils/pageParam";
+import {
+  isPastLastPage,
+  pageSearch,
+  readPageParamOrLast,
+} from "@/lib/utils/pageParam";
 
 describe("pageSearch", () => {
   it("should add the page past the first one", () => {
@@ -8,6 +12,23 @@ describe("pageSearch", () => {
   it("should add nothing for the first page", () => {
     expect(pageSearch(1)).toBe("");
     expect(pageSearch(0)).toBe("");
+  });
+});
+
+describe("readPageParamOrLast", () => {
+  const read = (search: string, total: number) =>
+    readPageParamOrLast(new URLSearchParams(search), total, 6);
+
+  it("should turn « last » into the last page of the list", () => {
+    expect(read("page=last", 19)).toBe(4);
+    expect(read("page=last", 18)).toBe(3);
+    expect(read("page=last", 0)).toBe(1);
+  });
+
+  it("should read any other page as usual", () => {
+    expect(read("page=2", 19)).toBe(2);
+    expect(read("page=first", 19)).toBe(1);
+    expect(read("", 19)).toBe(1);
   });
 });
 

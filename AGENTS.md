@@ -444,7 +444,9 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   `onError` shape: `handleAxiosError(error, setError, true, defaultMessage)`.
 - **`lib/utils/url.ts`** — `resolveStaticUrl(path)` and `getStaticBaseUrl()`.
 - **`lib/utils/pageParam.ts`** — `readPageParam` / `setPageParam`: the page
-  of a list kept in the URL (`?page=2`, 1 by default and then removed). The
+  of a list kept in the URL (`?page=2`, 1 by default and then removed);
+  `readPageParamOrLast` also accepts `?page=last`, for a link to an item just
+  added (forum messages, news comments). The
   API answers an empty page past the last one: a paginated list checks
   `isPastLastPage(page, totalPages)` before its empty state and then renders
   `components/LastPageRedirect.tsx`.

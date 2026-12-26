@@ -4,6 +4,17 @@ export const readPageParam = (searchParams: URLSearchParams): number => {
   return Number.isInteger(page) && page > 0 ? page : 1;
 };
 
+// Comme `readPageParam`, où `?page=last` désigne la dernière page d'une liste
+// de `total` éléments : un lien vers un message ajouté ne connaît pas la sienne.
+export const readPageParamOrLast = (
+  searchParams: URLSearchParams,
+  total: number,
+  perPage: number
+): number =>
+  searchParams.get("page") === "last"
+    ? Math.max(1, Math.ceil(total / perPage))
+    : readPageParam(searchParams);
+
 // L'API répond une page vide au-delà de la dernière, à ne pas confondre avec
 // une liste sans élément (0 ou 1 page selon l'API, dont on affiche la première).
 export const isPastLastPage = (page: number, totalPages: number): boolean =>

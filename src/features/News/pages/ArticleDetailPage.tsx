@@ -81,7 +81,7 @@ export default function ArticleDetailPage() {
             aria-label={tComment("comments.label")}
             className="scroll-mt-24"
           >
-            <CommentList articleId={article.id} />
+            <CommentList articleId={article.id} nbComment={article.nbComment} />
           </section>
         </div>
       </PageShell>
