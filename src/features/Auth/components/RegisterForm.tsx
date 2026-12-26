@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 import { useMutation } from "@tanstack/react-query";
 import { Eye, EyeOff, Mail, Lock, User, UserPlus } from "lucide-react";
 import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
-import { Input } from "@/components/ui/input";
+import AuthInput from "@/features/Auth/components/AuthInput";
 import {
   Field,
   FieldContent,
@@ -120,7 +120,7 @@ export default function RegisterForm() {
             <FieldContent>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
+                <AuthInput
                   id="email"
                   type="email"
                   placeholder={t("forms.register.email.placeholder")}
@@ -140,7 +140,7 @@ export default function RegisterForm() {
             <FieldContent>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
+                <AuthInput
                   id="username"
                   type="text"
                   placeholder={t("forms.register.username.placeholder")}
@@ -163,7 +163,7 @@ export default function RegisterForm() {
             <FieldContent>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
+                <AuthInput
                   id="password"
                   type={showPassword ? "text" : "password"}
                   placeholder={t("forms.register.password.placeholder")}
@@ -205,7 +205,7 @@ export default function RegisterForm() {
             <FieldContent>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
+                <AuthInput
                   id="confirmPassword"
                   type={showConfirmPassword ? "text" : "password"}
                   placeholder={t("forms.register.confirmPassword.placeholder")}

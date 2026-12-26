@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import { Mail, Send } from "lucide-react";
 import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
-import { Input } from "@/components/ui/input";
+import AuthInput from "@/features/Auth/components/AuthInput";
 import {
   Field,
   FieldContent,
@@ -76,7 +76,7 @@ export default function ResetPasswordRequestForm() {
             <FieldContent>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
+                <AuthInput
                   id="email"
                   type="email"
                   placeholder={t("forms.resetRequest.email.placeholder")}

@@ -5,7 +5,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import { Eye, EyeOff, Lock, CheckCircle } from "lucide-react";
 import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
-import { Input } from "@/components/ui/input";
+import AuthInput from "@/features/Auth/components/AuthInput";
 import {
   Field,
   FieldContent,
@@ -125,7 +125,7 @@ export default function ResetPasswordConfirmForm({
             <FieldContent>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
+                <AuthInput
                   id="newPassword"
                   type={showPassword ? "text" : "password"}
                   placeholder={t("forms.resetConfirm.newPassword.placeholder")}
@@ -167,7 +167,7 @@ export default function ResetPasswordConfirmForm({
             <FieldContent>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
+                <AuthInput
                   id="confirmNewPassword"
                   type={showConfirmPassword ? "text" : "password"}
                   placeholder={t(

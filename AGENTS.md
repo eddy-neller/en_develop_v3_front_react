@@ -52,6 +52,8 @@ Use the existing feature-first layout.
   `AuthCard`, `AuthFormCard` (the frame around a form's fields; `title` only
   when the page heading does not already name the form), `AuthHero`,
   `AuthStatusHero`, `BenefitItem`, `AuthInfoBox`.
+  The forms' fields and submit button are `AuthInput` and `AuthSubmitButton`,
+  one level up.
 - `src/lib/api/`: cross-cutting API clients, especially the shared Axios
   `httpClient`.
 - `src/lib/utils/`: shared helpers, query keys, permission rules, test helpers,
