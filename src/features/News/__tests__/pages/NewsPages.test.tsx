@@ -164,6 +164,23 @@ describe("News pages", () => {
       ).toHaveAttribute("href", `/news/${article.id}/add`);
     });
 
+    it("should ask the login page to bring a visitor back to the article", async () => {
+      const user = userEvent.setup();
+      vi.mocked(getComments).mockResolvedValue({
+        items: comments,
+        totalItems: 8,
+        totalPages: 2,
+      });
+      const { router } = setup(`/news/${article.id}?page=2`);
+      await user.click(await screen.findByRole("link", { name: "logged in" }));
+      await waitFor(() =>
+        expect(router.state.location.pathname).toBe("/login")
+      );
+      expect(router.state.location.state).toEqual({
+        from: `/news/${article.id}?page=2`,
+      });
+    });
+
     it("should not offer to comment a pending article", async () => {
       vi.mocked(getArticle).mockResolvedValue(pendingArticle);
       setup(`/news/${pendingArticle.id}`, "UserMember");

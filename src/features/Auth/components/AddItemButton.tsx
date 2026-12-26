@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { SquarePlus } from "lucide-react";
 import { useIsAuthenticated } from "@/features/Auth/hooks/useAuthSession";
 import { Can } from "@/contexts/AbilityContext";
@@ -21,6 +21,7 @@ const AddItemButton: React.FC<AddItemButtonProps> = ({
   message,
 }) => {
   const isAuthenticated = useIsAuthenticated();
+  const { pathname, search } = useLocation();
   const { t } = useTranslation("auth");
 
   return (
@@ -39,6 +40,8 @@ const AddItemButton: React.FC<AddItemButtonProps> = ({
           {t("addItemButton.mustBeLoggedIn")}{" "}
           <Link
             to="/login"
+            // La connexion ramène à cette page (readRequestedPath).
+            state={{ from: `${pathname}${search}` }}
             className="font-medium text-blue-600 underline-offset-4 hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
           >
             {t("addItemButton.login")}
