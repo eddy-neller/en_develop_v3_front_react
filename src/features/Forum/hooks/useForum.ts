@@ -79,7 +79,9 @@ export const usePost = (id: string | undefined) =>
   });
 
 // Un sujet ou un message change les compteurs et les derniers messages de
-// tout le forum : on relit ce qui en est chargé.
+// tout le forum : on relit ce qui en est chargé. Modérer, déplacer ou supprimer
+// le relit aussi après un refus (`onSettled`) : le sujet ou le message a pu être
+// supprimé entre-temps, et ne doit pas rester affiché.
 const useInvalidateForum = () => {
   const queryClient = useQueryClient();
 
@@ -116,7 +118,7 @@ export const useMoveTopic = () => {
   return useMutation({
     mutationFn: ({ id, categoryId }: { id: string; categoryId: string }) =>
       moveTopic(id, { categoryId }),
-    onSuccess: invalidate,
+    onSettled: invalidate,
   });
 };
 
@@ -126,7 +128,7 @@ export const useModerateTopics = () => {
   return useMutation({
     mutationFn: (payload: ForumTopicModerationPayload) =>
       moderateTopics(payload),
-    onSuccess: invalidate,
+    onSettled: invalidate,
   });
 };
 
@@ -135,7 +137,7 @@ export const useDeleteTopic = () => {
 
   return useMutation({
     mutationFn: (id: string) => deleteTopic(id),
-    onSuccess: invalidate,
+    onSettled: invalidate,
   });
 };
 
@@ -180,6 +182,6 @@ export const useDeletePost = () => {
 
   return useMutation({
     mutationFn: (id: string) => deletePost(id),
-    onSuccess: invalidate,
+    onSettled: invalidate,
   });
 };

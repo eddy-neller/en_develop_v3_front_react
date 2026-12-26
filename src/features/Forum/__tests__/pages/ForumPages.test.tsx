@@ -10,7 +10,10 @@ import {
 import { renderPage } from "@/lib/utils/tests/renderPage";
 import { answerConfirm } from "@/lib/utils/tests/base-tests";
 import type { UserType } from "@/lib/utils/tests/userTypes";
-import { makeValidationError422 } from "@/lib/utils/tests/axiosHelper";
+import {
+  makeAxiosError,
+  makeValidationError422,
+} from "@/lib/utils/tests/axiosHelper";
 import rawCategories from "@/features/Forum/__tests__/fixtures/categories.json";
 import rawTopics from "@/features/Forum/__tests__/fixtures/topics.json";
 import rawTopic from "@/features/Forum/__tests__/fixtures/topic.json";
@@ -359,6 +362,83 @@ describe("Forum pages", () => {
         expect(deleteTopic).toHaveBeenCalledWith(topics[1].id)
       );
       expect(toast.success).toHaveBeenCalledWith("Topic deleted.");
+    });
+
+    describe("when a topic was deleted elsewhere", () => {
+      const gone = makeAxiosError(404, "Not Found", {});
+      const setupGone = async () => {
+        setup(`/forum/category/${introductions.id}`, "UserModer");
+        await screen.findByRole("list", { name: "Topics" });
+        // La liste relue n'a plus que le second sujet.
+        vi.mocked(getTopics).mockResolvedValue({
+          items: [topics[1]],
+          totalItems: 1,
+          totalPages: 1,
+        });
+      };
+      const expectGone = async () => {
+        await waitFor(() =>
+          expect(screen.queryByText(topic.title)).not.toBeInTheDocument()
+        );
+        await waitFor(() => expect(toast.error).toHaveBeenCalled());
+      };
+
+      it("should remove it after a refused deletion", async () => {
+        const user = userEvent.setup();
+        vi.mocked(deleteTopic).mockRejectedValueOnce(gone);
+        await setupGone();
+        await user.click(
+          screen.getAllByRole("button", { name: "Delete the topic" })[0]
+        );
+        await answerConfirm(
+          user,
+          `Delete the topic "${topic.title}" and all its replies?`,
+          "Delete the topic"
+        );
+        await expectGone();
+      });
+
+      it("should keep only the remaining topics selected", async () => {
+        const user = userEvent.setup();
+        vi.mocked(moderateTopics).mockRejectedValueOnce(gone);
+        await setupGone();
+        await user.click(screen.getByRole("button", { name: "Select all" }));
+        const pin = async () => {
+          await user.click(screen.getByRole("button", { name: /actions/i }));
+          await user.click(
+            await screen.findByRole("menuitem", { name: "Pin the selection" })
+          );
+        };
+        await pin();
+        await expectGone();
+
+        await pin();
+        await waitFor(() =>
+          expect(moderateTopics).toHaveBeenLastCalledWith({
+            action: "pin",
+            topics: [topics[1].id],
+          })
+        );
+      });
+
+      it("should close the move dialog", async () => {
+        const user = userEvent.setup();
+        vi.mocked(moveTopic).mockRejectedValueOnce(gone);
+        await setupGone();
+        await user.click(
+          screen.getAllByRole("button", { name: "Move the topic" })[0]
+        );
+        const dialog = await screen.findByRole("dialog");
+        await user.click(within(dialog).getByRole("combobox"));
+        await user.click(
+          await screen.findByRole("option", { name: "Community › Off topic" })
+        );
+        await user.click(within(dialog).getByRole("button", { name: "Move" }));
+        await waitFor(() =>
+          expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+        );
+        await expectGone();
+      });
     });
 
     it("should show the loading error of the topics", async () => {

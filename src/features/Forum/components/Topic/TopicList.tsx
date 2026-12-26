@@ -50,14 +50,21 @@ export default function TopicList({ categoryId }: TopicListProps) {
   const moderateMutation = useModerateTopics();
   const moveMutation = useMoveTopic();
   const deleteMutation = useDeleteTopic();
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [topicToMove, setTopicToMove] = useState<ForumTopic | null>(null);
+  const [checkedIds, setCheckedIds] = useState<string[]>([]);
+  const [topicToMoveId, setTopicToMoveId] = useState<string | null>(null);
+  // Un sujet disparu de la liste relue n'est plus coché (invisible, il ferait
+  // refuser toute la sélection) ni à déplacer.
+  const topics = data?.items ?? [];
+  const selectedIds = checkedIds.filter((id) =>
+    topics.some((topic) => topic.id === id)
+  );
+  const topicToMove = topics.find((topic) => topic.id === topicToMoveId);
   // La sélection ne vaut que pour la page affichée.
   const listKey = `${categoryId}-${page}`;
   const [selectionKey, setSelectionKey] = useState(listKey);
   if (selectionKey !== listKey) {
     setSelectionKey(listKey);
-    setSelectedIds([]);
+    setCheckedIds([]);
   }
 
   const actions: readonly ModerationAction<ForumTopicModerationAction>[] = [
@@ -68,13 +75,12 @@ export default function TopicList({ categoryId }: TopicListProps) {
   ];
 
   const handleModerate = (action: ForumTopicModerationAction) => {
-    const topics = [...selectedIds];
     moderateMutation.mutate(
-      { action, topics },
+      { action, topics: selectedIds },
       {
         onSuccess: () => {
-          toast.success(t("moderation.success", { count: topics.length }));
-          setSelectedIds([]);
+          toast.success(t("moderation.success", { count: selectedIds.length }));
+          setCheckedIds([]);
         },
         onError: () => toast.error(t("moderation.error")),
       }
@@ -89,7 +95,7 @@ export default function TopicList({ categoryId }: TopicListProps) {
       {
         onSuccess: () => {
           toast.success(t("move.success"));
-          setTopicToMove(null);
+          setTopicToMoveId(null);
         },
         onError: () => toast.error(t("move.error")),
       }
@@ -111,7 +117,7 @@ export default function TopicList({ categoryId }: TopicListProps) {
   };
 
   const toggle = (id: string) =>
-    setSelectedIds((prev) =>
+    setCheckedIds((prev) =>
       prev.includes(id) ? prev.filter((other) => other !== id) : [...prev, id]
     );
 
@@ -124,7 +130,7 @@ export default function TopicList({ categoryId }: TopicListProps) {
     );
   }
 
-  if (data.items.length === 0) {
+  if (topics.length === 0) {
     return (
       <p className="py-8 text-center text-muted-foreground">
         {t("topics.empty")}
@@ -149,9 +155,9 @@ export default function TopicList({ categoryId }: TopicListProps) {
       {pagination}
       <Can I={Action.MODERATE} a={SubjectType.FORUM_TOPIC}>
         <ModerationActions
-          ids={data.items.map((topic) => topic.id)}
+          ids={topics.map((topic) => topic.id)}
           selectedIds={selectedIds}
-          onSelectedIdsChange={setSelectedIds}
+          onSelectedIdsChange={setCheckedIds}
           actions={actions}
           onAction={handleModerate}
           isBusy={moderateMutation.isPending}
@@ -168,7 +174,7 @@ export default function TopicList({ categoryId }: TopicListProps) {
           <span className="text-right">{t("topics.headers.lastMessage")}</span>
         </div>
         <ul aria-label={t("topics.label")}>
-          {data.items.map((topic, index) => (
+          {topics.map((topic, index) => (
             <TopicRow
               key={topic.id}
               topic={topic}
@@ -180,7 +186,7 @@ export default function TopicList({ categoryId }: TopicListProps) {
               actions={
                 <TopicActions
                   topic={topic}
-                  onMove={setTopicToMove}
+                  onMove={(moved) => setTopicToMoveId(moved.id)}
                   onDelete={handleDelete}
                   isBusy={
                     deleteMutation.isPending &&
@@ -197,7 +203,7 @@ export default function TopicList({ categoryId }: TopicListProps) {
         <TopicMoveDialog
           topic={topicToMove}
           categories={categories.data ?? []}
-          onCancel={() => setTopicToMove(null)}
+          onCancel={() => setTopicToMoveId(null)}
           onConfirm={handleMove}
           isBusy={moveMutation.isPending}
         />

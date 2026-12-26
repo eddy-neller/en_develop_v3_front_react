@@ -30,19 +30,25 @@ vi.mock("@/features/Forum/lib/api/forum", () => ({
 
 import {
   addPost,
+  deletePost,
+  deleteTopic,
   getCategories,
   getPosts,
   getTopics,
   incrementTopicView,
   moderateTopics,
+  moveTopic,
 } from "@/features/Forum/lib/api/forum";
 import {
   POSTS_PER_PAGE,
   TOPICS_PER_PAGE,
   useAddPost,
+  useDeletePost,
+  useDeleteTopic,
   useForumCategories,
   useIncrementTopicView,
   useModerateTopics,
+  useMoveTopic,
   usePosts,
   useTopics,
 } from "@/features/Forum/hooks/useForum";
@@ -132,6 +138,56 @@ describe("useForum", () => {
       });
       expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: forumKeys.all });
     });
+
+    it.each([
+      [
+        "moderation",
+        moderateTopics,
+        () => {
+          const { mutate } = useModerateTopics();
+          return () => mutate({ action: "pin", topics: ["t1"] });
+        },
+      ],
+      [
+        "move",
+        moveTopic,
+        () => {
+          const { mutate } = useMoveTopic();
+          return () => mutate({ id: "t1", categoryId: "c1" });
+        },
+      ],
+      [
+        "topic deletion",
+        deleteTopic,
+        () => {
+          const { mutate } = useDeleteTopic();
+          return () => mutate("t1");
+        },
+      ],
+      [
+        "post deletion",
+        deletePost,
+        () => {
+          const { mutate } = useDeletePost();
+          return () => mutate("p1");
+        },
+      ],
+    ])(
+      "should refresh the whole forum after a refused %s",
+      async (_name, request, useAction) => {
+        vi.mocked(request).mockRejectedValueOnce(new Error("Gone"));
+        const { result, queryClient } = renderHookTest({ useHook: useAction });
+        const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
+
+        result.current();
+
+        await waitFor(() =>
+          expect(invalidateSpy).toHaveBeenCalledWith({
+            queryKey: forumKeys.all,
+          })
+        );
+      }
+    );
 
     it("should refresh the whole forum after a reply", async () => {
       vi.mocked(addPost).mockResolvedValueOnce(post);
