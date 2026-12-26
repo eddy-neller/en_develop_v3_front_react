@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import type { Page } from "@playwright/test";
 import { STORAGE_STATE } from "../support/env";
 import { expect, test as base } from "../support/fixtures";
@@ -19,6 +20,10 @@ import { PAGES, type TourPage, type Viewer } from "./pages";
 
 const WIDTHS = [320, 375, 768, 1280];
 const VIEWERS: readonly Viewer[] = ["guest", "member", "moderator"];
+// Dossier des captures de chaque page, à regarder (skill `/check-module`).
+const SHOTS_DIR = process.env.TOUR_SHOTS;
+// Au-delà, une longue liste rendrait la capture illisible.
+const SHOT_MAX_HEIGHT = 2400;
 
 const test = base.extend<object, { ids: TourIds }>({
   ids: [
@@ -37,6 +42,19 @@ const addressOf = ({ route, to = route }: TourPage, ids: TourIds) => {
   const missing = [...to.matchAll(/\{(\w+)\}/g)].find(([, name]) => !ids[name]);
   test.skip(!!missing, `aucune donnée pour ${missing?.[0]}`);
   return to.replace(/\{(\w+)\}/g, (_, name: string) => ids[name] ?? "");
+};
+
+const saveShot = async (page: Page, name: string) => {
+  if (!SHOTS_DIR) return;
+  const { width, height } = await page.evaluate(() => ({
+    width: window.innerWidth,
+    height: document.documentElement.scrollHeight,
+  }));
+  await page.screenshot({
+    path: join(SHOTS_DIR, `${name}.png`),
+    fullPage: true,
+    clip: { x: 0, y: 0, width, height: Math.min(height, SHOT_MAX_HEIGHT) },
+  });
 };
 
 // Ce qui se passe en coulisses pendant la visite.
@@ -88,6 +106,11 @@ for (const viewer of VIEWERS) {
           }
         };
         const { errors, writes } = await listen(page);
+        // `/forum/topic/:id` devient `member-forum-topic-id`.
+        const routeName =
+          { "/": "accueil", "/*": "introuvable" }[tourPage.route] ??
+          tourPage.route.match(/[\w-]+/g)?.join("-");
+        const shotName = `${viewer}-${routeName}`;
 
         // Le français a les libellés les plus longs.
         await page.addInitScript(() => {
@@ -134,6 +157,8 @@ for (const viewer of VIEWERS) {
         for (const width of WIDTHS) {
           const found = await checkOverflow(page, width);
           report("largeur", found);
+          if (width === 375) await saveShot(page, `${shotName}.mobile-fr`);
+          if (width === 1280) await saveShot(page, `${shotName}.bureau-fr`);
           if (found.length > 0) {
             await info.attach(`${width}px`, {
               body: await page.screenshot(),
@@ -149,6 +174,7 @@ for (const viewer of VIEWERS) {
         report("textes", await checkTranslations(page, "en"));
 
         await page.getByRole("button", { name: "Switch to dark mode" }).click();
+        await saveShot(page, `${shotName}.bureau-en-sombre`);
         report("accessibilité", await checkAccessibility(page, "sombre"));
 
         report("formulaire", await checkEmptyForm(page, writes));

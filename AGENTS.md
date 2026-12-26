@@ -1165,6 +1165,12 @@ How to run, debug and write them: `e2e/README.md`.
   accessibility (axe), empty form and errors; it blocks every write. Run it
   before delivering a visible change. A new route must be added to
   `e2e/pages/pages.ts`: `src/routes.test.tsx` fails without it.
+- **Agents**: the `/check-module <name>` skill
+  (`.claude/skills/check-module/`) checks one module end to end — the tour of
+  its pages with screenshots, its tests, its texts, then what needs a look:
+  wording, layout, states, backend rules, v2 features — and lists the defects
+  without fixing them. What the user has already ruled out is in its
+  `references/decisions.md`.
 - Titles in English, comments in French, as in the Vitest suite. `e2e/` has
   its own `tsconfig.json` (checked by `npm run typecheck`) and the same typed
   lint rules as `src/`.

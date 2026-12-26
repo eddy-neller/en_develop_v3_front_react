@@ -50,6 +50,9 @@ membre ou modérateur, et relève tous ses défauts avant de passer à la suivan
 | erreurs        | ni erreur dans la console, ni réponse 4xx / 5xx                  |
 | menus (à part) | Entrée ouvre, le focus arrive au bon endroit, Échap ferme        |
 
+`TOUR_SHOTS=<dossier>` y enregistre aussi trois captures par page. Le skill
+`/check-module` s'en sert pour contrôler un module à l'œil.
+
 Elle n'écrit rien : toute requête autre que `GET` reçoit un 204 simulé. Une page
 sans défaut n'est pas forcément juste : la visite ne lit ni le sens d'un texte,
 ni l'allure d'une mise en page.
