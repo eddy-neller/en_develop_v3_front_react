@@ -27,6 +27,9 @@ i18n
       if (ns === "contact") {
         return import(`@/features/Contact/locales/${lng}/${ns}.json`);
       }
+      if (ns === "contact-us") {
+        return import(`@/features/ContactForm/locales/${lng}/${ns}.json`);
+      }
       if (ns === "forum" || ns.startsWith("forum-")) {
         return import(`@/features/Forum/locales/${lng}/${ns}.json`);
       }

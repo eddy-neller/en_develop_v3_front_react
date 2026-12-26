@@ -2,12 +2,12 @@ import "@/lib/utils/tests/mocks/mockToastHelper";
 import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ContactForm from "@/components/contact/ContactForm";
-import { sendEmail } from "@/lib/api/contact";
+import ContactForm from "@/features/ContactForm/components/ContactForm";
+import { sendEmail } from "@/features/ContactForm/lib/api/contact";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import { makeValidationError422 } from "@/lib/utils/tests/axiosHelper";
 
-vi.mock("@/lib/api/contact", () => ({
+vi.mock("@/features/ContactForm/lib/api/contact", () => ({
   sendEmail: vi.fn(),
 }));
 

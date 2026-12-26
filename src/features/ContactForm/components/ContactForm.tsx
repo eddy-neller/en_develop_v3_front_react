@@ -15,11 +15,11 @@ import {
 } from "@/components/ui/field";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
-import { sendEmail } from "@/lib/api/contact";
+import { sendEmail } from "@/features/ContactForm/lib/api/contact";
 import {
   createContactFormSchema,
   type ContactFormData,
-} from "@/schemas/contact";
+} from "@/features/ContactForm/schemas/contact";
 import { useTranslation } from "react-i18next";
 
 export default function ContactForm() {

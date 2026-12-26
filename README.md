@@ -62,16 +62,16 @@ Le projet suit une organisation orientée “features” et couches partagées :
 - `src/App.tsx` : providers applicatifs globaux (`RouterProvider`, auth, permissions, breadcrumbs, helmet).
 - `src/routes.tsx` : définition centralisée des routes publiques, invitées et authentifiées.
 - `src/layouts/` : layouts transverses, notamment `MainLayout` avec header, footer, breadcrumbs et outlet.
-- `src/pages/` : pages publiques génériques (`Home`, `About`, `Contact`, `NotFound`).
+- `src/pages/` : pages publiques génériques (`Home`, `About`, `NotFound`).
 - `src/features/` : **features métier** avec une structure autonome :
   - `Auth/` : login, inscription, activation, reset password, routes invitées, hooks et API dédiées.
   - `User/` : dashboard utilisateur, profil, avatar, changement de mot de passe, rôles et données de compte.
+  - `ContactForm/` : page publique `/contact` et son formulaire (à ne pas confondre avec `Contact/`, le carnet de contacts du membre).
 - `src/components/` : composants partagés, composants layout, blocs de page et primitives UI.
 - `src/components/ui/` : base de design system réutilisable.
 - `src/contexts/` : contexts applicatifs (`AbilityContext`, `BreadcrumbContext`).
 - `src/lib/api/` : client HTTP Axios et appels API transverses.
 - `src/lib/utils/` : helpers partagés : routes, formats, erreurs, permissions, arbres de catégories, tests utilities.
-- `src/schemas/` : schémas Zod transverses.
 - `src/locales/` et `src/features/*/locales/` : traductions globales et traductions propres aux features.
 - `src/index.css` : base Tailwind et variables CSS du thème.
 - `src/**/__tests__/` : tests proches du code testé, organisés par feature, page, hook ou composant.

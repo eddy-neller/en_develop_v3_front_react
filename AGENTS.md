@@ -28,7 +28,7 @@ Use the existing feature-first layout.
 - `src/components/`: shared components and page blocks. `src/components/ui/`
   contains shadcn-style primitives. Public-page components without a feature
   live in `src/components/<topic>/` (e.g. `home/Hero.tsx`,
-  `contact/ContactForm.tsx`, `not-found/BackButton.tsx`).
+  `not-found/BackButton.tsx`).
 - `src/contexts/ConfirmContext.tsx`: `useConfirm()`, the site's single
   confirmation dialog (see "Confirmations" under UI & Styling).
 - `src/components/layout/PageShell.tsx`: the page background, the vertical
@@ -69,10 +69,12 @@ utils/       (feature-scoped utilities)
 __tests__/   (mirrors source layout: components/, hooks/, pages/, fixtures/)
 ```
 
-Existing features: `Auth`, `User`, `Shop`, and the community modules
+Existing features: `Auth`, `User`, `Shop`, `ContactForm` (the public
+`/contact` page that writes to the site), and the community modules
 (`Guestbook`, `Portfolio`, `Partner`, `Survey`, `Gallery`, `Jukebox`, `News`,
-`Contact`, `Mailbox`, `Forum`). Tests mirror source ownership in `__tests__` folders or
-`*.test.ts(x)` files under `src`.
+`Contact`, `Mailbox`, `Forum`). Don't confuse `ContactForm` with `Contact`, the
+member's address book (`/user/contact`). Tests mirror source ownership in
+`__tests__` folders or `*.test.ts(x)` files under `src`.
 
 ## Path Alias
 
@@ -416,7 +418,6 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
     stored one (another tab, another account) → nothing: the current
     session is not the one refused
   - `/login` is exempt; a network error keeps the session.
-- **`lib/api/contact.ts`** — top-level (non-feature) API call.
 - **`lib/api/queryClient.ts`** — `createQueryClient()`, the app's React Query
   settings. A failed query is retried only for a passing failure (no response,
   5xx), never when the API refuses it (4xx). Data stays fresh for 30 s
@@ -497,7 +498,7 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
 
 Always use `src/lib/api/httpClient.ts` for backend calls. Put feature-specific
 API calls in `src/features/<Feature>/lib/api/`; use `src/lib/api/` only for
-cross-cutting endpoints such as contact.
+cross-cutting code (the HTTP client, pagination, React Query settings).
 
 Put TanStack Query keys in `src/lib/utils/queryKeys.ts`; do not inline ad hoc
 query keys in components. Authenticated queries should be gated when
@@ -634,11 +635,13 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   `src/i18n.ts` copies the current one to `<html lang>` (`languageChanged`),
   which gives screen readers their pronunciation.
 - **Lazy-loaded namespaces** via `i18next-resources-to-backend`:
-  - Global namespaces (`common`, `navbar`, `home`, `about`, `contact-us`,
-    `notFound`) → `src/locales/<lng>/<ns>.json`
+  - Global namespaces (`common`, `navbar`, `home`, `about`, `notFound`)
+    → `src/locales/<lng>/<ns>.json`
   - Auth namespaces — anything starting with `auth-` plus the bare `auth`
     namespace → `src/features/Auth/locales/<lng>/<ns>.json`
   - `user` namespace → `src/features/User/locales/<lng>/<ns>.json`
+  - `contact-us` namespace →
+    `src/features/ContactForm/locales/<lng>/<ns>.json`
   - Each community module routes its own namespaces to its feature
     (`news`, `news-comment` → `features/News/locales/…`; `contact` →
     `features/Contact/locales/…`; `mailbox` → `features/Mailbox/locales/…`;

@@ -25,7 +25,7 @@ describe("LoginForm", () => {
 
   // Auth namespaces live under src/features/Auth/locales/ (feature-scoped path).
   // The dynamic import() for these paths resolves slower than the generic
-  // src/locales/ path used by other namespaces (e.g. "contact-us"), so useForm
+  // src/locales/ path used by other namespaces (e.g. "about"), so useForm
   // can mount before translations are ready and freeze stale keys as zod error
   // messages. Pre-loading guarantees translations are available at mount time.
   beforeAll(async () => {

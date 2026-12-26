@@ -38,7 +38,10 @@ const AppRoutes = (
       />
       <Route
         path="contact"
-        lazy={page(() => import("@/pages/ContactPage"), "contact-us")}
+        lazy={page(
+          () => import("@/features/ContactForm/pages/ContactPage"),
+          "contact-us"
+        )}
       />
       <Route
         path="public-profile/:id"
