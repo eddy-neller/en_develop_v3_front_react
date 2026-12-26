@@ -4,16 +4,9 @@
     "description": "Eddy NELLER's web application"
   },
   "buttons": {
-    "seeAll": "See all",
-    "goBack": "Go Back »",
-    "seeForum": "See the forum »",
     "close": "Close",
     "confirm": "Confirm",
     "cancel": "Cancel"
-  },
-  "sections": {
-    "news": "News",
-    "forum": "Forum"
   },
   "spinner": {
     "loading": "Loading..."

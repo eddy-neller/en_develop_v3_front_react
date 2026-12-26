@@ -4,16 +4,9 @@
     "description": "Application web d'Eddy NELLER"
   },
   "buttons": {
-    "seeAll": "Voir tout",
-    "goBack": "Retour »",
-    "seeForum": "Voir le forum »",
     "close": "Fermer",
     "confirm": "Confirmer",
     "cancel": "Annuler"
-  },
-  "sections": {
-    "news": "Actualités",
-    "forum": "Forum"
   },
   "spinner": {
     "loading": "Chargement..."
