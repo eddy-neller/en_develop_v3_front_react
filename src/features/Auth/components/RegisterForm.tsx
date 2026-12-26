@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
 import { useMutation } from "@tanstack/react-query";
-import { Eye, EyeOff, Mail, Lock, User, UserPlus } from "lucide-react";
+import { Mail, User, UserPlus } from "lucide-react";
 import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
+import PasswordInput from "@/components/PasswordInput";
 import { Input } from "@/components/ui/input";
 import {
   Field,
@@ -25,8 +25,6 @@ import type { LangCode, RegistrationPayload } from "@/features/Auth/types/auth";
 import { useTranslation } from "react-i18next";
 
 export default function RegisterForm() {
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const navigate = useNavigate();
   const { t, i18n } = useTranslation("auth-register");
 
@@ -161,33 +159,15 @@ export default function RegisterForm() {
               {t("forms.register.password.label")}
             </FieldLabel>
             <FieldContent>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder={t("forms.register.password.placeholder")}
-                  autoComplete="off"
-                  className={`pl-10 pr-10 ${errors.password ? "border-destructive" : ""}`}
-                  {...register("password", { deps: "confirmPassword" })}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                  aria-label={
-                    showPassword
-                      ? t("forms.register.password.hide")
-                      : t("forms.register.password.show")
-                  }
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-5 w-5" />
-                  ) : (
-                    <Eye className="h-5 w-5" />
-                  )}
-                </button>
-              </div>
+              <PasswordInput
+                id="password"
+                placeholder={t("forms.register.password.placeholder")}
+                autoComplete="off"
+                aria-invalid={!!errors.password}
+                showLabel={t("forms.register.password.show")}
+                hideLabel={t("forms.register.password.hide")}
+                {...register("password", { deps: "confirmPassword" })}
+              />
               <FieldError
                 errors={errors.password ? [errors.password] : undefined}
               />
@@ -203,32 +183,14 @@ export default function RegisterForm() {
               {t("forms.register.confirmPassword.label")}
             </FieldLabel>
             <FieldContent>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  id="confirmPassword"
-                  type={showConfirmPassword ? "text" : "password"}
-                  placeholder={t("forms.register.confirmPassword.placeholder")}
-                  className={`pl-10 pr-10 ${confirmPasswordError ? "border-destructive" : ""}`}
-                  {...register("confirmPassword")}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword((prev) => !prev)}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                  aria-label={
-                    showConfirmPassword
-                      ? t("forms.register.confirmPassword.hide")
-                      : t("forms.register.confirmPassword.show")
-                  }
-                >
-                  {showConfirmPassword ? (
-                    <EyeOff className="h-5 w-5" />
-                  ) : (
-                    <Eye className="h-5 w-5" />
-                  )}
-                </button>
-              </div>
+              <PasswordInput
+                id="confirmPassword"
+                placeholder={t("forms.register.confirmPassword.placeholder")}
+                aria-invalid={!!confirmPasswordError}
+                showLabel={t("forms.register.confirmPassword.show")}
+                hideLabel={t("forms.register.confirmPassword.hide")}
+                {...register("confirmPassword")}
+              />
               <FieldError
                 errors={
                   confirmPasswordError ? [confirmPasswordError] : undefined

@@ -1,11 +1,10 @@
-import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
-import { Eye, EyeOff, Lock, CheckCircle } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
-import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/PasswordInput";
 import {
   Field,
   FieldContent,
@@ -33,8 +32,6 @@ export default function ResetPasswordConfirmForm({
 }: ResetPasswordConfirmFormProps) {
   const navigate = useNavigate();
   const { t } = useTranslation("auth-forgotPassword");
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const {
     register,
@@ -123,33 +120,15 @@ export default function ResetPasswordConfirmForm({
               {t("forms.resetConfirm.newPassword.label")}
             </FieldLabel>
             <FieldContent>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  id="newPassword"
-                  type={showPassword ? "text" : "password"}
-                  placeholder={t("forms.resetConfirm.newPassword.placeholder")}
-                  autoComplete="new-password"
-                  className={`pl-10 pr-10 ${errors.newPassword ? "border-destructive" : ""}`}
-                  {...register("newPassword", { deps: "confirmNewPassword" })}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                  aria-label={
-                    showPassword
-                      ? t("forms.resetConfirm.newPassword.hide")
-                      : t("forms.resetConfirm.newPassword.show")
-                  }
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-5 w-5" />
-                  ) : (
-                    <Eye className="h-5 w-5" />
-                  )}
-                </button>
-              </div>
+              <PasswordInput
+                id="newPassword"
+                placeholder={t("forms.resetConfirm.newPassword.placeholder")}
+                autoComplete="new-password"
+                aria-invalid={!!errors.newPassword}
+                showLabel={t("forms.resetConfirm.newPassword.show")}
+                hideLabel={t("forms.resetConfirm.newPassword.hide")}
+                {...register("newPassword", { deps: "confirmNewPassword" })}
+              />
               <FieldError
                 errors={errors.newPassword ? [errors.newPassword] : undefined}
               />
@@ -165,35 +144,17 @@ export default function ResetPasswordConfirmForm({
               {t("forms.resetConfirm.confirmNewPassword.label")}
             </FieldLabel>
             <FieldContent>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  id="confirmNewPassword"
-                  type={showConfirmPassword ? "text" : "password"}
-                  placeholder={t(
-                    "forms.resetConfirm.confirmNewPassword.placeholder"
-                  )}
-                  autoComplete="new-password"
-                  className={`pl-10 pr-10 ${confirmNewPasswordError ? "border-destructive" : ""}`}
-                  {...register("confirmNewPassword")}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword((prev) => !prev)}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                  aria-label={
-                    showConfirmPassword
-                      ? t("forms.resetConfirm.confirmNewPassword.hide")
-                      : t("forms.resetConfirm.confirmNewPassword.show")
-                  }
-                >
-                  {showConfirmPassword ? (
-                    <EyeOff className="h-5 w-5" />
-                  ) : (
-                    <Eye className="h-5 w-5" />
-                  )}
-                </button>
-              </div>
+              <PasswordInput
+                id="confirmNewPassword"
+                placeholder={t(
+                  "forms.resetConfirm.confirmNewPassword.placeholder"
+                )}
+                autoComplete="new-password"
+                aria-invalid={!!confirmNewPasswordError}
+                showLabel={t("forms.resetConfirm.confirmNewPassword.show")}
+                hideLabel={t("forms.resetConfirm.confirmNewPassword.hide")}
+                {...register("confirmNewPassword")}
+              />
               <FieldError
                 errors={
                   confirmNewPasswordError

@@ -698,6 +698,9 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 - **Form fields** are gray (`bg-muted`) in light mode, set apart from their
   white card. `Input`, `Textarea`, `SelectTrigger` and `InputGroup` carry it:
   don't set it per form, and give a read-only field `bg-transparent`.
+- **Password fields** use `components/PasswordInput.tsx` (lock, show / hide
+  button). Flag a field in error with `aria-invalid={!!error}`: `Input` turns
+  its border red, and screen readers announce it.
 - **Form buttons**: the button that sends a form is a `LoadingButton`, black
   in light mode and white in dark mode. It sets that color itself: don't pass
   another one.

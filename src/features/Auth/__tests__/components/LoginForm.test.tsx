@@ -75,6 +75,7 @@ describe("LoginForm", () => {
       await waitFor(() => {
         expect(screen.getByText(/email is required/i)).toBeInTheDocument();
         expect(screen.getByText(/password is required/i)).toBeInTheDocument();
+        expect(screen.getByLabelText(/^password/i)).toBeInvalid();
       });
     });
 

@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, Mail, Lock, LogIn } from "lucide-react";
+import { Mail, LogIn } from "lucide-react";
 import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
+import PasswordInput from "@/components/PasswordInput";
 import { Input } from "@/components/ui/input";
 import {
   Field,
@@ -20,7 +20,6 @@ import { useLogin } from "@/features/Auth/hooks/useLogin";
 import { useTranslation } from "react-i18next";
 
 export default function LoginForm() {
-  const [showPassword, setShowPassword] = useState(false);
   const { login, isPending } = useLogin();
   const { t } = useTranslation("auth");
 
@@ -65,32 +64,14 @@ export default function LoginForm() {
               {t("login.password.label")}
             </FieldLabel>
             <FieldContent>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder={t("login.password.placeholder")}
-                  className={`pl-10 pr-10 ${errors.password ? "border-destructive" : ""}`}
-                  {...register("password")}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                  aria-label={
-                    showPassword
-                      ? t("login.password.hide")
-                      : t("login.password.show")
-                  }
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-5 w-5" />
-                  ) : (
-                    <Eye className="h-5 w-5" />
-                  )}
-                </button>
-              </div>
+              <PasswordInput
+                id="password"
+                placeholder={t("login.password.placeholder")}
+                aria-invalid={!!errors.password}
+                showLabel={t("login.password.show")}
+                hideLabel={t("login.password.hide")}
+                {...register("password")}
+              />
               <FieldError
                 errors={errors.password ? [errors.password] : undefined}
               />

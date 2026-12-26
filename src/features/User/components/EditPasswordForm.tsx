@@ -1,11 +1,10 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
 import { useMutation } from "@tanstack/react-query";
-import { Eye, EyeOff, Lock, Key } from "lucide-react";
+import { Key } from "lucide-react";
 import LoadingButton from "@/components/LoadingButton";
-import { Input } from "@/components/ui/input";
+import PasswordInput from "@/components/PasswordInput";
 import {
   Field,
   FieldContent,
@@ -27,10 +26,6 @@ import { useTranslation } from "react-i18next";
 export default function EditPasswordForm() {
   const navigate = useNavigate();
   const { t } = useTranslation("user");
-
-  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const {
     register,
@@ -85,34 +80,14 @@ export default function EditPasswordForm() {
                 {t("forms.editPassword.current.label")}
               </FieldLabel>
               <FieldContent>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                  <Input
-                    id="currentPassword"
-                    type={showCurrentPassword ? "text" : "password"}
-                    placeholder={t("forms.editPassword.current.placeholder")}
-                    className={`pl-10 pr-10 ${
-                      errors.currentPassword ? "border-destructive" : ""
-                    }`}
-                    {...register("currentPassword")}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowCurrentPassword((prev) => !prev)}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                    aria-label={
-                      showCurrentPassword
-                        ? t("forms.editPassword.current.hide")
-                        : t("forms.editPassword.current.show")
-                    }
-                  >
-                    {showCurrentPassword ? (
-                      <EyeOff className="h-5 w-5" />
-                    ) : (
-                      <Eye className="h-5 w-5" />
-                    )}
-                  </button>
-                </div>
+                <PasswordInput
+                  id="currentPassword"
+                  placeholder={t("forms.editPassword.current.placeholder")}
+                  aria-invalid={!!errors.currentPassword}
+                  showLabel={t("forms.editPassword.current.show")}
+                  hideLabel={t("forms.editPassword.current.hide")}
+                  {...register("currentPassword")}
+                />
                 <FieldError
                   errors={
                     errors.currentPassword
@@ -131,34 +106,14 @@ export default function EditPasswordForm() {
                 {t("forms.editPassword.new.label")}
               </FieldLabel>
               <FieldContent>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                  <Input
-                    id="newPassword"
-                    type={showNewPassword ? "text" : "password"}
-                    placeholder={t("forms.editPassword.new.placeholder")}
-                    className={`pl-10 pr-10 ${
-                      errors.newPassword ? "border-destructive" : ""
-                    }`}
-                    {...register("newPassword")}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowNewPassword((prev) => !prev)}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                    aria-label={
-                      showNewPassword
-                        ? t("forms.editPassword.new.hide")
-                        : t("forms.editPassword.new.show")
-                    }
-                  >
-                    {showNewPassword ? (
-                      <EyeOff className="h-5 w-5" />
-                    ) : (
-                      <Eye className="h-5 w-5" />
-                    )}
-                  </button>
-                </div>
+                <PasswordInput
+                  id="newPassword"
+                  placeholder={t("forms.editPassword.new.placeholder")}
+                  aria-invalid={!!errors.newPassword}
+                  showLabel={t("forms.editPassword.new.show")}
+                  hideLabel={t("forms.editPassword.new.hide")}
+                  {...register("newPassword")}
+                />
                 <FieldError
                   errors={errors.newPassword ? [errors.newPassword] : undefined}
                 />
@@ -174,34 +129,14 @@ export default function EditPasswordForm() {
                 {t("forms.editPassword.confirm.label")}
               </FieldLabel>
               <FieldContent>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                  <Input
-                    id="confirmNewPassword"
-                    type={showConfirmPassword ? "text" : "password"}
-                    placeholder={t("forms.editPassword.confirm.placeholder")}
-                    className={`pl-10 pr-10 ${
-                      errors.confirmNewPassword ? "border-destructive" : ""
-                    }`}
-                    {...register("confirmNewPassword")}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword((prev) => !prev)}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                    aria-label={
-                      showConfirmPassword
-                        ? t("forms.editPassword.confirm.hide")
-                        : t("forms.editPassword.confirm.show")
-                    }
-                  >
-                    {showConfirmPassword ? (
-                      <EyeOff className="h-5 w-5" />
-                    ) : (
-                      <Eye className="h-5 w-5" />
-                    )}
-                  </button>
-                </div>
+                <PasswordInput
+                  id="confirmNewPassword"
+                  placeholder={t("forms.editPassword.confirm.placeholder")}
+                  aria-invalid={!!errors.confirmNewPassword}
+                  showLabel={t("forms.editPassword.confirm.show")}
+                  hideLabel={t("forms.editPassword.confirm.hide")}
+                  {...register("confirmNewPassword")}
+                />
                 <FieldError
                   errors={
                     errors.confirmNewPassword
