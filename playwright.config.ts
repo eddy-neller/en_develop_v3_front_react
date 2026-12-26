@@ -3,6 +3,8 @@ import { BASE_URL, PORT } from "./e2e/support/env";
 
 export default defineConfig({
   testDir: "e2e",
+  // La visite des pages a sa propre config (playwright.pages.config.ts).
+  testIgnore: "pages/**",
   // La pile back est partagée (comptes, limites de connexion) : un test à la
   // fois, pour que deux tests ne se gênent pas sur le même compte.
   fullyParallel: false,

@@ -28,6 +28,36 @@ npx playwright show-trace test-results/<test>/trace.zip   # trace d'un échec
 npx playwright codegen http://localhost:4300               # enregistrer des actions
 ```
 
+## La visite des pages
+
+```bash
+npm run e2e:pages                             # toutes les pages, moins d'une minute
+npm run e2e:pages -- --grep "/forum"          # celles dont le chemin correspond
+npm run e2e:report                            # détail et captures de la dernière visite
+```
+
+Elle ouvre chaque page de `src/routes.tsx` en venant d'une autre, en visiteur,
+membre ou modérateur, et relève tous ses défauts avant de passer à la suivante :
+
+| Contrôle      | Ce qui est vérifié                                               |
+| ------------- | ---------------------------------------------------------------- |
+| titre         | le titre d'onglet change ; un seul `h1`                          |
+| fil d'Ariane  | celui de la page, pas de la précédente                           |
+| largeur       | rien ne dépasse à 320, 375, 768 et 1280 px, en français          |
+| textes        | ni clé de traduction, ni `{{variable}}`, dans les deux langues   |
+| accessibilité | règles WCAG 2.2 AA d'axe, en thème clair et sombre               |
+| formulaire    | envoyé vide, il répond avec nos messages, pas ceux du navigateur |
+| erreurs       | ni erreur dans la console, ni réponse 4xx / 5xx                  |
+
+Elle n'écrit rien : toute requête autre que `GET` reçoit un 204 simulé. Une page
+sans défaut n'est pas forcément juste : la visite ne lit ni le sens d'un texte,
+ni l'allure d'une mise en page.
+
+**Une nouvelle route s'ajoute à `pages/pages.ts`** : `src/routes.test.tsx` échoue
+sans elle. Un id du chemin est lu dans l'API par `pages/ids.ts`.
+
+## Le serveur
+
 Le serveur Vite est lancé sur le port 4300 (`E2E_PORT`) et réutilisé s'il
 tourne déjà.
 
@@ -50,6 +80,7 @@ npx vite --port 4300 --strictPort
 | `auth.setup.ts`        | projet `setup` : vérifie la pile, enregistre une session par rôle |
 | `auth/*.spec.ts`       | les scénarios d'authentification                                  |
 | `layout/*.spec.ts`     | largeur du header, position du footer                             |
+| `pages/`               | la visite des pages (sa config : `playwright.pages.config.ts`)    |
 | `survey/*.spec.ts`     | le vote suivi d'un onglet à l'autre (vote simulé, rien en base)   |
 
 Les sessions du setup sont dans `e2e/.auth/` (ignoré par git) et réutilisées

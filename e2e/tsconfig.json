@@ -20,6 +20,7 @@
   "include": [
     "./**/*.ts",
     "../playwright.config.ts",
+    "../playwright.pages.config.ts",
     "../src/lib/utils/tests/makeJwt.ts",
     "../src/lib/utils/typeGuards.ts"
   ]

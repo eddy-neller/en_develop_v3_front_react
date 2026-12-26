@@ -19,6 +19,7 @@
     "test:staged": "vitest related --run $(git diff --cached --name-only --diff-filter=d)",
     "test-ui": "vitest --ui",
     "e2e": "playwright test",
+    "e2e:pages": "playwright test --config playwright.pages.config.ts",
     "e2e:ui": "playwright test --ui",
     "e2e:report": "playwright show-report",
     "prepare": "husky"
@@ -54,6 +55,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@babel/core": "^7.29.21",
     "@eslint-react/eslint-plugin": "^5.30.9",
     "@eslint/js": "^10.0.1",

@@ -114,6 +114,7 @@ npm run test:staged  # Tests related to the staged files (pre-commit hook)
 npm run test:cov     # Coverage HTML report → coverage/
 npm run test-ui      # Vitest UI
 npm run e2e          # Playwright end-to-end suite (needs the back_php stack)
+npm run e2e:pages    # Playwright tour of every page (needs the back_php stack)
 npm run e2e:ui       # Playwright UI mode
 npm run prepare      # Initialize Husky (auto-run on install)
 ```
@@ -1150,6 +1151,11 @@ How to run, debug and write them: `e2e/README.md`.
   wait out a 429.
 - Import `test` and `expect` from `e2e/support/fixtures.ts`, not from
   `@playwright/test`, to get the shared fixtures.
+- **Page tour** (`npm run e2e:pages`, `e2e/pages/`, under a minute): opens
+  every route and checks its title, breadcrumb, width, translations,
+  accessibility (axe), empty form and errors; it blocks every write. Run it
+  before delivering a visible change. A new route must be added to
+  `e2e/pages/pages.ts`: `src/routes.test.tsx` fails without it.
 - Titles in English, comments in French, as in the Vitest suite. `e2e/` has
   its own `tsconfig.json` (checked by `npm run typecheck`) and the same typed
   lint rules as `src/`.
