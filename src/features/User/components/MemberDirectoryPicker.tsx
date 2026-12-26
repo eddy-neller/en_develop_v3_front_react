@@ -1,4 +1,11 @@
-import { useEffect, useId, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type Ref,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { UserRound } from "lucide-react";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
@@ -82,6 +89,8 @@ interface MemberDirectoryPickerProps {
   readonly searchOnly?: boolean;
   // Le choix manque ou est refusé : la recherche se signale en erreur.
   readonly isInvalid?: boolean;
+  // Le champ de recherche, pour qu'un formulaire y place le focus.
+  readonly ref?: Ref<Pick<HTMLInputElement, "focus">>;
 }
 
 // Le choix d'un membre dans l'annuaire (`/community/members/others`), comme
@@ -92,12 +101,20 @@ export default function MemberDirectoryPicker({
   isDisabled,
   searchOnly = false,
   isInvalid = false,
+  ref,
 }: MemberDirectoryPickerProps) {
   const { t } = useTranslation("user");
   const searchId = useId();
   const searchRef = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState("");
   const [q, setQ] = useState("");
+  useImperativeHandle(
+    ref,
+    () => ({
+      focus: () => searchRef.current?.focus(),
+    }),
+    []
+  );
   const showResults = !searchOnly || (search.trim() !== "" && q !== "");
 
   useEffect(() => {

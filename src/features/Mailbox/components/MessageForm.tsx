@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Controller, useForm, useWatch } from "react-hook-form";
+import { useController, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
@@ -79,6 +79,15 @@ export default function MessageForm({
       recipientIds: defaultRecipients.map((member) => member.userAccountId),
     },
   });
+  // Enregistré ici, avant les champs rendus plus bas : react-hook-form place le
+  // focus sur la première erreur dans l'ordre d'enregistrement.
+  const {
+    field: {
+      ref: recipientsRef,
+      value: recipientIds,
+      onChange: setRecipientIds,
+    },
+  } = useController({ name: "recipientIds", control });
   const subject = useWatch({ control, name: "subject" });
   const body = useWatch({ control, name: "body" });
 
@@ -105,75 +114,68 @@ export default function MessageForm({
             {!isAnswer && (
               <FieldDescription>{t("form.recipients.help")}</FieldDescription>
             )}
-            <Controller
-              name="recipientIds"
-              control={control}
-              render={({ field }) => (
-                <>
-                  {field.value.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">
-                      {t("form.recipients.none")}
-                    </p>
-                  ) : (
-                    <ul
-                      aria-label={t("form.recipients.chosen")}
-                      className="flex flex-wrap gap-2"
-                    >
-                      {field.value.map((id) => {
-                        const name = memberName(knownMembers.get(id), t);
+            {recipientIds.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                {t("form.recipients.none")}
+              </p>
+            ) : (
+              <ul
+                aria-label={t("form.recipients.chosen")}
+                className="flex flex-wrap gap-2"
+              >
+                {recipientIds.map((id) => {
+                  const name = memberName(knownMembers.get(id), t);
 
-                        return (
-                          <li
-                            key={id}
-                            className="flex items-center gap-1 rounded-full border py-1 pr-1 pl-3 text-sm"
-                          >
-                            {name}
-                            {!isAnswer && (
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                size="icon"
-                                className="size-6 rounded-full"
-                                aria-label={t("form.recipients.remove", {
-                                  name,
-                                })}
-                                onClick={() =>
-                                  field.onChange(
-                                    field.value.filter((value) => value !== id)
-                                  )
-                                }
-                              >
-                                <X className="h-3 w-3" aria-hidden="true" />
-                              </Button>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                  {!isAnswer && (
-                    <MemberDirectoryPicker
-                      searchOnly
-                      isInvalid={!!errors.recipientIds}
-                      isDisabled={(member) =>
-                        field.value.length >= RECIPIENTS_MAX ||
-                        field.value.includes(member.userAccountId)
-                      }
-                      onPick={(member) => {
-                        const picked: MailboxMember = {
-                          userAccountId: member.userAccountId,
-                          username: member.username,
-                        };
-                        setKnownMembers((known) =>
-                          new Map(known).set(picked.userAccountId, picked)
-                        );
-                        field.onChange([...field.value, picked.userAccountId]);
-                      }}
-                    />
-                  )}
-                </>
-              )}
-            />
+                  return (
+                    <li
+                      key={id}
+                      className="flex items-center gap-1 rounded-full border py-1 pr-1 pl-3 text-sm"
+                    >
+                      {name}
+                      {!isAnswer && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="size-6 rounded-full"
+                          aria-label={t("form.recipients.remove", {
+                            name,
+                          })}
+                          onClick={() =>
+                            setRecipientIds(
+                              recipientIds.filter((value) => value !== id)
+                            )
+                          }
+                        >
+                          <X className="h-3 w-3" aria-hidden="true" />
+                        </Button>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {!isAnswer && (
+              <MemberDirectoryPicker
+                ref={recipientsRef}
+                searchOnly
+                isInvalid={!!errors.recipientIds}
+                isDisabled={(member) =>
+                  recipientIds.length >= RECIPIENTS_MAX ||
+                  recipientIds.includes(member.userAccountId)
+                }
+                onPick={(member) => {
+                  const picked: MailboxMember = {
+                    userAccountId: member.userAccountId,
+                    username: member.username,
+                  };
+                  setKnownMembers((known) =>
+                    new Map(known).set(picked.userAccountId, picked)
+                  );
+                  setRecipientIds([...recipientIds, picked.userAccountId]);
+                }}
+              />
+            )}
             <FieldError
               errors={errors.recipientIds ? [errors.recipientIds] : undefined}
             />

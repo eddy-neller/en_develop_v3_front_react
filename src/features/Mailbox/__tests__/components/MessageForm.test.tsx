@@ -72,5 +72,7 @@ describe("MessageForm", () => {
       expect(field).toBeInvalid();
       expect(field).toHaveAccessibleDescription(/\S/);
     }
+    // Le focus va à la première erreur, dans l'ordre de la page.
+    expect(screen.getByRole("searchbox")).toHaveFocus();
   });
 });
