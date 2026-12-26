@@ -1253,5 +1253,7 @@ an explicit request from the user.
 - For new features, add or update tests next to the code (mirroring `__tests__/`
   layout).
 - Doc-only changes don't require tests — say so explicitly in the final report.
+- Work decided but put off is written in `docs/plus-tard.md` (the `/plus-tard`
+  skill, `.claude/skills/plus-tard/`): don't start it without being asked.
 - Don't rewrite generated UI primitives in `src/components/ui/` or broad style
   files unless the task requires it.
