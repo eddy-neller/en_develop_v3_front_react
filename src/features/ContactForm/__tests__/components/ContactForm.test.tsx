@@ -28,7 +28,6 @@ describe("ContactForm", () => {
     const { nameInput, emailInput, subjectInput, messageInput, submitButton } =
       setup();
 
-    expect(screen.getByText("Contact Us")).toBeInTheDocument();
     expect(nameInput).toHaveAttribute("placeholder", "Your name");
     expect(emailInput).toHaveAttribute("placeholder", "your.email@example.com");
     expect(subjectInput).toHaveAttribute(

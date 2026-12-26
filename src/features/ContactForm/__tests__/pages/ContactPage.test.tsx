@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 
 describe("ContactPage", () => {
@@ -8,12 +8,11 @@ describe("ContactPage", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: /contact us/i })
     ).toBeInTheDocument();
+    expect(screen.getByText(/feel free to write to us/i)).toBeInTheDocument();
+    // Une seule fois : le formulaire ne répète pas le titre de la page.
     expect(
-      screen.getByText(/feel free to write to us/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: /contact us/i })
-    ).toBeInTheDocument();
+      within(screen.getByRole("main")).getAllByText(/^contact us$/i)
+    ).toHaveLength(1);
     expect(screen.getByLabelText(/full name/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^email$/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/subject/i)).toBeInTheDocument();
