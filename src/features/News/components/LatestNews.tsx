@@ -39,8 +39,9 @@ export default function LatestNews() {
       {articles.length > 0 && (
         <ul aria-label={t("home.latest")} className="grid gap-6 md:grid-cols-3">
           {articles.map((article) => (
-            <li key={article.id}>
-              <ArticleCard article={article} headingLevel="h3" />
+            // `grid` : la carte prend toute la hauteur de la rangée.
+            <li key={article.id} className="grid grid-cols-1">
+              <ArticleCard article={article} headingLevel="h3" cropImage />
             </li>
           ))}
         </ul>
