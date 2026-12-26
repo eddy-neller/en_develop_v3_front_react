@@ -217,9 +217,8 @@ export default function EditPasswordForm() {
           <div className="pt-4 mt-6">
             <LoadingButton
               type="submit"
-              variant="default"
               size="lg"
-              className="w-full bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-100 font-medium"
+              className="w-full"
               isBusy={isBusy}
               label={t("forms.editPassword.submit.label")}
               busyLabel={t("forms.editPassword.submit.busy")}
