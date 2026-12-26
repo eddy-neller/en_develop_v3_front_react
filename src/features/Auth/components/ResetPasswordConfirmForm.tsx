@@ -14,6 +14,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import AuthFormCard from "@/features/Auth/components/Layout/AuthFormCard";
 import { toast } from "sonner";
 import {
   createPasswordResetConfirmSchema,
@@ -113,105 +114,109 @@ export default function ResetPasswordConfirmForm({
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-      <FieldGroup>
-        {/* New Password */}
-        <Field data-invalid={!!errors.newPassword}>
-          <FieldLabel htmlFor="newPassword">
-            {t("forms.resetConfirm.newPassword.label")}
-          </FieldLabel>
-          <FieldContent>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                id="newPassword"
-                type={showPassword ? "text" : "password"}
-                placeholder={t("forms.resetConfirm.newPassword.placeholder")}
-                autoComplete="new-password"
-                className={`pl-10 pr-10 ${errors.newPassword ? "border-destructive" : ""}`}
-                {...register("newPassword", { deps: "confirmNewPassword" })}
+    <AuthFormCard>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <FieldGroup>
+          {/* New Password */}
+          <Field data-invalid={!!errors.newPassword}>
+            <FieldLabel htmlFor="newPassword">
+              {t("forms.resetConfirm.newPassword.label")}
+            </FieldLabel>
+            <FieldContent>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  id="newPassword"
+                  type={showPassword ? "text" : "password"}
+                  placeholder={t("forms.resetConfirm.newPassword.placeholder")}
+                  autoComplete="new-password"
+                  className={`pl-10 pr-10 ${errors.newPassword ? "border-destructive" : ""}`}
+                  {...register("newPassword", { deps: "confirmNewPassword" })}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
+                  aria-label={
+                    showPassword
+                      ? t("forms.resetConfirm.newPassword.hide")
+                      : t("forms.resetConfirm.newPassword.show")
+                  }
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-5 w-5" />
+                  ) : (
+                    <Eye className="h-5 w-5" />
+                  )}
+                </button>
+              </div>
+              <FieldError
+                errors={errors.newPassword ? [errors.newPassword] : undefined}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                aria-label={
-                  showPassword
-                    ? t("forms.resetConfirm.newPassword.hide")
-                    : t("forms.resetConfirm.newPassword.show")
-                }
-              >
-                {showPassword ? (
-                  <EyeOff className="h-5 w-5" />
-                ) : (
-                  <Eye className="h-5 w-5" />
-                )}
-              </button>
-            </div>
-            <FieldError
-              errors={errors.newPassword ? [errors.newPassword] : undefined}
-            />
-            <p className="text-sm text-muted-foreground mt-1">
-              {t("forms.resetConfirm.hint.text")}
-            </p>
-          </FieldContent>
-        </Field>
+              <p className="text-sm text-muted-foreground mt-1">
+                {t("forms.resetConfirm.hint.text")}
+              </p>
+            </FieldContent>
+          </Field>
 
-        {/* Confirm New Password */}
-        <Field data-invalid={!!confirmNewPasswordError}>
-          <FieldLabel htmlFor="confirmNewPassword">
-            {t("forms.resetConfirm.confirmNewPassword.label")}
-          </FieldLabel>
-          <FieldContent>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                id="confirmNewPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                placeholder={t(
-                  "forms.resetConfirm.confirmNewPassword.placeholder"
-                )}
-                autoComplete="new-password"
-                className={`pl-10 pr-10 ${confirmNewPasswordError ? "border-destructive" : ""}`}
-                {...register("confirmNewPassword")}
+          {/* Confirm New Password */}
+          <Field data-invalid={!!confirmNewPasswordError}>
+            <FieldLabel htmlFor="confirmNewPassword">
+              {t("forms.resetConfirm.confirmNewPassword.label")}
+            </FieldLabel>
+            <FieldContent>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  id="confirmNewPassword"
+                  type={showConfirmPassword ? "text" : "password"}
+                  placeholder={t(
+                    "forms.resetConfirm.confirmNewPassword.placeholder"
+                  )}
+                  autoComplete="new-password"
+                  className={`pl-10 pr-10 ${confirmNewPasswordError ? "border-destructive" : ""}`}
+                  {...register("confirmNewPassword")}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword((prev) => !prev)}
+                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
+                  aria-label={
+                    showConfirmPassword
+                      ? t("forms.resetConfirm.confirmNewPassword.hide")
+                      : t("forms.resetConfirm.confirmNewPassword.show")
+                  }
+                >
+                  {showConfirmPassword ? (
+                    <EyeOff className="h-5 w-5" />
+                  ) : (
+                    <Eye className="h-5 w-5" />
+                  )}
+                </button>
+              </div>
+              <FieldError
+                errors={
+                  confirmNewPasswordError
+                    ? [confirmNewPasswordError]
+                    : undefined
+                }
               />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword((prev) => !prev)}
-                className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                aria-label={
-                  showConfirmPassword
-                    ? t("forms.resetConfirm.confirmNewPassword.hide")
-                    : t("forms.resetConfirm.confirmNewPassword.show")
-                }
-              >
-                {showConfirmPassword ? (
-                  <EyeOff className="h-5 w-5" />
-                ) : (
-                  <Eye className="h-5 w-5" />
-                )}
-              </button>
-            </div>
-            <FieldError
-              errors={
-                confirmNewPasswordError ? [confirmNewPasswordError] : undefined
-              }
-            />
-          </FieldContent>
-        </Field>
-      </FieldGroup>
+            </FieldContent>
+          </Field>
+        </FieldGroup>
 
-      <div className="flex justify-center">
-        <LoadingButton
-          variant="default"
-          type="submit"
-          isBusy={isBusy}
-          icon={<CheckCircle className="h-4 w-4" />}
-          label={t("forms.resetConfirm.submit.label")}
-          busyLabel={t("forms.resetConfirm.submit.busy")}
-          className="bg-blue-600 hover:bg-blue-700 text-white"
-        />
-      </div>
-    </form>
+        <div className="flex justify-center">
+          <LoadingButton
+            variant="default"
+            type="submit"
+            isBusy={isBusy}
+            icon={<CheckCircle className="h-4 w-4" />}
+            label={t("forms.resetConfirm.submit.label")}
+            busyLabel={t("forms.resetConfirm.submit.busy")}
+            className="bg-blue-600 hover:bg-blue-700 text-white"
+          />
+        </div>
+      </form>
+    </AuthFormCard>
   );
 }

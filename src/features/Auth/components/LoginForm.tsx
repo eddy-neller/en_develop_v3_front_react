@@ -11,7 +11,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import AuthFormCard from "@/features/Auth/components/Layout/AuthFormCard";
 import {
   createLoginSchema,
   type LoginFormData,
@@ -39,88 +39,75 @@ export default function LoginForm() {
   const isBusy = isSubmitting || isPending;
 
   return (
-    <Card className="w-full max-w-md mx-auto shadow-lg">
-      <CardHeader>
-        <CardTitle className="text-2xl font-bold text-center">
-          {t("login.submit.label")}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        {/* `noValidate` : nos messages, pas ceux du navigateur. */}
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4"
-          noValidate
-        >
-          <FieldGroup>
-            <Field data-invalid={!!errors.email}>
-              <FieldLabel htmlFor="email">{t("login.email.label")}</FieldLabel>
-              <FieldContent>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder={t("login.email.placeholder")}
-                    className={`pl-10 ${errors.email ? "border-destructive" : ""}`}
-                    {...register("email")}
-                  />
-                </div>
-                <FieldError
-                  errors={errors.email ? [errors.email] : undefined}
+    <AuthFormCard title={t("login.submit.label")}>
+      {/* `noValidate` : nos messages, pas ceux du navigateur. */}
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <FieldGroup>
+          <Field data-invalid={!!errors.email}>
+            <FieldLabel htmlFor="email">{t("login.email.label")}</FieldLabel>
+            <FieldContent>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder={t("login.email.placeholder")}
+                  className={`pl-10 ${errors.email ? "border-destructive" : ""}`}
+                  {...register("email")}
                 />
-              </FieldContent>
-            </Field>
+              </div>
+              <FieldError errors={errors.email ? [errors.email] : undefined} />
+            </FieldContent>
+          </Field>
 
-            <Field data-invalid={!!errors.password}>
-              <FieldLabel htmlFor="password">
-                {t("login.password.label")}
-              </FieldLabel>
-              <FieldContent>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                  <Input
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    placeholder={t("login.password.placeholder")}
-                    className={`pl-10 pr-10 ${errors.password ? "border-destructive" : ""}`}
-                    {...register("password")}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                    aria-label={
-                      showPassword
-                        ? t("login.password.hide")
-                        : t("login.password.show")
-                    }
-                  >
-                    {showPassword ? (
-                      <EyeOff className="h-5 w-5" />
-                    ) : (
-                      <Eye className="h-5 w-5" />
-                    )}
-                  </button>
-                </div>
-                <FieldError
-                  errors={errors.password ? [errors.password] : undefined}
+          <Field data-invalid={!!errors.password}>
+            <FieldLabel htmlFor="password">
+              {t("login.password.label")}
+            </FieldLabel>
+            <FieldContent>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder={t("login.password.placeholder")}
+                  className={`pl-10 pr-10 ${errors.password ? "border-destructive" : ""}`}
+                  {...register("password")}
                 />
-              </FieldContent>
-            </Field>
-          </FieldGroup>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
+                  aria-label={
+                    showPassword
+                      ? t("login.password.hide")
+                      : t("login.password.show")
+                  }
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-5 w-5" />
+                  ) : (
+                    <Eye className="h-5 w-5" />
+                  )}
+                </button>
+              </div>
+              <FieldError
+                errors={errors.password ? [errors.password] : undefined}
+              />
+            </FieldContent>
+          </Field>
+        </FieldGroup>
 
-          <LoadingButton
-            type="submit"
-            size="lg"
-            className="w-full bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-100 font-medium"
-            isBusy={isBusy}
-            label={t("login.submit.label")}
-            busyLabel={t("login.submit.busy")}
-            icon={<LogIn className="h-4 w-4" />}
-          />
-        </form>
-      </CardContent>
-    </Card>
+        <LoadingButton
+          type="submit"
+          size="lg"
+          className="w-full bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-100 font-medium"
+          isBusy={isBusy}
+          label={t("login.submit.label")}
+          busyLabel={t("login.submit.busy")}
+          icon={<LogIn className="h-4 w-4" />}
+        />
+      </form>
+    </AuthFormCard>
   );
 }

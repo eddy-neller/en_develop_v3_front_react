@@ -13,6 +13,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import AuthFormCard from "@/features/Auth/components/Layout/AuthFormCard";
 import { toast } from "sonner";
 import {
   createRegisterSchema,
@@ -90,159 +91,163 @@ export default function RegisterForm() {
   const isBusy = isSubmitting || mutation.isPending;
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-      {/* Honeypots */}
-      <input
-        type="text"
-        name="fake-username"
-        autoComplete="username"
-        className="sr-only"
-        tabIndex={-1}
-        aria-hidden="true"
-      />
-      <input
-        type="password"
-        name="fake-password"
-        autoComplete="password"
-        className="sr-only"
-        tabIndex={-1}
-        aria-hidden="true"
-      />
+    <AuthFormCard>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        {/* Honeypots */}
+        <input
+          type="text"
+          name="fake-username"
+          autoComplete="username"
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden="true"
+        />
+        <input
+          type="password"
+          name="fake-password"
+          autoComplete="password"
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden="true"
+        />
 
-      <FieldGroup>
-        {/* Email */}
-        <Field data-invalid={!!errors.email}>
-          <FieldLabel htmlFor="email">
-            {t("forms.register.email.label")}
-          </FieldLabel>
-          <FieldContent>
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                id="email"
-                type="email"
-                placeholder={t("forms.register.email.placeholder")}
-                className={`pl-10 ${errors.email ? "border-destructive" : ""}`}
-                {...register("email")}
-              />
-            </div>
-            <FieldError errors={errors.email ? [errors.email] : undefined} />
-          </FieldContent>
-        </Field>
+        <FieldGroup>
+          {/* Email */}
+          <Field data-invalid={!!errors.email}>
+            <FieldLabel htmlFor="email">
+              {t("forms.register.email.label")}
+            </FieldLabel>
+            <FieldContent>
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder={t("forms.register.email.placeholder")}
+                  className={`pl-10 ${errors.email ? "border-destructive" : ""}`}
+                  {...register("email")}
+                />
+              </div>
+              <FieldError errors={errors.email ? [errors.email] : undefined} />
+            </FieldContent>
+          </Field>
 
-        {/* Username */}
-        <Field data-invalid={!!errors.username}>
-          <FieldLabel htmlFor="username">
-            {t("forms.register.username.label")}
-          </FieldLabel>
-          <FieldContent>
-            <div className="relative">
-              <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                id="username"
-                type="text"
-                placeholder={t("forms.register.username.placeholder")}
-                autoComplete="off"
-                className={`pl-10 ${errors.username ? "border-destructive" : ""}`}
-                {...register("username")}
+          {/* Username */}
+          <Field data-invalid={!!errors.username}>
+            <FieldLabel htmlFor="username">
+              {t("forms.register.username.label")}
+            </FieldLabel>
+            <FieldContent>
+              <div className="relative">
+                <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  id="username"
+                  type="text"
+                  placeholder={t("forms.register.username.placeholder")}
+                  autoComplete="off"
+                  className={`pl-10 ${errors.username ? "border-destructive" : ""}`}
+                  {...register("username")}
+                />
+              </div>
+              <FieldError
+                errors={errors.username ? [errors.username] : undefined}
               />
-            </div>
-            <FieldError
-              errors={errors.username ? [errors.username] : undefined}
-            />
-          </FieldContent>
-        </Field>
+            </FieldContent>
+          </Field>
 
-        {/* Password */}
-        <Field data-invalid={!!errors.password}>
-          <FieldLabel htmlFor="password">
-            {t("forms.register.password.label")}
-          </FieldLabel>
-          <FieldContent>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                placeholder={t("forms.register.password.placeholder")}
-                autoComplete="off"
-                className={`pl-10 pr-10 ${errors.password ? "border-destructive" : ""}`}
-                {...register("password", { deps: "confirmPassword" })}
+          {/* Password */}
+          <Field data-invalid={!!errors.password}>
+            <FieldLabel htmlFor="password">
+              {t("forms.register.password.label")}
+            </FieldLabel>
+            <FieldContent>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder={t("forms.register.password.placeholder")}
+                  autoComplete="off"
+                  className={`pl-10 pr-10 ${errors.password ? "border-destructive" : ""}`}
+                  {...register("password", { deps: "confirmPassword" })}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
+                  aria-label={
+                    showPassword
+                      ? t("forms.register.password.hide")
+                      : t("forms.register.password.show")
+                  }
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-5 w-5" />
+                  ) : (
+                    <Eye className="h-5 w-5" />
+                  )}
+                </button>
+              </div>
+              <FieldError
+                errors={errors.password ? [errors.password] : undefined}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                aria-label={
-                  showPassword
-                    ? t("forms.register.password.hide")
-                    : t("forms.register.password.show")
+              <p className="text-sm text-muted-foreground mt-1">
+                {t("forms.register.hint.text")}
+              </p>
+            </FieldContent>
+          </Field>
+
+          {/* Confirm Password */}
+          <Field data-invalid={!!confirmPasswordError}>
+            <FieldLabel htmlFor="confirmPassword">
+              {t("forms.register.confirmPassword.label")}
+            </FieldLabel>
+            <FieldContent>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input
+                  id="confirmPassword"
+                  type={showConfirmPassword ? "text" : "password"}
+                  placeholder={t("forms.register.confirmPassword.placeholder")}
+                  className={`pl-10 pr-10 ${confirmPasswordError ? "border-destructive" : ""}`}
+                  {...register("confirmPassword")}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword((prev) => !prev)}
+                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
+                  aria-label={
+                    showConfirmPassword
+                      ? t("forms.register.confirmPassword.hide")
+                      : t("forms.register.confirmPassword.show")
+                  }
+                >
+                  {showConfirmPassword ? (
+                    <EyeOff className="h-5 w-5" />
+                  ) : (
+                    <Eye className="h-5 w-5" />
+                  )}
+                </button>
+              </div>
+              <FieldError
+                errors={
+                  confirmPasswordError ? [confirmPasswordError] : undefined
                 }
-              >
-                {showPassword ? (
-                  <EyeOff className="h-5 w-5" />
-                ) : (
-                  <Eye className="h-5 w-5" />
-                )}
-              </button>
-            </div>
-            <FieldError
-              errors={errors.password ? [errors.password] : undefined}
-            />
-            <p className="text-sm text-muted-foreground mt-1">
-              {t("forms.register.hint.text")}
-            </p>
-          </FieldContent>
-        </Field>
-
-        {/* Confirm Password */}
-        <Field data-invalid={!!confirmPasswordError}>
-          <FieldLabel htmlFor="confirmPassword">
-            {t("forms.register.confirmPassword.label")}
-          </FieldLabel>
-          <FieldContent>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              <Input
-                id="confirmPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                placeholder={t("forms.register.confirmPassword.placeholder")}
-                className={`pl-10 pr-10 ${confirmPasswordError ? "border-destructive" : ""}`}
-                {...register("confirmPassword")}
               />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword((prev) => !prev)}
-                className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
-                aria-label={
-                  showConfirmPassword
-                    ? t("forms.register.confirmPassword.hide")
-                    : t("forms.register.confirmPassword.show")
-                }
-              >
-                {showConfirmPassword ? (
-                  <EyeOff className="h-5 w-5" />
-                ) : (
-                  <Eye className="h-5 w-5" />
-                )}
-              </button>
-            </div>
-            <FieldError
-              errors={confirmPasswordError ? [confirmPasswordError] : undefined}
-            />
-          </FieldContent>
-        </Field>
-      </FieldGroup>
+            </FieldContent>
+          </Field>
+        </FieldGroup>
 
-      <LoadingButton
-        type="submit"
-        size="lg"
-        className="w-full bg-blue-600 text-white hover:bg-blue-700 font-medium"
-        isBusy={isBusy}
-        label={t("forms.register.submit.label")}
-        busyLabel={t("forms.register.submit.busy")}
-        icon={<UserPlus className="h-4 w-4" />}
-      />
-    </form>
+        <LoadingButton
+          type="submit"
+          size="lg"
+          className="w-full bg-blue-600 text-white hover:bg-blue-700 font-medium"
+          isBusy={isBusy}
+          label={t("forms.register.submit.label")}
+          busyLabel={t("forms.register.submit.busy")}
+          icon={<UserPlus className="h-4 w-4" />}
+        />
+      </form>
+    </AuthFormCard>
   );
 }
