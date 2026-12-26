@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { Mail, Send } from "lucide-react";
-import LoadingButton from "@/components/LoadingButton";
+import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
 import { Input } from "@/components/ui/input";
 import {
   Field,
@@ -97,17 +97,12 @@ export default function RegisterActivationEmailResendForm() {
         </Field>
       </FieldGroup>
 
-      <div className="flex justify-center">
-        <LoadingButton
-          variant="default"
-          type="submit"
-          isBusy={isBusy}
-          icon={<Send className="h-4 w-4" />}
-          label={t("validation.forms.resendActivation.submit.label")}
-          busyLabel={t("validation.forms.resendActivation.submit.busy")}
-          className="bg-blue-600 hover:bg-blue-700 text-white"
-        />
-      </div>
+      <AuthSubmitButton
+        isBusy={isBusy}
+        label={t("validation.forms.resendActivation.submit.label")}
+        busyLabel={t("validation.forms.resendActivation.submit.busy")}
+        icon={<Send />}
+      />
     </form>
   );
 }

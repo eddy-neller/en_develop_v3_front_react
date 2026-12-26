@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import { Mail, Send } from "lucide-react";
-import LoadingButton from "@/components/LoadingButton";
+import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
 import { Input } from "@/components/ui/input";
 import {
   Field,
@@ -89,17 +89,12 @@ export default function ResetPasswordRequestForm() {
           </Field>
         </FieldGroup>
 
-        <div className="flex justify-center">
-          <LoadingButton
-            variant="default"
-            type="submit"
-            isBusy={isBusy}
-            icon={<Send className="h-4 w-4" />}
-            label={t("forms.resetRequest.submit.label")}
-            busyLabel={t("forms.resetRequest.submit.busy")}
-            className="bg-blue-600 hover:bg-blue-700 text-white"
-          />
-        </div>
+        <AuthSubmitButton
+          isBusy={isBusy}
+          label={t("forms.resetRequest.submit.label")}
+          busyLabel={t("forms.resetRequest.submit.busy")}
+          icon={<Send />}
+        />
       </form>
     </AuthFormCard>
   );

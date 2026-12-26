@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import { Eye, EyeOff, Lock, CheckCircle } from "lucide-react";
-import LoadingButton from "@/components/LoadingButton";
+import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
 import { Input } from "@/components/ui/input";
 import {
   Field,
@@ -205,17 +205,12 @@ export default function ResetPasswordConfirmForm({
           </Field>
         </FieldGroup>
 
-        <div className="flex justify-center">
-          <LoadingButton
-            variant="default"
-            type="submit"
-            isBusy={isBusy}
-            icon={<CheckCircle className="h-4 w-4" />}
-            label={t("forms.resetConfirm.submit.label")}
-            busyLabel={t("forms.resetConfirm.submit.busy")}
-            className="bg-blue-600 hover:bg-blue-700 text-white"
-          />
-        </div>
+        <AuthSubmitButton
+          isBusy={isBusy}
+          label={t("forms.resetConfirm.submit.label")}
+          busyLabel={t("forms.resetConfirm.submit.busy")}
+          icon={<CheckCircle />}
+        />
       </form>
     </AuthFormCard>
   );

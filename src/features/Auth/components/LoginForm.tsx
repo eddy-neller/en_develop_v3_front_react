@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Mail, Lock, LogIn } from "lucide-react";
-import LoadingButton from "@/components/LoadingButton";
+import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
 import { Input } from "@/components/ui/input";
 import {
   Field,
@@ -98,14 +98,11 @@ export default function LoginForm() {
           </Field>
         </FieldGroup>
 
-        <LoadingButton
-          type="submit"
-          size="lg"
-          className="w-full bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-50 dark:text-slate-900 dark:hover:bg-slate-100 font-medium"
+        <AuthSubmitButton
           isBusy={isBusy}
           label={t("login.submit.label")}
           busyLabel={t("login.submit.busy")}
-          icon={<LogIn className="h-4 w-4" />}
+          icon={<LogIn />}
         />
       </form>
     </AuthFormCard>

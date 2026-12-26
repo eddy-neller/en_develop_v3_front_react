@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
 import { useMutation } from "@tanstack/react-query";
 import { Eye, EyeOff, Mail, Lock, User, UserPlus } from "lucide-react";
-import LoadingButton from "@/components/LoadingButton";
+import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
 import { Input } from "@/components/ui/input";
 import {
   Field,
@@ -238,14 +238,11 @@ export default function RegisterForm() {
           </Field>
         </FieldGroup>
 
-        <LoadingButton
-          type="submit"
-          size="lg"
-          className="w-full bg-blue-600 text-white hover:bg-blue-700 font-medium"
+        <AuthSubmitButton
           isBusy={isBusy}
           label={t("forms.register.submit.label")}
           busyLabel={t("forms.register.submit.busy")}
-          icon={<UserPlus className="h-4 w-4" />}
+          icon={<UserPlus />}
         />
       </form>
     </AuthFormCard>
