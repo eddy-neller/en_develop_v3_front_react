@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Mail, Lock, LogIn } from "lucide-react";
 import AuthSubmitButton from "@/features/Auth/components/AuthSubmitButton";
-import AuthInput from "@/features/Auth/components/AuthInput";
+import { Input } from "@/components/ui/input";
 import {
   Field,
   FieldContent,
@@ -48,7 +48,7 @@ export default function LoginForm() {
             <FieldContent>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <AuthInput
+                <Input
                   id="email"
                   type="email"
                   placeholder={t("login.email.placeholder")}
@@ -67,7 +67,7 @@ export default function LoginForm() {
             <FieldContent>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <AuthInput
+                <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
                   placeholder={t("login.password.placeholder")}

@@ -52,8 +52,7 @@ Use the existing feature-first layout.
   `AuthCard`, `AuthFormCard` (the frame around a form's fields; `title` only
   when the page heading does not already name the form), `AuthHero`,
   `AuthStatusHero`, `BenefitItem`, `AuthInfoBox`.
-  The forms' fields and submit button are `AuthInput` and `AuthSubmitButton`,
-  one level up.
+  The forms share `AuthSubmitButton`, one level up.
 - `src/lib/api/`: cross-cutting API clients, especially the shared Axios
   `httpClient`.
 - `src/lib/utils/`: shared helpers, query keys, permission rules, test helpers,
@@ -696,6 +695,9 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 - **Tailwind 4 spacing**: `space-x/y-*` sets the margin on the *end* of each
   child but the last, so a child's own margin in the same axis overrides or
   adds to it. Prefer `flex` / `grid` with `gap-*` for new layouts.
+- **Form fields** are gray (`bg-muted`) in light mode, set apart from their
+  white card. `Input`, `Textarea`, `SelectTrigger` and `InputGroup` carry it:
+  don't set it per form, and give a read-only field `bg-transparent`.
 - **No Sass**: style with Tailwind classes; avoid adding global CSS to
   `src/index.css` unless the styling is genuinely shared.
 - **Icons**: `lucide-react` only (set as `iconLibrary` in `components.json`).

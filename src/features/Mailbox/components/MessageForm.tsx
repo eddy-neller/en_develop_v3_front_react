@@ -190,7 +190,7 @@ export default function MessageForm({
                 // Figé comme le destinataire d'une réponse : il en a l'air.
                 className={cn(
                   isAnswer &&
-                    "cursor-default bg-muted text-muted-foreground dark:bg-muted"
+                    "cursor-default bg-transparent text-muted-foreground shadow-none dark:bg-muted"
                 )}
                 aria-invalid={!!errors.subject}
                 {...register("subject")}
