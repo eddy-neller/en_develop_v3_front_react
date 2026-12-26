@@ -40,7 +40,7 @@
   },
   "card": {
     "anonymous": "Membre",
-    "since": "Depuis {{date}}",
+    "since": "Depuis le {{date}}",
     "askedAt": "Demande du {{date}}",
     "state": {
       "pending": "En attente",
