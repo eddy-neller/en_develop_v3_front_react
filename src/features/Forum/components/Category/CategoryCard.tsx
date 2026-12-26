@@ -22,7 +22,7 @@ export default function CategoryCard({
 
   return (
     <Card className="gap-0 overflow-hidden py-0">
-      <CardHeader className="border-b bg-muted px-4 py-3">
+      <CardHeader className="border-b bg-muted px-4 py-3 [.border-b]:pb-3">
         <CardTitle className="text-base">{title}</CardTitle>
         {description && (
           <p className="text-sm text-muted-foreground">{description}</p>

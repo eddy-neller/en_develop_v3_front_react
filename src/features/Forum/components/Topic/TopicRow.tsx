@@ -80,12 +80,12 @@ export default function TopicRow({
         </div>
       </div>
       <p className="text-sm md:text-center">
-        <span className="md:sr-only">{t("topics.headers.answers")} : </span>
+        <span className="md:sr-only">{t("topicCard.answers")} </span>
         {/* Les réponses, sans le message initial. */}
         <span className="font-semibold">{Math.max(0, topic.nbPost - 1)}</span>
       </p>
       <p className="text-sm md:text-center">
-        <span className="md:sr-only">{t("topics.headers.views")} : </span>
+        <span className="md:sr-only">{t("topicCard.views")} </span>
         <span className="font-semibold">{topic.nbView}</span>
       </p>
       <div className="md:text-right">

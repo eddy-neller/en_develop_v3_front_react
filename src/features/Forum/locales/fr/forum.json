@@ -26,6 +26,10 @@
       "label": "Ajouter un nouveau sujet",
       "message": "pour ajouter un sujet"
     },
+    "counts": {
+      "discussions": "Discussions :",
+      "messages": "Messages :"
+    },
     "headers": {
       "forums": "Forums",
       "discussions": "Discussions",

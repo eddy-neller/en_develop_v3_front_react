@@ -36,16 +36,15 @@ export default function CategoryRow({ category }: CategoryRowProps) {
         )}
       </div>
       <p className="text-sm md:text-center">
-        <span className="md:sr-only">
-          {t("category.headers.discussions")} :{" "}
-        </span>
+        <span className="md:sr-only">{t("category.counts.discussions")} </span>
         <span className="font-semibold">{category.nbTopic}</span>
       </p>
       <p className="text-sm md:text-center">
-        <span className="md:sr-only">{t("category.headers.messages")} : </span>
+        <span className="md:sr-only">{t("category.counts.messages")} </span>
         <span className="font-semibold">{category.nbPost}</span>
       </p>
-      <div className="md:text-right">
+      {/* `min-w-0` : sans lui, un long titre déborde au lieu de finir par « … ». */}
+      <div className="min-w-0 md:text-right">
         <LastPost
           lastPost={lastPost}
           to={lastPost ? `/forum/topic/${lastPost.topicId}?page=last` : ""}

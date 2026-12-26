@@ -26,6 +26,10 @@
       "label": "Add a new topic",
       "message": "to add a topic"
     },
+    "counts": {
+      "discussions": "Topics:",
+      "messages": "Posts:"
+    },
     "headers": {
       "forums": "Forums",
       "discussions": "Topics",

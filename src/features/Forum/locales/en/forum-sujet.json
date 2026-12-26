@@ -40,6 +40,8 @@
     "open": "Open topic",
     "pinned": "Pinned",
     "by": "by",
+    "answers": "Replies:",
+    "views": "Views:",
     "select": "Select the topic \"{{title}}\"",
     "edit": "Edit the topic",
     "move": "Move the topic",

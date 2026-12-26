@@ -40,6 +40,8 @@
     "open": "Discussion ouverte",
     "pinned": "Épinglé",
     "by": "par",
+    "answers": "Réponses :",
+    "views": "Vues :",
     "select": "Sélectionner le sujet « {{title}} »",
     "edit": "Modifier le sujet",
     "move": "Déplacer le sujet",
