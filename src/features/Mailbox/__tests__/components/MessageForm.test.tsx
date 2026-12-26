@@ -55,4 +55,22 @@ describe("MessageForm", () => {
     setup(8);
     expect(await findMember("member8")).toBeDisabled();
   });
+
+  it("should describe each invalid field by its own error", async () => {
+    const user = userEvent.setup();
+    setup(0);
+
+    await user.click(screen.getByRole("button", { name: "Send the message" }));
+
+    expect(await screen.findAllByRole("alert")).toHaveLength(3);
+    for (const [role, name] of [
+      ["searchbox", "Search a member"],
+      ["textbox", "Subject"],
+      ["textbox", "Message"],
+    ] as const) {
+      const field = screen.getByRole(role, { name });
+      expect(field).toBeInvalid();
+      expect(field).toHaveAccessibleDescription(/\S/);
+    }
+  });
 });

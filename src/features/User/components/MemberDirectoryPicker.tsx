@@ -80,6 +80,8 @@ interface MemberDirectoryPickerProps {
   // Dans un formulaire : les membres n'apparaissent que pendant une recherche,
   // et un choix referme la liste. Sinon, ils sont listés d'emblée.
   readonly searchOnly?: boolean;
+  // Le choix manque ou est refusé : la recherche se signale en erreur.
+  readonly isInvalid?: boolean;
 }
 
 // Le choix d'un membre dans l'annuaire (`/community/members/others`), comme
@@ -89,6 +91,7 @@ export default function MemberDirectoryPicker({
   onPick,
   isDisabled,
   searchOnly = false,
+  isInvalid = false,
 }: MemberDirectoryPickerProps) {
   const { t } = useTranslation("user");
   const searchId = useId();
@@ -127,6 +130,7 @@ export default function MemberDirectoryPicker({
           }}
           placeholder={t("memberPicker.placeholder")}
           autoComplete="off"
+          aria-invalid={isInvalid}
         />
       </div>
       {showResults && (

@@ -644,6 +644,11 @@ buttons use the project's `LoadingButton` (combines `Button` + `Spinner`,
 manages `aria-busy` and `disabled`). Server-side validation errors are mapped to
 form fields via `handleAxiosError(error, setError, true, defaultMessage)`.
 
+A field in error gets `aria-invalid={!!errors.x}`: `Input` and `Textarea` then
+turn red and point `aria-describedby` at the `FieldError` of the same `Field`
+(or `FieldSet`). Don't write that id by hand, and keep one `FieldError` per
+`Field`.
+
 For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 `src/lib/utils/form.ts`** rather than redefining them per schema.
 

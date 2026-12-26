@@ -154,6 +154,7 @@ export default function MessageForm({
                   {!isAnswer && (
                     <MemberDirectoryPicker
                       searchOnly
+                      isInvalid={!!errors.recipientIds}
                       isDisabled={(member) =>
                         field.value.length >= RECIPIENTS_MAX ||
                         field.value.includes(member.userAccountId)

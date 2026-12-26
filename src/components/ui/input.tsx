@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useFieldDescribedBy } from "@/components/ui/field"
 import { cn } from "@/lib/utils"
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
@@ -13,6 +14,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
         className
       )}
       {...props}
+      aria-describedby={useFieldDescribedBy(props)}
     />
   )
 }
