@@ -19,6 +19,8 @@
   },
   "category": {
     "label": "Catégorie {{name}}",
+    "rootTopics_one": "{{count}} sujet dans {{name}}",
+    "rootTopics_other": "{{count}} sujets dans {{name}}",
     "subcategories": "Sous-catégories",
     "addButton": {
       "label": "Ajouter un nouveau sujet",

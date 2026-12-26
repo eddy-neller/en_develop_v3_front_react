@@ -19,6 +19,8 @@
   },
   "category": {
     "label": "Category {{name}}",
+    "rootTopics_one": "{{count}} topic in {{name}}",
+    "rootTopics_other": "{{count}} topics in {{name}}",
     "subcategories": "Subcategories",
     "addButton": {
       "label": "Add a new topic",

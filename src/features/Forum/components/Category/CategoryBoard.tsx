@@ -37,6 +37,18 @@ export default function CategoryBoard({ root }: CategoryBoardProps) {
       ) : (
         <CategoryRow category={root} />
       )}
+      {/* Les sujets posés dans la racine elle-même : aucun de ses forums ne les
+          compte, sa page les liste. */}
+      {root.children.length > 0 && root.nbTopic > 0 && (
+        <li className="px-4 py-3 text-sm">
+          <Link
+            to={`/forum/category/${root.id}`}
+            className="text-primary hover:underline"
+          >
+            {t("category.rootTopics", { count: root.nbTopic, name })}
+          </Link>
+        </li>
+      )}
     </CategoryCard>
   );
 }

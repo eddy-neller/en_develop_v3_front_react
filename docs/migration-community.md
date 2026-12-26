@@ -279,8 +279,9 @@ utilisateur, et le Forum en dernier.
       en_develop ; entrée « Forum » dans le menu « Modules ».
       Différences imposées par le back : deux niveaux de catégories (racine et
       sous-catégories) au lieu des catégories et thèmes ; une racine sans
-      sous-catégorie est son propre forum, et la page d'une catégorie liste
-      aussi les sujets de ses sous-catégories. Routes en anglais
+      sous-catégorie est son propre forum. La page d'une catégorie liste ses
+      seuls sujets, sans ceux de ses sous-catégories ; l'accueil signale ceux
+      d'une racine (« 2 sujets dans Games »). Routes en anglais
       (`category`, `topic` au lieu de `theme`, `sujet`). Ni avatar ni rôle sous
       l'auteur d'un message : le service ne les connaît pas (initiales).
       Ajout : les liens « dernier message » ouvrent la dernière page du sujet

@@ -161,6 +161,21 @@ describe("Forum pages", () => {
       );
     });
 
+    it("should link to the topics placed directly in a root", async () => {
+      vi.mocked(getCategories).mockResolvedValue([
+        { ...community, nbTopic: 2 },
+        { ...categories[1], nbTopic: 3 },
+      ]);
+      setup("/forum");
+      expect(
+        await screen.findByRole("link", { name: "2 topics in Community" })
+      ).toHaveAttribute("href", `/forum/category/${community.id}`);
+      // Une racine sans sous-catégorie les compte déjà sur sa ligne.
+      expect(
+        screen.queryByRole("link", { name: /topics in Announcements/ })
+      ).not.toBeInTheDocument();
+    });
+
     it("should list the rights of a visitor", async () => {
       setup("/forum");
       const perms = await screen.findByRole("list", {
