@@ -10,6 +10,7 @@ import Spinner from "@/components/Spinner";
 import PageShell from "@/components/layout/PageShell";
 import { Button } from "@/components/ui/button";
 import MessageDetailCard from "@/features/Mailbox/components/MessageDetailCard";
+import NewMessageLink from "@/features/Mailbox/components/NewMessageLink";
 import {
   useChangeMessageState,
   useDeleteMessage,
@@ -178,6 +179,7 @@ export default function MessageDetailPage() {
       </Helmet>
 
       <PageShell>
+        <NewMessageLink />
         <MessageDetailCard message={message} actions={actions} />
       </PageShell>
     </>

@@ -1,13 +1,11 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
-import { SquarePlus } from "lucide-react";
 import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import PageHeader from "@/components/layout/PageHeader";
 import PageShell from "@/components/layout/PageShell";
-import { Button } from "@/components/ui/button";
 import MessageList from "@/features/Mailbox/components/MessageList";
+import NewMessageLink from "@/features/Mailbox/components/NewMessageLink";
 
 export default function InboxPage() {
   const { t } = useTranslation("mailbox");
@@ -33,14 +31,7 @@ export default function InboxPage() {
 
       <PageShell>
         <PageHeader title={t("title")}>{t("inbox.tagline")}</PageHeader>
-        <div className="mb-6 text-center">
-          <Button asChild>
-            <Link to="/user/mailbox/add">
-              <SquarePlus aria-hidden="true" />
-              {t("nav.newMessage")}
-            </Link>
-          </Button>
-        </div>
+        <NewMessageLink />
         <MessageList />
       </PageShell>
     </>

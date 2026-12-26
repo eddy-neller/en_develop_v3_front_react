@@ -361,6 +361,13 @@ describe("Mailbox pages", () => {
       ).toHaveAttribute("href", `/user/mailbox/answer/${message.id}`);
     });
 
+    it("should link to the new message form", async () => {
+      setup(`/user/mailbox/${message.id}`);
+      expect(
+        await screen.findByRole("link", { name: "New message" })
+      ).toHaveAttribute("href", "/user/mailbox/add");
+    });
+
     it("should archive the message once confirmed", async () => {
       const user = userEvent.setup();
       setup(`/user/mailbox/${message.id}`);
