@@ -203,10 +203,16 @@ describe("contact mutations", () => {
     });
   });
 
-  it("should expose a failed deletion", async () => {
+  it("should refresh the address book after a failed deletion too", async () => {
     vi.mocked(deleteContact).mockRejectedValueOnce(new Error("Forbidden"));
-    const { result } = renderHookTest({ useHook: () => useDeleteContact() });
+    const { result, queryClient } = renderHookTest({
+      useHook: () => useDeleteContact(),
+    });
+    const invalidate = vi.spyOn(queryClient, "invalidateQueries");
     result.current.mutate("id-1");
     await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(invalidate).toHaveBeenCalledWith({
+      queryKey: contactKeys.mine("user-a"),
+    });
   });
 });

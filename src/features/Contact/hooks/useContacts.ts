@@ -64,7 +64,8 @@ export const useReceivedContactCount = () => {
 };
 
 // Une demande change les trois onglets et le compteur : on relit tout le
-// carnet du membre connecté.
+// carnet du membre connecté. Après un refus aussi (`onSettled`) : la demande a
+// pu être retirée ou acceptée entre-temps, et sa carte ne doit pas rester.
 const useInvalidateContacts = () => {
   const queryClient = useQueryClient();
   const userId = useAuthUser()?.id;
@@ -78,7 +79,7 @@ export const useAddContact = () => {
 
   return useMutation({
     mutationFn: (payload: ContactCreatePayload) => addContact(payload),
-    onSuccess: invalidate,
+    onSettled: invalidate,
   });
 };
 
@@ -93,7 +94,7 @@ export const useAnswerContact = () => {
       id: string;
       payload: ContactAnswerPayload;
     }) => answerContact(id, payload),
-    onSuccess: invalidate,
+    onSettled: invalidate,
   });
 };
 
@@ -102,6 +103,6 @@ export const useDeleteContact = () => {
 
   return useMutation({
     mutationFn: (id: string) => deleteContact(id),
-    onSuccess: invalidate,
+    onSettled: invalidate,
   });
 };
