@@ -99,7 +99,7 @@ export default function EditPasswordForm() {
                   <button
                     type="button"
                     onClick={() => setShowCurrentPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
                     aria-label={
                       showCurrentPassword
                         ? t("forms.editPassword.current.hide")
@@ -145,7 +145,7 @@ export default function EditPasswordForm() {
                   <button
                     type="button"
                     onClick={() => setShowNewPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
                     aria-label={
                       showNewPassword
                         ? t("forms.editPassword.new.hide")
@@ -188,7 +188,7 @@ export default function EditPasswordForm() {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
                     aria-label={
                       showConfirmPassword
                         ? t("forms.editPassword.confirm.hide")

@@ -134,7 +134,7 @@ export default function ResetPasswordConfirmForm({
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
                 aria-label={
                   showPassword
                     ? t("forms.resetConfirm.newPassword.hide")
@@ -178,7 +178,7 @@ export default function ResetPasswordConfirmForm({
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword((prev) => !prev)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-2 text-muted-foreground hover:text-foreground"
                 aria-label={
                   showConfirmPassword
                     ? t("forms.resetConfirm.confirmNewPassword.hide")
