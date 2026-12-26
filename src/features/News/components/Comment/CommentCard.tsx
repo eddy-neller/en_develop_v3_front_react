@@ -80,7 +80,7 @@ export default function CommentCard({
           </p>
           {actions}
         </div>
-        <Separator className="my-3 bg-gray-800" />
+        <Separator className="my-3 bg-foreground/60" />
         <p className="whitespace-pre-line wrap-break-word">{comment.content}</p>
         {isEdited(comment.createdAt, comment.updatedAt) && (
           <p className="mt-2 text-right text-sm text-muted-foreground">

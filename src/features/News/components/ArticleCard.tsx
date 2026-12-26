@@ -110,7 +110,7 @@ export default function ArticleCard(props: ArticleCardProps) {
             ))}
           {props.isDetail && (
             <>
-              <p className="whitespace-pre-line wrap-break-word leading-relaxed text-muted-foreground">
+              <p className="whitespace-pre-line wrap-break-word leading-relaxed text-foreground">
                 {props.article.content}
               </p>
               {isEdited(article.createdAt, props.article.updatedAt) && (
