@@ -51,7 +51,8 @@ export default function LoginForm() {
                   id="email"
                   type="email"
                   placeholder={t("login.email.placeholder")}
-                  className={`pl-10 ${errors.email ? "border-destructive" : ""}`}
+                  className="pl-10"
+                  aria-invalid={!!errors.email}
                   {...register("email")}
                 />
               </div>

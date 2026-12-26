@@ -80,7 +80,8 @@ export default function ResetPasswordRequestForm() {
                   id="email"
                   type="email"
                   placeholder={t("forms.resetRequest.email.placeholder")}
-                  className={`pl-10 ${errors.email ? "border-destructive" : ""}`}
+                  className="pl-10"
+                  aria-invalid={!!errors.email}
                   {...register("email")}
                 />
               </div>

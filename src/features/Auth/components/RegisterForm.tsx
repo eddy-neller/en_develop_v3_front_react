@@ -122,7 +122,8 @@ export default function RegisterForm() {
                   id="email"
                   type="email"
                   placeholder={t("forms.register.email.placeholder")}
-                  className={`pl-10 ${errors.email ? "border-destructive" : ""}`}
+                  className="pl-10"
+                  aria-invalid={!!errors.email}
                   {...register("email")}
                 />
               </div>
@@ -143,7 +144,8 @@ export default function RegisterForm() {
                   type="text"
                   placeholder={t("forms.register.username.placeholder")}
                   autoComplete="off"
-                  className={`pl-10 ${errors.username ? "border-destructive" : ""}`}
+                  className="pl-10"
+                  aria-invalid={!!errors.username}
                   {...register("username")}
                 />
               </div>

@@ -88,7 +88,8 @@ export default function RegisterActivationEmailResendForm() {
                 placeholder={t(
                   "validation.forms.resendActivation.email.placeholder"
                 )}
-                className={`pl-10 ${errors.email ? "border-destructive" : ""}`}
+                className="pl-10"
+                aria-invalid={!!errors.email}
                 {...register("email")}
               />
             </div>
