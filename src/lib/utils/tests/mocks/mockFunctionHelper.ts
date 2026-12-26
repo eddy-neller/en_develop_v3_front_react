@@ -25,6 +25,9 @@ vi.mock("@/lib/utils/helper.ts", () => ({
     const total = Math.max(0, Math.floor(seconds));
     return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
   }),
+  formatNumber: vi.fn((value: number, locale: string) =>
+    new Intl.NumberFormat(locale).format(value)
+  ),
   truncate: vi.fn((text: string, chars: number = 25) => {
     if (text.length <= chars) {
       return text;

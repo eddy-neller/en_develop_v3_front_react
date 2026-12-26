@@ -36,7 +36,7 @@ describe("JukeboxTracklist", () => {
     const rows = within(list()).getAllByRole("listitem");
     expect(rows).toHaveLength(3);
     expect(rows[0]).toHaveTextContent("1");
-    expect(within(rows[0]).getByText("7375 listens")).toBeInTheDocument();
+    expect(within(rows[0]).getByText("7,375 listens")).toBeInTheDocument();
     expect(within(rows[0]).getByText("3:58")).toBeInTheDocument();
     expect(within(rows[0]).getByText("Most played")).toBeInTheDocument();
     expect(within(rows[1]).queryByText("Most played")).not.toBeInTheDocument();

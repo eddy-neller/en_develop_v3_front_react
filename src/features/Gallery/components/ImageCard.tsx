@@ -1,6 +1,6 @@
 import { Eye, Flame, Maximize2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { formatFileSize } from "@/lib/utils/helper";
+import { formatFileSize, formatNumber } from "@/lib/utils/helper";
 import { resolveStaticUrl } from "@/lib/utils/url";
 import { cn } from "@/lib/utils";
 import type { GalleryImage } from "@/features/Gallery/types/gallery";
@@ -25,7 +25,7 @@ export default function ImageCard({
   featured = false,
   onView,
 }: ImageCardProps) {
-  const { t } = useTranslation("gallery");
+  const { t, i18n } = useTranslation("gallery");
   const src = resolveStaticUrl(image.imageUrl);
 
   // Le lien couvre la tuile ; les informations, posées dessus, restent hors de
@@ -83,7 +83,9 @@ export default function ImageCard({
         </span>
         <span className="inline-flex items-center gap-1 font-medium text-white">
           <Eye className="size-3.5" aria-hidden="true" />
-          <span aria-hidden="true">{image.nbView}</span>
+          <span aria-hidden="true">
+            {formatNumber(image.nbView, i18n.language)}
+          </span>
           <span className="sr-only">
             {t("images.views", { count: image.nbView })}
           </span>

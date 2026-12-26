@@ -4,7 +4,11 @@ import Paginate from "@/components/Paginate";
 import Equalizer from "@/features/Jukebox/components/Equalizer";
 import { SONGS_PER_PAGE } from "@/features/Jukebox/hooks/useJukebox";
 import type { JukeboxSong } from "@/features/Jukebox/types/jukebox";
-import { formatDuration, formatFileSize } from "@/lib/utils/helper";
+import {
+  formatDuration,
+  formatFileSize,
+  formatNumber,
+} from "@/lib/utils/helper";
 import { cn } from "@/lib/utils";
 
 interface JukeboxTracklistProps {
@@ -36,7 +40,7 @@ export default function JukeboxTracklist({
   playing,
   onPlaySong,
 }: JukeboxTracklistProps) {
-  const { t } = useTranslation("jukebox");
+  const { t, i18n } = useTranslation("jukebox");
 
   if (songs.length === 0) {
     return (
@@ -95,6 +99,7 @@ export default function JukeboxTracklist({
           {songs.map((song, index) => {
             const current = song.id === currentSongId;
             const number = firstNumber + index;
+            const listens = formatNumber(song.nbListen, i18n.language);
             const mostPlayed = number === 1 && song.nbListen > 0;
 
             return (
@@ -151,7 +156,7 @@ export default function JukeboxTracklist({
                       className="inline-flex items-center gap-1 tabular-nums sm:hidden"
                     >
                       <Headphones className="size-3" />
-                      {song.nbListen}
+                      {listens}
                     </span>
                     <span className="sr-only">
                       {t("songs.listens", { count: song.nbListen })}
@@ -162,7 +167,7 @@ export default function JukeboxTracklist({
                   aria-hidden="true"
                   className="hidden justify-end text-sm tabular-nums text-muted-foreground sm:flex"
                 >
-                  {song.nbListen}
+                  {listens}
                 </span>
                 <span className="text-right text-sm tabular-nums text-muted-foreground">
                   {formatDuration(song.msDuration / 1000)}

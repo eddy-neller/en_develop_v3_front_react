@@ -41,19 +41,19 @@ describe("ImageCard", () => {
     expect(
       screen.getByText(`1024 × 768 (${formatFileSize(images[0].weight)})`)
     ).toBeInTheDocument();
-    expect(screen.getByText("2661 views")).toBeInTheDocument();
+    expect(screen.getByText("2,661 views")).toBeInTheDocument();
   });
 
   it("should keep the size and the views out of the link name", () => {
     setup();
 
     const figure = screen.getByRole("figure");
-    expect(figure).toHaveTextContent("2661 views");
+    expect(figure).toHaveTextContent("2,661 views");
     expect(
       screen.getByRole("link", {
         name: "Open Animaux, image 4 in full size (new tab)",
       })
-    ).not.toHaveTextContent("2661 views");
+    ).not.toHaveTextContent("2,661 views");
   });
 
   it("should flag the featured image as the most viewed", () => {

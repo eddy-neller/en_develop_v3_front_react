@@ -2,6 +2,7 @@ import {
   diffForHumans,
   formatDate,
   formatDuration,
+  formatNumber,
   formatPrice,
   truncate,
 } from "@/lib/utils/helper";
@@ -61,6 +62,15 @@ describe("formatPrice", () => {
     expect(numberFormatSpy).toHaveBeenCalledTimes(3);
 
     numberFormatSpy.mockRestore();
+  });
+});
+
+describe("formatNumber", () => {
+  it("should separate the thousands as the locale does", () => {
+    expect(formatNumber(9960, "en")).toBe("9,960");
+    // Espace fine insécable en français.
+    expect(formatNumber(9960, "fr")).toBe("9\u202f960");
+    expect(formatNumber(960, "fr")).toBe("960");
   });
 });
 

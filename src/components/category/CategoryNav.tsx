@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigationType, useSearchParams } from "react-router";
 import { categoryLink } from "@/lib/utils/categoryLink";
+import { formatNumber } from "@/lib/utils/helper";
 import { cn } from "@/lib/utils";
 
 export interface CategoryNavItem {
@@ -41,6 +43,7 @@ export default function CategoryNav({
   items,
   activeId,
 }: CategoryNavProps) {
+  const { i18n } = useTranslation();
   const endRef = useRef<HTMLDivElement>(null);
   const categoryId = useSearchParams()[0].get("cat");
   const previousCategoryIdRef = useRef(categoryId);
@@ -86,7 +89,7 @@ export default function CategoryNav({
                   aria-hidden="true"
                   className="text-xs tabular-nums opacity-60"
                 >
-                  {item.count}
+                  {formatNumber(item.count, i18n.language)}
                 </span>{" "}
                 <span className="sr-only">{item.countLabel}</span>
               </Link>

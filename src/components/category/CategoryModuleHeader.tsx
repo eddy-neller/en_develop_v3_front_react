@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { formatNumber } from "@/lib/utils/helper";
 
 export interface CategoryModuleStat {
   readonly key: string;
@@ -29,6 +31,8 @@ export default function CategoryModuleHeader({
   statsLabel,
   stats,
 }: CategoryModuleHeaderProps) {
+  const { i18n } = useTranslation();
+
   return (
     <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
       <div className="max-w-2xl">
@@ -54,7 +58,7 @@ export default function CategoryModuleHeader({
                 {stat.label}
               </dt>
               <dd className="text-3xl font-semibold tabular-nums text-foreground">
-                {stat.value}
+                {formatNumber(stat.value, i18n.language)}
               </dd>
             </div>
           ))}

@@ -268,9 +268,7 @@ describe("GalleryPage", () => {
     );
 
     expect(viewImage).toHaveBeenCalledWith(images[0].id);
-    expect(
-      await screen.findByText(`${images[0].nbView + 1} views`)
-    ).toBeInTheDocument();
+    expect(await screen.findByText("2,662 views")).toBeInTheDocument();
     expect(imagePageCalls()).toHaveLength(1);
   });
 });

@@ -159,6 +159,22 @@ const formatPrice = (
   return getPriceFormatter(locale, currency).format(price);
 };
 
+// Séparateur de milliers de la langue (« 9 960 », « 9,960 »). Un formateur par
+// langue, gardé pour la même raison que ceux des prix. Dans un texte traduit,
+// `{{count, number}}` fait le même travail.
+const numberFormatters = new Map<string, Intl.NumberFormat>();
+
+const formatNumber = (value: number, locale: string): string => {
+  let formatter = numberFormatters.get(locale);
+
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale);
+    numberFormatters.set(locale, formatter);
+  }
+
+  return formatter.format(value);
+};
+
 export {
   truncate,
   diffForHumans,
@@ -168,4 +184,5 @@ export {
   formatDuration,
   formatDate,
   formatPrice,
+  formatNumber,
 };
