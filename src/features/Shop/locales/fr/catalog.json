@@ -14,14 +14,11 @@
   },
   "category": {
     "productCount_one": "{{count}} produit",
-    "productCount_other": "{{count}} produits",
-    "level": "Niveau de catégorie {{level}}"
+    "productCount_other": "{{count}} produits"
   },
   "products": {
     "empty": "Aucun produit trouvé dans cette catégorie.",
     "regionLabel": "Produits",
-    "total_one": "{{count}} produit",
-    "total_other": "{{count}} produits",
     "view": "Voir {{title}}",
     "addToCart": "Ajouter au panier",
     "loginRequired": "Connectez-vous pour ajouter un produit au panier."

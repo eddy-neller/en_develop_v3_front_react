@@ -44,7 +44,6 @@
   "dashboard": {
     "welcome": "Welcome, {{username}}!",
     "welcomeBack": "Good to see you again",
-    "fallbackUsername": "User",
     "showProfile": "View profile",
     "editProfile": "Edit profile",
     "admin": {
