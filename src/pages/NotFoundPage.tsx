@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { Link } from "react-router";
 import { Helmet } from "react-helmet-async";
+import { useBreadcrumb } from "@/contexts/BreadcrumbContext";
 import { Button } from "@/components/ui/button";
 import { Home, Search } from "lucide-react";
 import StatusPage from "@/components/layout/StatusPage";
@@ -8,6 +10,12 @@ import { useTranslation } from "react-i18next";
 
 export default function NotFoundPage() {
   const { t } = useTranslation("notFound");
+  const { setBreadcrumbItems } = useBreadcrumb();
+
+  // Sinon le fil d'Ariane reste celui de la page précédente.
+  useEffect(() => {
+    setBreadcrumbItems([{ key: "not-found", title: t("title"), active: true }]);
+  }, [setBreadcrumbItems, t]);
 
   return (
     <>

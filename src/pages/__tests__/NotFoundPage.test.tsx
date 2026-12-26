@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 
 describe("NotFoundPage", () => {
@@ -20,7 +20,9 @@ describe("NotFoundPage", () => {
     setup();
 
     expect(await screen.findByText("404")).toBeInTheDocument();
-    expect(screen.getByText("Page not found")).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("main")).getAllByText("Page not found")
+    ).toHaveLength(2);
     expect(
       screen.getByText(
         /sorry, the page you are looking for does not exist or has been moved/i
@@ -33,5 +35,20 @@ describe("NotFoundPage", () => {
     expect(
       screen.getByRole("button", { name: /previous page/i })
     ).toBeInTheDocument();
+  });
+
+  it("should replace the breadcrumb of the previous page", async () => {
+    const { router } = renderPage("/about");
+    const breadcrumb = await screen.findByRole("navigation", {
+      name: /breadcrumb/i,
+    });
+    expect(await within(breadcrumb).findByText("About")).toBeInTheDocument();
+
+    await act(() => router.navigate("/does-not-exist"));
+
+    expect(
+      await within(breadcrumb).findByText("Page not found")
+    ).toBeInTheDocument();
+    expect(within(breadcrumb).queryByText("About")).not.toBeInTheDocument();
   });
 });
