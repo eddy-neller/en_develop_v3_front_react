@@ -37,7 +37,7 @@ export default function MessageDetailCard({
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-wrap justify-between gap-2 text-sm">
           <p>
-            <span className="font-semibold">{t("detail.from")} : </span>
+            <span className="font-semibold">{t("detail.from")}</span>{" "}
             {sender ? (
               <Link
                 to={`/public-profile/${sender.userAccountId}`}
@@ -50,14 +50,14 @@ export default function MessageDetailCard({
             )}
           </p>
           <p>
-            <span className="font-semibold">{t("detail.date")} : </span>
+            <span className="font-semibold">{t("detail.date")}</span>{" "}
             {diffForHumans(message.createdAt, now, locale)}
           </p>
         </div>
         <p className="whitespace-pre-line wrap-break-word">{message.body}</p>
         {message.state && (
           <p className="text-right text-sm text-muted-foreground">
-            <span className="font-semibold">{t("detail.state")} : </span>
+            <span className="font-semibold">{t("detail.state")}</span>{" "}
             {t(`detail.states.${message.state}`)}
           </p>
         )}

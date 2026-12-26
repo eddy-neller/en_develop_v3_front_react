@@ -139,7 +139,7 @@ describe("Mailbox pages", () => {
       const links = within(list).getAllByRole("link");
       expect(links.map((link) => link.textContent)).toEqual([
         "Release notes",
-        "Unread : Dinner on Friday",
+        "Unread: Dinner on Friday",
         "Forum rules",
         "Welcome aboard",
       ]);

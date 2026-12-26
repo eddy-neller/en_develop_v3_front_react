@@ -43,7 +43,7 @@
       "subject": "Subject",
       "date": "Date",
       "select": "Select the message \"{{subject}}\"",
-      "unread": "Unread"
+      "unread": "Unread:"
     },
     "empty": {
       "inbox": "Your inbox is empty.",
@@ -82,9 +82,9 @@
     "unknown": "Former member"
   },
   "detail": {
-    "from": "From",
-    "date": "Date",
-    "state": "State",
+    "from": "From:",
+    "date": "Date:",
+    "state": "State:",
     "states": {
       "unread": "Unread",
       "read": "Read",

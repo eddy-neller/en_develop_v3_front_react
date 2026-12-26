@@ -174,7 +174,7 @@ export default function MessageList() {
         <div className="overflow-hidden rounded-xl border bg-card">
           <div
             aria-hidden="true"
-            className="hidden grid-cols-[2.5rem_10rem_1fr_9rem] gap-3 border-b bg-muted px-4 py-3 text-sm font-bold md:grid"
+            className="hidden grid-cols-[2.5rem_10rem_1fr_11rem] gap-3 border-b bg-muted px-4 py-3 text-sm font-bold md:grid"
           >
             <span>#</span>
             <span>{t("list.table.from")}</span>
@@ -189,7 +189,7 @@ export default function MessageList() {
                 <li
                   key={message.id}
                   className={cn(
-                    "relative grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-1 border-b px-4 py-3 last:border-b-0 md:grid-cols-[2.5rem_10rem_1fr_9rem] md:items-center",
+                    "relative grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-1 border-b px-4 py-3 last:border-b-0 md:grid-cols-[2.5rem_10rem_1fr_11rem] md:items-center",
                     isUnread ? "bg-muted/60 font-semibold" : "hover:bg-muted/30"
                   )}
                 >
@@ -212,9 +212,7 @@ export default function MessageList() {
                     className="col-start-2 truncate text-primary after:absolute after:inset-0 hover:underline md:col-start-auto"
                   >
                     {isUnread && (
-                      <span className="sr-only">
-                        {t("list.table.unread")} :{" "}
-                      </span>
+                      <span className="sr-only">{t("list.table.unread")} </span>
                     )}
                     {message.subject}
                   </Link>

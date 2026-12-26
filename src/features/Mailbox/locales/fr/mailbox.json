@@ -43,7 +43,7 @@
       "subject": "Sujet",
       "date": "Date",
       "select": "Sélectionner le message « {{subject}} »",
-      "unread": "Non lu"
+      "unread": "Non lu :"
     },
     "empty": {
       "inbox": "Votre boîte de réception est vide.",
@@ -82,9 +82,9 @@
     "unknown": "Ancien membre"
   },
   "detail": {
-    "from": "De",
-    "date": "Date",
-    "state": "État",
+    "from": "De :",
+    "date": "Date :",
+    "state": "État :",
     "states": {
       "unread": "Non lu",
       "read": "Lu",
