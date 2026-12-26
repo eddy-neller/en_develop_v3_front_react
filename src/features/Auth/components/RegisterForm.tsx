@@ -27,7 +27,7 @@ export default function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const navigate = useNavigate();
-  const { t } = useTranslation("auth-register");
+  const { t, i18n } = useTranslation("auth-register");
 
   const {
     register,
@@ -53,9 +53,8 @@ export default function RegisterForm() {
       ? { message: t("forms.register.confirmPassword.match") }
       : undefined);
 
-  const getDefaultLang = (): LangCode => {
-    return "FR";
-  };
+  // Langue des e-mails du compte : celle dans laquelle le membre s'inscrit.
+  const lang: LangCode = i18n.language.startsWith("fr") ? "FR" : "EN";
 
   const mutation = useMutation({
     mutationFn: async (data: RegisterFormData): Promise<void> => {
@@ -65,7 +64,7 @@ export default function RegisterForm() {
         password: data.password,
         confirmPassword: data.confirmPassword,
         preferences: {
-          lang: getDefaultLang(),
+          lang,
         },
       };
       return registration(payload);

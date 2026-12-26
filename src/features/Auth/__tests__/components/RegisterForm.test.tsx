@@ -4,6 +4,7 @@ import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
 import { navigate } from "@/lib/utils/tests/mocks/mockRouterHelper";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import i18n from "@/i18n";
 import RegisterForm from "@/features/Auth/components/RegisterForm";
 import { registration } from "@/features/Auth/lib/api/auth";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
@@ -229,7 +230,7 @@ describe("RegisterForm", () => {
         username: "johndoe",
         password: "ValidPass1!",
         confirmPassword: "ValidPass1!",
-        preferences: { lang: "FR" },
+        preferences: { lang: "EN" },
       });
       expect(toast.success).toHaveBeenCalledWith(
         "Account created successfully.",
@@ -239,6 +240,38 @@ describe("RegisterForm", () => {
         state: { email: "john.doe@example.com" },
       });
     });
+  });
+
+  it("should register a French visitor in French", async () => {
+    await i18n.changeLanguage("fr");
+    vi.mocked(registration).mockResolvedValueOnce(undefined);
+    setup();
+
+    await userEvent.type(
+      screen.getByLabelText("Adresse email"),
+      "test@example.com"
+    );
+    await userEvent.type(
+      screen.getByLabelText("Nom d'utilisateur"),
+      "testuser"
+    );
+    await userEvent.type(
+      screen.getByLabelText("Mot de passe"),
+      "StrongPass123!"
+    );
+    await userEvent.type(
+      screen.getByLabelText("Confirmer le mot de passe"),
+      "StrongPass123!"
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Créer le compte" })
+    );
+
+    await waitFor(() =>
+      expect(registration).toHaveBeenCalledWith(
+        expect.objectContaining({ preferences: { lang: "FR" } })
+      )
+    );
   });
 
   it("should handle server-side validation errors", async () => {
@@ -367,7 +400,7 @@ describe("RegisterForm", () => {
         username: "johndoe",
         password: "ValidPass1!",
         confirmPassword: "ValidPass1!",
-        preferences: { lang: "FR" },
+        preferences: { lang: "EN" },
       });
     });
   });
