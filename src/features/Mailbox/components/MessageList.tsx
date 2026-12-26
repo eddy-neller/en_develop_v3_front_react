@@ -189,24 +189,27 @@ export default function MessageList() {
                 <li
                   key={message.id}
                   className={cn(
-                    "grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-1 border-b px-4 py-3 last:border-b-0 md:grid-cols-[2.5rem_10rem_1fr_9rem] md:items-center",
-                    isUnread && "bg-muted/60 font-semibold"
+                    "relative grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-1 border-b px-4 py-3 last:border-b-0 md:grid-cols-[2.5rem_10rem_1fr_9rem] md:items-center",
+                    isUnread ? "bg-muted/60 font-semibold" : "hover:bg-muted/30"
                   )}
                 >
+                  {/* Au-dessus du lien, avec une marge autour : viser à côté de
+                      la case ne doit pas ouvrir le message. */}
                   <Checkbox
                     checked={selectedIds.includes(message.id)}
                     onCheckedChange={() => toggle(message.id)}
                     aria-label={t("list.table.select", {
                       subject: message.subject,
                     })}
-                    className="row-span-2 border-muted-foreground md:row-span-1"
+                    className="relative z-1 row-span-2 border-muted-foreground after:absolute after:-inset-3 md:row-span-1"
                   />
                   <span className="truncate text-sm">
                     {memberName(message.sender, t)}
                   </span>
+                  {/* `after` étend le lien à toute la ligne, comme sur en_develop. */}
                   <Link
                     to={`/user/mailbox/${message.id}`}
-                    className="col-start-2 truncate text-primary hover:underline md:col-start-auto"
+                    className="col-start-2 truncate text-primary after:absolute after:inset-0 hover:underline md:col-start-auto"
                   >
                     {isUnread && (
                       <span className="sr-only">
