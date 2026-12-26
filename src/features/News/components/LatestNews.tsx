@@ -41,7 +41,7 @@ export default function LatestNews() {
           {articles.map((article) => (
             // `grid` : la carte prend toute la hauteur de la rangée.
             <li key={article.id} className="grid grid-cols-1">
-              <ArticleCard article={article} headingLevel="h3" cropImage />
+              <ArticleCard article={article} headingLevel="h3" />
             </li>
           ))}
         </ul>

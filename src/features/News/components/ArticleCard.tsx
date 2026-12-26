@@ -18,8 +18,6 @@ type ArticleCardProps =
       readonly isDetail?: false;
       // h3 sous une section déjà titrée (l'accueil).
       readonly headingLevel?: "h2" | "h3";
-      // Image rognée au même format sur toute une rangée ; entière sinon.
-      readonly cropImage?: boolean;
     }
   | { readonly article: NewsArticle; readonly isDetail: true };
 
@@ -31,7 +29,6 @@ export default function ArticleCard(props: ArticleCardProps) {
   const locale = i18n.language.startsWith("fr") ? "fr" : "en";
   const now = useNow();
   const Heading = props.isDetail ? "h1" : (props.headingLevel ?? "h2");
-  const cropImage = !props.isDetail && props.cropImage;
   const imageUrl = resolveStaticUrl(article.imageUrl ?? undefined);
   const detailPath = `/news/${article.id}`;
   const comments = t("card.comments", { count: article.nbComment });
@@ -42,9 +39,11 @@ export default function ArticleCard(props: ArticleCardProps) {
       loading="lazy"
       className={cn(
         "rounded-md border",
-        cropImage
-          ? "aspect-4/3 w-full object-cover"
-          : "mx-auto max-h-[480px] object-contain"
+        props.isDetail
+          ? "mx-auto max-h-[480px] object-contain"
+          : // Même format d'une carte à l'autre, plus large que haut quand la
+            // carte est large (la liste, sur ordinateur).
+            "aspect-4/3 w-full object-cover @lg:aspect-video"
       )}
     />
   );
@@ -109,13 +108,18 @@ export default function ArticleCard(props: ArticleCardProps) {
       {(image || props.isDetail) && (
         // Calé en bas : les images d'une rangée restent alignées quand les titres
         // n'ont pas le même nombre de lignes.
-        <CardContent className={cn("space-y-4", cropImage && "mt-auto")}>
+        <CardContent className={cn("space-y-4", !props.isDetail && "mt-auto")}>
           {image &&
             (props.isDetail ? (
               image
             ) : (
               // Le titre porte déjà le lien : l'image en double est masquée aux lecteurs d'écran.
-              <Link to={detailPath} tabIndex={-1} aria-hidden="true">
+              <Link
+                to={detailPath}
+                tabIndex={-1}
+                aria-hidden="true"
+                className="@container block"
+              >
                 {image}
               </Link>
             ))}

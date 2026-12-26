@@ -39,14 +39,19 @@ describe("ArticleCard", () => {
       );
     });
 
-    it("should crop the image only when asked", () => {
+    it("should crop the image, shown whole in detail only", () => {
       const { container, rerender } = renderComponentQuery(
         <ArticleCard article={articleWithImage} />
       );
-      expect(container.querySelector("img")).toHaveClass("object-contain");
-
-      rerender(<ArticleCard article={articleWithImage} cropImage />);
       expect(container.querySelector("img")).toHaveClass("object-cover");
+
+      rerender(
+        <ArticleCard
+          article={{ ...article, imageUrl: articleWithImage.imageUrl }}
+          isDetail
+        />
+      );
+      expect(container.querySelector("img")).toHaveClass("object-contain");
     });
 
     it("should name an author whose username has not arrived yet", () => {
