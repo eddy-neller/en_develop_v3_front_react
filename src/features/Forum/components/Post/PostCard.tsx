@@ -23,7 +23,7 @@ interface PostCardProps {
 }
 
 // Un message et son auteur, en deux colonnes comme sur en_develop. Le service
-// ne connaît ni l'avatar ni les rôles : l'avatar montre les initiales.
+// ne connaît ni l'avatar ni les rôles : un petit avatar montre les initiales.
 export default function PostCard({
   post,
   id,
@@ -57,7 +57,7 @@ export default function PostCard({
             </p>
           )}
         </div>
-        <UserAvatar username={username} />
+        <UserAvatar username={username} className="mb-0 h-12 w-12" />
         {typeof author?.nbPost === "number" && (
           <p className="text-xs text-muted-foreground">
             {t("card.nbPost", { count: author.nbPost })}
