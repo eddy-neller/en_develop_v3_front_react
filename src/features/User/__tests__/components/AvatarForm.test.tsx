@@ -46,6 +46,7 @@ describe("AvatarForm", () => {
         screen.getByText(/please select an image file/i)
       ).toBeInTheDocument();
     });
+    expect(screen.getByLabelText(/image file/i)).toBeInvalid();
   });
 
   it("should display validation error for large file size", async () => {

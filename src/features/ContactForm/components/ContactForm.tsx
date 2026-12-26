@@ -71,7 +71,7 @@ export default function ContactForm() {
                   type="text"
                   placeholder={t("form.name.placeholder")}
                   {...register("name")}
-                  className={errors.name ? "border-destructive" : ""}
+                  aria-invalid={!!errors.name}
                 />
                 <FieldError errors={errors.name ? [errors.name] : undefined} />
               </FieldContent>
@@ -85,7 +85,7 @@ export default function ContactForm() {
                   type="email"
                   placeholder={t("form.email.placeholder")}
                   {...register("email")}
-                  className={errors.email ? "border-destructive" : ""}
+                  aria-invalid={!!errors.email}
                 />
                 <FieldError
                   errors={errors.email ? [errors.email] : undefined}
@@ -103,7 +103,7 @@ export default function ContactForm() {
                   type="text"
                   placeholder={t("form.subject.placeholder")}
                   {...register("subject")}
-                  className={errors.subject ? "border-destructive" : ""}
+                  aria-invalid={!!errors.subject}
                 />
                 <FieldError
                   errors={errors.subject ? [errors.subject] : undefined}
@@ -121,7 +121,7 @@ export default function ContactForm() {
                   rows={6}
                   placeholder={t("form.message.placeholder")}
                   {...register("message")}
-                  className={errors.message ? "border-destructive" : ""}
+                  aria-invalid={!!errors.message}
                 />
                 <FieldError
                   errors={errors.message ? [errors.message] : undefined}

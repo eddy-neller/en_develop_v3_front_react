@@ -40,7 +40,8 @@ describe("ContactForm", () => {
 
   it("shows validation errors on empty form", async () => {
     const user = userEvent.setup();
-    const { submitButton } = setup();
+    const { nameInput, emailInput, subjectInput, messageInput, submitButton } =
+      setup();
 
     await user.click(submitButton);
 
@@ -54,6 +55,9 @@ describe("ContactForm", () => {
     expect(
       screen.getByText(/message must be at least 10 characters/i)
     ).toBeInTheDocument();
+    for (const input of [nameInput, emailInput, subjectInput, messageInput]) {
+      expect(input).toBeInvalid();
+    }
     expect(sendEmail).not.toHaveBeenCalled();
   });
 

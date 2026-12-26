@@ -81,7 +81,7 @@ export default function AvatarForm() {
                   id="avatarFile"
                   type="file"
                   accept="image/jpeg, image/png, image/webp"
-                  className={errors.avatarFile ? "border-destructive" : ""}
+                  aria-invalid={!!errors.avatarFile}
                   {...register("avatarFile")}
                 />
                 <p className="mt-1 text-sm text-muted-foreground">
