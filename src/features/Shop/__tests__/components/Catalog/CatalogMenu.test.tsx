@@ -94,7 +94,7 @@ describe("CatalogMenu", () => {
       renderComponentQuery(<CatalogMenu />);
 
       const category = screen.getByRole("button", {
-        name: new RegExp(`select category ${categories[0].id}`, "i"),
+        name: categories[0].title,
       });
       expect(category).toHaveAttribute("aria-current", "true");
     });
@@ -105,7 +105,7 @@ describe("CatalogMenu", () => {
 
       await user.click(
         screen.getByRole("button", {
-          name: new RegExp(`select category ${categories[1].id}`, "i"),
+          name: /^Hodkiewicz, DuBuque/,
         })
       );
 

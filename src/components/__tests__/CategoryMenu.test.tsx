@@ -44,18 +44,20 @@ describe("CategoryMenu", () => {
       expect(menuContainer).toBeInTheDocument();
     });
 
-    const categories = screen.getAllByRole("button", {
-      name: /select category/i,
-    });
-    expect(categories.length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("button", { name: "Cremin PLC" })
+    ).toBeInTheDocument();
+    // Un titre long est raccourci à l'affichage, donc dans le nom aussi.
+    expect(
+      screen.getByRole("button", { name: /^Hodkiewicz, DuBuque/ })
+    ).toBeInTheDocument();
   });
 
   it("handles category selection", async () => {
     setup();
 
-    const regex = new RegExp(`select category ${shopCategories[0].id}`, "i");
     const category = screen.getByRole("button", {
-      name: regex,
+      name: shopCategories[0].title,
     });
 
     await userEvent.click(category);
@@ -68,9 +70,8 @@ describe("CategoryMenu", () => {
   it("renders the active state if category id matches selectedCategoryId", async () => {
     setup(shopCategories[0].id);
 
-    const regex = new RegExp(`select category ${shopCategories[0].id}`, "i");
     const category = screen.getByRole("button", {
-      name: regex,
+      name: shopCategories[0].title,
     });
     expect(category).toHaveAttribute("aria-current", "true");
   });
@@ -83,7 +84,7 @@ describe("CategoryMenu", () => {
     setup();
 
     const expandButton = screen.getByRole("button", {
-      name: new RegExp(`expand category ${parentCategory.id}`, "i"),
+      name: `Expand category ${parentCategory.title}`,
     });
 
     await userEvent.click(expandButton);
@@ -91,18 +92,18 @@ describe("CategoryMenu", () => {
     await waitFor(() => {
       expect(mockGetCategoryChildren).toHaveBeenCalledWith(parentCategory.id);
       expect(
-        screen.getByRole("button", { name: /select category child-alpha/i })
+        screen.getByRole("button", { name: "Alpha Accessories" })
       ).toBeInTheDocument();
       expect(
-        screen.getByRole("button", { name: /select category child-zulu/i })
+        screen.getByRole("button", { name: "Zulu Cases" })
       ).toBeInTheDocument();
     });
 
     const alphaCategory = screen.getByRole("button", {
-      name: /select category child-alpha/i,
+      name: "Alpha Accessories",
     });
     const zuluCategory = screen.getByRole("button", {
-      name: /select category child-zulu/i,
+      name: "Zulu Cases",
     });
 
     expect(alphaCategory).toHaveTextContent("Alpha Accessories");
@@ -111,19 +112,19 @@ describe("CategoryMenu", () => {
     expect(screen.getByText("9")).toBeInTheDocument();
     await userEvent.click(
       screen.getByRole("button", {
-        name: new RegExp(`expand category ${parentCategory.id}`, "i"),
+        name: `Expand category ${parentCategory.title}`,
       })
     );
     await userEvent.click(
       screen.getByRole("button", {
-        name: new RegExp(`expand category ${parentCategory.id}`, "i"),
+        name: `Expand category ${parentCategory.title}`,
       })
     );
 
     expect(mockGetCategoryChildren).toHaveBeenCalledTimes(1);
     expect(
       screen.getByRole("button", {
-        name: /expand category child-zulu/i,
+        name: "Expand category Zulu Cases",
       })
     ).toBeInTheDocument();
   });
@@ -138,13 +139,13 @@ describe("CategoryMenu", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: new RegExp(`expand category ${shopCategories[0].id}`, "i"),
+        name: `Expand category ${shopCategories[0].title}`,
       })
     );
 
     const childList = await screen.findByRole("list", { name: "" });
     const titles = within(childList)
-      .getAllByRole("button", { name: /select category/i })
+      .getAllByRole("button", { name: /^(?!expand)/i })
       .map((button) => button.textContent);
     expect(titles).toEqual(["Zulu Cases", "Alpha Accessories"]);
   });
@@ -156,20 +157,26 @@ describe("CategoryMenu", () => {
     const toggle = () =>
       user.click(
         screen.getByRole("button", {
-          name: new RegExp(`expand category ${shopCategories[0].id}`, "i"),
+          name: `Expand category ${shopCategories[0].title}`,
         })
       );
 
+    const expandButton = screen.getByRole("button", {
+      name: `Expand category ${shopCategories[0].title}`,
+    });
+    expect(expandButton).toHaveAttribute("aria-expanded", "false");
+
     await toggle();
+    expect(expandButton).toHaveAttribute("aria-expanded", "true");
     expect(
       await screen.findByRole("button", {
-        name: /select category child-alpha/i,
+        name: "Alpha Accessories",
       })
     ).toBeInTheDocument();
 
     await toggle();
     expect(
-      screen.queryByRole("button", { name: /select category child-alpha/i })
+      screen.queryByRole("button", { name: "Alpha Accessories" })
     ).not.toBeInTheDocument();
   });
 
@@ -180,10 +187,10 @@ describe("CategoryMenu", () => {
 
     await user.click(
       screen.getByRole("button", {
-        name: new RegExp(`expand category ${shopCategories[0].id}`, "i"),
+        name: `Expand category ${shopCategories[0].title}`,
       })
     );
-    await screen.findByRole("button", { name: /select category child-alpha/i });
+    await screen.findByRole("button", { name: "Alpha Accessories" });
 
     expect(
       screen.getAllByRole("list", { name: /tree category menu/i })
@@ -208,19 +215,15 @@ describe("CategoryMenu", () => {
         onSelectCategory={onSelectCategory}
       />
     );
-    const expandParent = () =>
+    const expand = ({ title }: ShopCategory) =>
       user.click(
-        screen.getByRole("button", {
-          name: new RegExp(`expand category ${parent.id}`, "i"),
-        })
+        screen.getByRole("button", { name: `Expand category ${title}` })
       );
-    const childButton = () =>
-      screen.queryByRole("button", {
-        name: new RegExp(`select category ${parent.children?.[0].id}`, "i"),
-      });
+    const findChildOf = ({ children }: ShopCategory) =>
+      screen.findByRole("button", { name: children?.[0].title });
 
-    await expandParent();
-    await waitFor(() => expect(childButton()).toBeInTheDocument());
+    await expand(parent);
+    expect(await findChildOf(parent)).toBeInTheDocument();
 
     rerender(
       <CategoryMenu
@@ -233,9 +236,9 @@ describe("CategoryMenu", () => {
     );
 
     expect(await screen.findByText(translatedParent.title)).toBeInTheDocument();
-    await expandParent();
+    await expand(translatedParent);
 
-    await waitFor(() => expect(childButton()).toBeInTheDocument());
+    expect(await findChildOf(translatedParent)).toBeInTheDocument();
     expect(mockGetCategoryChildren).toHaveBeenCalledTimes(2);
   });
 });

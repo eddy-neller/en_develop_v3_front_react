@@ -14,8 +14,7 @@
   "categoryMenu": {
     "title": "Catégories",
     "treeAria": "Arborescence des catégories",
-    "expandAria": "Déplier la catégorie {{id}}",
-    "selectAria": "Sélectionner la catégorie {{id}}",
+    "expandAria": "Déplier la catégorie {{title}}",
     "childCount_one": "{{count}} sous-catégorie",
     "childCount_other": "{{count}} sous-catégories",
     "branchCount_one": "{{count}} élément dans ses sous-catégories",

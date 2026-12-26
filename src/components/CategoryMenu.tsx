@@ -167,7 +167,8 @@ const CategoryMenu = <T extends BaseCategory>({
               type="button"
               onClick={() => toggle(node.id)}
               className="cursor-pointer border-0 bg-transparent p-0"
-              aria-label={t("categoryMenu.expandAria", { id: node.id })}
+              aria-label={t("categoryMenu.expandAria", { title: node.text })}
+              aria-expanded={isOpen}
             >
               {isOpen ? (
                 <ChevronDown className="size-4" />
@@ -187,7 +188,6 @@ const CategoryMenu = <T extends BaseCategory>({
                 type="button"
                 onClick={() => onSelectCategory(node.id)}
                 className="mx-2 my-1 cursor-pointer border-0 bg-transparent p-0 text-left"
-                aria-label={t("categoryMenu.selectAria", { id: node.id })}
                 aria-current={isSelected ? "true" : undefined}
               >
                 {node.text}

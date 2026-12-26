@@ -14,8 +14,7 @@
   "categoryMenu": {
     "title": "Categories",
     "treeAria": "Tree Category Menu",
-    "expandAria": "Expand category {{id}}",
-    "selectAria": "Select category {{id}}",
+    "expandAria": "Expand category {{title}}",
     "childCount_one": "{{count}} subcategory",
     "childCount_other": "{{count}} subcategories",
     "branchCount_one": "{{count}} item in its subcategories",

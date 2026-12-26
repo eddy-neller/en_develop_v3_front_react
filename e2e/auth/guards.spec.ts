@@ -124,7 +124,9 @@ test.describe("requested page", () => {
     await page.goto("/products");
     // Les produits s'affichent une fois une catégorie choisie.
     await page
-      .getByRole("button", { name: /^Select category/ })
+      .getByRole("main")
+      .getByRole("listitem")
+      .getByRole("button", { name: /^(?!Expand)/ })
       .first()
       .click();
     const addToCart = page.getByRole("button", { name: /add to cart/i });
