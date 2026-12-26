@@ -41,6 +41,9 @@ describe("UserDashboard", () => {
       screen.getByRole("heading", { name: /Moderator/i })
     ).toBeInTheDocument();
     expect(
+      screen.getByText("Reply to the forum topics and moderate them")
+    ).toBeInTheDocument();
+    expect(
       screen.queryByRole("heading", { name: /Administrator/i })
     ).not.toBeInTheDocument();
     expect(
@@ -57,6 +60,11 @@ describe("UserDashboard", () => {
     expect(
       screen.getByText("Propose partnerships to the site")
     ).toBeInTheDocument();
+    expect(screen.getByText("Post messages on the forum")).toBeInTheDocument();
+    expect(
+      screen.getByText("Exchange private messages with members")
+    ).toBeInTheDocument();
+    expect(screen.getByText("Comment on the site's news")).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: /Administrator/i })
     ).not.toBeInTheDocument();

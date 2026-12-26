@@ -51,14 +51,18 @@
       "features": {
         "delete": "Supprimer du contenu",
         "rules": "Modérer les règles",
-        "resolve": "Résoudre les conflits"
+        "resolve": "Résoudre les conflits",
+        "forum": "Répondre aux sujets du forum et les modérer"
       }
     },
     "member": {
       "title": "Membre",
       "intro": "Bienvenue dans votre espace membre. Profitez de toutes les fonctionnalités disponibles.",
       "features": {
+        "forum": "Publier des messages sur le forum",
+        "mailbox": "Échanger des messages privés avec les membres",
         "partner": "Proposer des partenariats au site",
+        "news": "Commenter les actualités du site",
         "private": "Accéder aux contenus privés",
         "profile": "Gérer votre profil"
       }

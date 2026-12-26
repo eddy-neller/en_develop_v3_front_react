@@ -160,6 +160,9 @@ export default function UserDashboard({ user }: UserDashboardProps) {
               <FeatureItem>
                 {t("dashboard.moderator.features.resolve")}
               </FeatureItem>
+              <FeatureItem>
+                {t("dashboard.moderator.features.forum")}
+              </FeatureItem>
             </div>
           </RoleSection>
         </Can>
@@ -178,9 +181,14 @@ export default function UserDashboard({ user }: UserDashboardProps) {
               {t("dashboard.member.intro")}
             </p>
             <div className="space-y-1">
+              <FeatureItem>{t("dashboard.member.features.forum")}</FeatureItem>
+              <FeatureItem>
+                {t("dashboard.member.features.mailbox")}
+              </FeatureItem>
               <FeatureItem>
                 {t("dashboard.member.features.partner")}
               </FeatureItem>
+              <FeatureItem>{t("dashboard.member.features.news")}</FeatureItem>
               <FeatureItem>
                 {t("dashboard.member.features.private")}
               </FeatureItem>

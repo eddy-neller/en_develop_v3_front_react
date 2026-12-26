@@ -57,14 +57,18 @@
       "features": {
         "delete": "Remove content",
         "rules": "Moderate rules",
-        "resolve": "Resolve conflicts"
+        "resolve": "Resolve conflicts",
+        "forum": "Reply to the forum topics and moderate them"
       }
     },
     "member": {
       "title": "Member",
       "intro": "Welcome to your member area. Enjoy all available features.",
       "features": {
+        "forum": "Post messages on the forum",
+        "mailbox": "Exchange private messages with members",
         "partner": "Propose partnerships to the site",
+        "news": "Comment on the site's news",
         "private": "Access private content",
         "profile": "Manage your profile"
       }
