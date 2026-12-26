@@ -2,6 +2,8 @@ import { screen, waitFor, within } from "@testing-library/react";
 import { renderPage } from "@/lib/utils/tests/renderPage";
 import { checkPasswordResetToken } from "@/features/Auth/lib/api/auth";
 import { onTestFinished, vi, type Mock } from "vitest";
+import i18n from "@/i18n";
+import { PASSWORD_REGEX } from "@/lib/utils/form";
 
 vi.mock("@/features/Auth/lib/api/auth", () => ({
   checkPasswordResetToken: vi.fn(),
@@ -182,6 +184,22 @@ describe("ResetPasswordPage", () => {
       ).toBeInTheDocument();
     });
   });
+
+  it.each(["en", "fr"])(
+    "should only list special characters the rule accepts (%s)",
+    (lng) => {
+      const text = i18n.t("resetPassword.requirements.items.special", {
+        lng,
+        ns: "auth-forgotPassword",
+      });
+      const characters = text.split(": ")[1];
+
+      expect(characters).toBeTruthy();
+      for (const character of characters) {
+        expect(`Abcdefg1${character}`).toMatch(PASSWORD_REGEX);
+      }
+    }
+  );
 
   it("should render the security tip for valid token", async () => {
     mockCheckPasswordResetToken.mockResolvedValue(undefined);

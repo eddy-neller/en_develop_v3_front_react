@@ -135,10 +135,6 @@ export default function ResetPasswordPage() {
                 </li>
                 <li className="flex items-start">
                   <span className="mr-2">•</span>
-                  <span>{t("resetPassword.requirements.items.lowercase")}</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="mr-2">•</span>
                   <span>{t("resetPassword.requirements.items.number")}</span>
                 </li>
                 <li className="flex items-start">
