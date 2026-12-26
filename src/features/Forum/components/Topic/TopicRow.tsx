@@ -55,26 +55,29 @@ export default function TopicRow({
           }
           role="img"
         />
-        <div className="min-w-0 grow">
-          <p className="flex flex-wrap items-center gap-1">
-            {topic.pinned && (
-              <span className="inline-flex items-center gap-1 text-sm font-bold text-amber-600 dark:text-amber-400">
-                <Pin className="h-3.5 w-3.5" aria-hidden="true" />
-                {t("topicCard.pinned")}
-              </span>
-            )}
-            <Link
-              to={`/forum/topic/${topic.id}`}
-              className="font-semibold text-primary hover:underline"
-            >
-              {coupeMot(supRepLettre(topic.title), 15)}
-            </Link>
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {t("topicCard.by")} <MemberLink member={topic.member} />
-          </p>
+        {/* Sur mobile, les actions passent sous le titre au lieu de l'écraser. */}
+        <div className="flex min-w-0 grow flex-col gap-2 md:flex-row md:justify-between md:gap-3">
+          <div className="min-w-0">
+            <p className="flex flex-wrap items-center gap-1">
+              {topic.pinned && (
+                <span className="inline-flex items-center gap-1 text-sm font-bold text-amber-600 dark:text-amber-400">
+                  <Pin className="h-3.5 w-3.5" aria-hidden="true" />
+                  {t("topicCard.pinned")}
+                </span>
+              )}
+              <Link
+                to={`/forum/topic/${topic.id}`}
+                className="font-semibold text-primary hover:underline"
+              >
+                {coupeMot(supRepLettre(topic.title), 15)}
+              </Link>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {t("topicCard.by")} <MemberLink member={topic.member} />
+            </p>
+          </div>
+          {actions}
         </div>
-        {actions}
       </div>
       <p className="text-sm md:text-center">
         <span className="md:sr-only">{t("topics.headers.answers")} : </span>

@@ -27,7 +27,7 @@ export default function TopicActions({
   const caslTopic = subject(SubjectType.FORUM_TOPIC, { member: topic.member });
 
   return (
-    <div className="flex shrink-0 gap-1">
+    <div className="flex shrink-0 gap-1 empty:hidden">
       <Can I={Action.MODERATE} a={SubjectType.FORUM_TOPIC}>
         <Button
           type="button"
