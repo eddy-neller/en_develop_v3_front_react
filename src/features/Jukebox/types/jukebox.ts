@@ -51,10 +51,3 @@ export interface JukeboxCategoryListParams {
   itemsPerPage: number;
   order: { title: "asc" | "desc" };
 }
-
-export interface JukeboxSongListParams {
-  category: string;
-  page: number;
-  itemsPerPage: number;
-  order: { nbListen: "asc" | "desc" };
-}

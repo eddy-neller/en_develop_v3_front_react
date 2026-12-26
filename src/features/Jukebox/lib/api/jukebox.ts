@@ -1,14 +1,9 @@
 import httpClient from "@/lib/api/httpClient";
-import {
-  readPaginationHeaders,
-  type PaginatedResult,
-} from "@/lib/api/pagination";
 import type {
   JukeboxCategory,
   JukeboxCategoryListParams,
   JukeboxCategorySummary,
   JukeboxSong,
-  JukeboxSongListParams,
 } from "@/features/Jukebox/types/jukebox";
 
 // Une page de l'API au plus : les listes de catégories ne paginent pas.
@@ -38,16 +33,18 @@ export const getCategory = async (
   return response.data;
 };
 
-export const getSongs = async (
-  params: JukeboxSongListParams,
+// Tous les morceaux d'une catégorie, les plus écoutés d'abord : cette route ne
+// pagine pas, pour que le lecteur puisse jouer la catégorie entière.
+export const getCategorySongs = async (
+  categoryId: string,
   signal?: AbortSignal
-): Promise<PaginatedResult<JukeboxSong>> => {
+): Promise<JukeboxSong[]> => {
   const response = await httpClient.get<JukeboxSong[]>(
-    "/community/jukebox/songs",
-    { params, signal }
+    `/community/jukebox/categories/${categoryId}/songs`,
+    { signal }
   );
 
-  return readPaginationHeaders(response.data, response.headers);
+  return response.data;
 };
 
 // Compte une écoute du morceau ; le back répond 204 sans corps.

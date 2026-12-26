@@ -22,13 +22,13 @@ vi.mock("@/features/Jukebox/lib/api/jukebox", () => ({
   CATEGORIES_PER_MENU: 100,
   getCategories: vi.fn(),
   getCategory: vi.fn(),
-  getSongs: vi.fn(),
+  getCategorySongs: vi.fn(),
   listenSong: vi.fn(),
 }));
 import {
   getCategories,
   getCategory,
-  getSongs,
+  getCategorySongs,
   listenSong,
 } from "@/features/Jukebox/lib/api/jukebox";
 
@@ -37,6 +37,12 @@ const children = rawChildren as JukeboxCategorySummary[];
 const category = rawCategory as JukeboxCategory;
 const songs = rawSongs as JukeboxSong[];
 const rock = categories[2];
+// 33 morceaux : une page de 30, puis une de 3.
+const longList: JukeboxSong[] = Array.from({ length: 33 }, (_, index) => ({
+  ...songs[0],
+  id: `song-${index + 1}`,
+  title: `Track ${index + 1}`,
+}));
 
 describe("JukeboxPage", () => {
   // renderPage garde un seul QueryClient : chaque test repart d'un cache vide.
@@ -45,7 +51,6 @@ describe("JukeboxPage", () => {
 
   afterEach(() => view?.queryClient.clear());
 
-  const lastSongPage = () => vi.mocked(getSongs).mock.lastCall?.[0].page;
   const pills = () =>
     screen.getByRole("navigation", { name: "Jukebox categories" });
 
@@ -70,11 +75,7 @@ describe("JukeboxPage", () => {
           : category
       )
     );
-    vi.mocked(getSongs).mockResolvedValue({
-      items: songs,
-      totalItems: 33,
-      totalPages: 2,
-    });
+    vi.mocked(getCategorySongs).mockResolvedValue(songs);
     vi.mocked(listenSong).mockResolvedValue(undefined);
   });
 
@@ -112,7 +113,7 @@ describe("JukeboxPage", () => {
       within(grid).getByRole("link", { name: "Rock 6 songs 2 subcategories" })
     ).toHaveAttribute("href", `/jukebox?cat=${rock.id}`);
     expect(getCategory).not.toHaveBeenCalled();
-    expect(getSongs).not.toHaveBeenCalled();
+    expect(getCategorySongs).not.toHaveBeenCalled();
   });
 
   it("should show an error when the categories cannot load", async () => {
@@ -167,6 +168,7 @@ describe("JukeboxPage", () => {
   });
 
   it("should go to the last page when the requested one is past the end", async () => {
+    vi.mocked(getCategorySongs).mockResolvedValue(longList);
     const { router } = setup(`/jukebox?cat=${category.id}&page=9`);
     await waitFor(() =>
       expect(router.state.location.search).toBe(`?cat=${category.id}&page=2`)
@@ -174,23 +176,25 @@ describe("JukeboxPage", () => {
   });
 
   it("should open the category and the page named in the URL", async () => {
+    vi.mocked(getCategorySongs).mockResolvedValue(longList);
     setup(`/jukebox?cat=${category.id}&page=2`);
 
     expect(
-      await screen.findByRole("button", { name: `Play ${songs[0].title}` })
+      await screen.findByRole("button", { name: "Play Track 31" })
     ).toBeInTheDocument();
-    expect(getSongs).toHaveBeenCalledWith(
-      {
-        category: category.id,
-        page: 2,
-        itemsPerPage: 30,
-        order: { nbListen: "desc" },
-      },
+    expect(
+      within(screen.getByRole("list", { name: "Songs of Jazz" })).getAllByRole(
+        "listitem"
+      )
+    ).toHaveLength(3);
+    expect(getCategorySongs).toHaveBeenCalledWith(
+      category.id,
       expect.any(AbortSignal)
     );
   });
 
   it("should keep the page in the URL and drop it for another category", async () => {
+    vi.mocked(getCategorySongs).mockResolvedValue(longList);
     const user = userEvent.setup();
     const { router } = setup(`/jukebox?cat=${category.id}`);
 
@@ -201,7 +205,11 @@ describe("JukeboxPage", () => {
     await waitFor(() =>
       expect(router.state.location.search).toBe(`?cat=${category.id}&page=2`)
     );
-    await waitFor(() => expect(lastSongPage()).toBe(2));
+    expect(
+      await screen.findByRole("button", { name: "Play Track 31" })
+    ).toBeInTheDocument();
+    // Déjà chargée en entier : changer de page ne demande rien à l'API.
+    expect(getCategorySongs).toHaveBeenCalledTimes(1);
 
     await user.click(within(pills()).getByRole("link", { name: /^Rock/ }));
     await waitFor(() =>
@@ -210,7 +218,9 @@ describe("JukeboxPage", () => {
     expect(
       await screen.findByRole("heading", { level: 2, name: "Rock" })
     ).toBeInTheDocument();
-    expect(lastSongPage()).toBe(1);
+    expect(
+      await screen.findByRole("button", { name: "Play Track 1" })
+    ).toBeInTheDocument();
   });
 
   it("should show an error when the category cannot load", async () => {
@@ -250,7 +260,7 @@ describe("JukeboxPage", () => {
       expect(
         screen.getByRole("button", { name: `Pause ${songs[2].title}` })
       ).toBeInTheDocument();
-      expect(getSongs).toHaveBeenCalledTimes(1);
+      expect(getCategorySongs).toHaveBeenCalledTimes(1);
     });
 
     it("should play the list from its first song", async () => {
@@ -261,6 +271,44 @@ describe("JukeboxPage", () => {
 
       expect(player()).toHaveTextContent(songs[0].title);
       expect(player()).toHaveTextContent("Jazz");
+    });
+
+    it("should play on past the displayed page", async () => {
+      vi.mocked(getCategorySongs).mockResolvedValue(longList);
+      const user = userEvent.setup();
+      setup(`/jukebox?cat=${category.id}`);
+
+      await user.click(
+        await screen.findByRole("button", { name: "Play Track 30" })
+      );
+      fireEvent.ended(audio());
+
+      expect(player()).toHaveTextContent("Track 31");
+    });
+
+    it("should play the song clicked on another page", async () => {
+      vi.mocked(getCategorySongs).mockResolvedValue(longList);
+      const user = userEvent.setup();
+      setup(`/jukebox?cat=${category.id}&page=2`);
+
+      await user.click(
+        await screen.findByRole("button", { name: "Play Track 32" })
+      );
+
+      expect(player()).toHaveTextContent("Track 32");
+    });
+
+    it("should draw a random song from the whole category", async () => {
+      // 0.99 : le dernier des 33 morceaux, hors de la page affichée.
+      vi.spyOn(Math, "random").mockReturnValue(0.99);
+      vi.mocked(getCategorySongs).mockResolvedValue(longList);
+      const user = userEvent.setup();
+      setup(`/jukebox?cat=${category.id}`);
+
+      await user.click(await screen.findByRole("button", { name: "Shuffle" }));
+      await user.click(screen.getByRole("button", { name: "Play" }));
+
+      expect(player()).toHaveTextContent("Track 33");
     });
 
     it("should start the list on a random song in shuffle mode", async () => {

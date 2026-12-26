@@ -176,13 +176,15 @@ utilisateur, et le Forum en dernier.
       rend la même galerie à tous. Le dépôt et la gestion des images se font
       dans l'admin, pas ici.
 - [x] Jukebox : même page que l'ancienne Gallery (menu, catégorie dans `?cat=`, morceaux
-      les plus écoutés d'abord, paginés par 30 dans `?page=`), dont les cadres
+      les plus écoutés d'abord, affichés par 30 dans `?page=`), dont les cadres
       sont désormais partagés (`components/category/`). Une balise `<audio>`
       native remplace react-audio-player ; rien n'est chargé avant la lecture
       (`preload="none"`), la durée vient de l'API. Une écoute compte quand la
       lecture part du début ; le compteur s'incrémente dans le cache sans
-      relire la page, qui se retrierait et pourrait arrêter le morceau en
-      cours. Le back expose `hasChildren` dans la liste des catégories
+      relire la liste, qui se retrierait et pourrait arrêter le morceau en
+      cours. Depuis le 2026-12-26, la catégorie est chargée en entier
+      (`/jukebox/categories/{id}/songs`, non paginée) et découpée par le front :
+      la lecture, la suite et l'aléatoire portent sur tous ses morceaux. Le back expose `hasChildren` dans la liste des catégories
       (`service_community`, branche `feat/jukebox-list-fields`). Cache commun à
       tous les lecteurs. Le dépôt et la gestion des morceaux se font dans
       l'admin, pas ici.

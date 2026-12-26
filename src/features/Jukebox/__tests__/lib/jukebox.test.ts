@@ -18,7 +18,7 @@ vi.mock("@/lib/api/httpClient", () => ({
 import {
   getCategories,
   getCategory,
-  getSongs,
+  getCategorySongs,
   listenSong,
 } from "@/features/Jukebox/lib/api/jukebox";
 
@@ -55,29 +55,15 @@ describe("jukebox api", () => {
     );
   });
 
-  it("should load a page of songs with its totals", async () => {
-    mockGet.mockResolvedValueOnce(
-      makeAxiosResponse(songs, 200, "OK", {
-        "x-total-count": "33",
-        "x-total-pages": "2",
-      })
-    );
-    const params = {
-      category: category.id,
-      page: 2,
-      itemsPerPage: 30,
-      order: { nbListen: "desc" as const },
-    };
+  it("should load every song of a category", async () => {
+    mockGet.mockResolvedValueOnce(makeAxiosResponse(songs));
+    const signal = new AbortController().signal;
 
-    await expect(getSongs(params)).resolves.toEqual({
-      items: songs,
-      totalItems: 33,
-      totalPages: 2,
-    });
-    expect(mockGet).toHaveBeenCalledWith("/community/jukebox/songs", {
-      params,
-      signal: undefined,
-    });
+    await expect(getCategorySongs(category.id, signal)).resolves.toEqual(songs);
+    expect(mockGet).toHaveBeenCalledWith(
+      `/community/jukebox/categories/${category.id}/songs`,
+      { signal }
+    );
   });
 
   it("should count a listen of a song", async () => {

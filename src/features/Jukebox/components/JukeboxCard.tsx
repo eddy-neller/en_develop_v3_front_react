@@ -7,7 +7,11 @@ import JukeboxCategoryHeader from "@/features/Jukebox/components/JukeboxCategory
 import JukeboxSkeleton from "@/features/Jukebox/components/JukeboxSkeleton";
 import JukeboxSubcategories from "@/features/Jukebox/components/JukeboxSubcategories";
 import JukeboxTracklist from "@/features/Jukebox/components/JukeboxTracklist";
-import { useCategory, useSongs } from "@/features/Jukebox/hooks/useJukebox";
+import {
+  SONGS_PER_PAGE,
+  useCategory,
+  useSongs,
+} from "@/features/Jukebox/hooks/useJukebox";
 import type { JukeboxSong } from "@/features/Jukebox/types/jukebox";
 import { isPastLastPage } from "@/lib/utils/pageParam";
 
@@ -32,7 +36,8 @@ interface JukeboxCardProps {
 }
 
 // La catégorie choisie : sa présentation, ses sous-catégories, puis ses
-// morceaux.
+// morceaux, affichés page par page. Le lecteur reçoit la catégorie entière :
+// la lecture, la suite et le mode aléatoire dépassent la page affichée.
 export default function JukeboxCard({
   categoryId,
   page,
@@ -46,36 +51,40 @@ export default function JukeboxCard({
 }: JukeboxCardProps) {
   const { t } = useTranslation("jukebox");
   const category = useCategory(categoryId);
-  const songs = useSongs(categoryId, page);
+  const songs = useSongs(categoryId);
 
   if (category.isPending || songs.isPending) return <JukeboxSkeleton />;
   if (category.isError || songs.isError) {
     return <ErrorLoadingCard message={t("errors.loadData")} />;
   }
 
-  if (isPastLastPage(page, songs.data.totalPages)) {
+  const allSongs = songs.data;
+  const totalPages = Math.ceil(allSongs.length / SONGS_PER_PAGE);
+
+  if (isPastLastPage(page, totalPages)) {
     return (
-      <LastPageRedirect
-        totalPages={songs.data.totalPages}
-        isFetching={songs.isFetching}
-      />
+      <LastPageRedirect totalPages={totalPages} isFetching={songs.isFetching} />
     );
   }
 
   const { hasChildren, nbChildren, title } = category.data;
-  const items = songs.data.items;
-  const currentIndex = items.findIndex((song) => song.id === currentSongId);
+  const firstIndex = (page - 1) * SONGS_PER_PAGE;
+  const pageSongs = allSongs.slice(firstIndex, firstIndex + SONGS_PER_PAGE);
+  const isCurrentCategory = allSongs.some((song) => song.id === currentSongId);
   // Une catégorie qui range ses morceaux dans ses sous-catégories n'a pas de
   // liste vide à montrer.
-  const showSongs = items.length > 0 || !hasChildren;
-  const playSong = (index: number) => onPlaySong(items, index, title);
+  const showSongs = allSongs.length > 0 || !hasChildren;
+  const playSong = (index: number) =>
+    onPlaySong(allSongs, firstIndex + index, title);
 
   return (
     <div className="flex flex-col gap-12">
       <JukeboxCategoryHeader
         category={category.data}
-        playing={playing && currentIndex >= 0}
-        onPlay={items.length > 0 ? () => onPlayList(items, title) : undefined}
+        playing={playing && isCurrentCategory}
+        onPlay={
+          allSongs.length > 0 ? () => onPlayList(allSongs, title) : undefined
+        }
         shuffle={shuffle}
         onToggleShuffle={onToggleShuffle}
       />
@@ -93,10 +102,10 @@ export default function JukeboxCard({
           }
         >
           <JukeboxTracklist
-            songs={items}
+            songs={pageSongs}
             title={title}
             page={page}
-            totalPages={songs.data.totalPages}
+            totalPages={totalPages}
             onPageChange={onPageChange}
             currentSongId={currentSongId}
             playing={playing}

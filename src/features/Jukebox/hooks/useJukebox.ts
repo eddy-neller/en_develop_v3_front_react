@@ -3,18 +3,16 @@ import {
   CATEGORIES_PER_MENU,
   getCategories,
   getCategory,
-  getSongs,
+  getCategorySongs,
   listenSong,
 } from "@/features/Jukebox/lib/api/jukebox";
 import type {
   JukeboxCategoryListParams,
   JukeboxSong,
-  JukeboxSongListParams,
 } from "@/features/Jukebox/types/jukebox";
-import type { PaginatedResult } from "@/lib/api/pagination";
 import { jukeboxKeys } from "@/lib/utils/queryKeys";
 
-// Le défaut de l'API.
+// Découpage à l'écran : la catégorie est chargée en entier.
 export const SONGS_PER_PAGE = 30;
 
 const ROOT_CATEGORY_PARAMS: JukeboxCategoryListParams = {
@@ -22,21 +20,6 @@ const ROOT_CATEGORY_PARAMS: JukeboxCategoryListParams = {
   itemsPerPage: CATEGORIES_PER_MENU,
   order: { title: "asc" },
 };
-
-// Page `page` (à partir de 1) des morceaux d'une catégorie, les plus écoutés
-// d'abord.
-const songListParams = (
-  categoryId: string | undefined,
-  page: number
-): JukeboxSongListParams | undefined =>
-  categoryId
-    ? {
-        category: categoryId,
-        page,
-        itemsPerPage: SONGS_PER_PAGE,
-        order: { nbListen: "desc" },
-      }
-    : undefined;
 
 // Les catégories racines, par intitulé.
 export const useCategories = () => {
@@ -71,37 +54,34 @@ export const useCategory = (id: string | undefined) => {
   });
 };
 
-export const useSongs = (categoryId: string | undefined, page: number) => {
-  const params = songListParams(categoryId, page);
-
+// Tous les morceaux d'une catégorie, les plus écoutés d'abord ; la page
+// n'en affiche que `SONGS_PER_PAGE` à la fois.
+export const useSongs = (categoryId: string | undefined) => {
   return useQuery({
-    queryKey: jukeboxKeys.songs(params),
+    queryKey: jukeboxKeys.songs(categoryId),
     queryFn: ({ signal }) => {
-      if (!params) throw new Error("ID not found.");
-      return getSongs(params, signal);
+      if (!categoryId) throw new Error("ID not found.");
+      return getCategorySongs(categoryId, signal);
     },
-    enabled: !!params,
+    enabled: !!categoryId,
   });
 };
 
-// Compte une écoute, puis l'ajoute au compteur du morceau dans les pages
-// chargées, sans les recharger : relue, une page se retrierait sur `nbListen`.
+// Compte une écoute, puis l'ajoute au compteur du morceau dans les listes
+// chargées, sans les recharger : relue, une liste se retrierait sur `nbListen`.
 // Le lecteur joue une copie de sa liste : il continue d'une catégorie à
-// l'autre, d'où toutes les pages et pas seulement celle affichée.
+// l'autre, d'où toutes les listes et pas seulement celle affichée.
 export const useSongListen = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => listenSong(id),
     onSuccess: (_data, id) => {
-      queryClient.setQueriesData<PaginatedResult<JukeboxSong>>(
+      queryClient.setQueriesData<JukeboxSong[]>(
         { queryKey: jukeboxKeys.songLists() },
         (songs) =>
-          songs && {
-            ...songs,
-            items: songs.items.map((song) =>
-              song.id === id ? { ...song, nbListen: song.nbListen + 1 } : song
-            ),
-          }
+          songs?.map((song) =>
+            song.id === id ? { ...song, nbListen: song.nbListen + 1 } : song
+          )
       );
     },
   });

@@ -11,10 +11,7 @@ import type {
   GalleryCategoryListParams,
   GalleryImageListParams,
 } from "@/features/Gallery/types/gallery";
-import type {
-  JukeboxCategoryListParams,
-  JukeboxSongListParams,
-} from "@/features/Jukebox/types/jukebox";
+import type { JukeboxCategoryListParams } from "@/features/Jukebox/types/jukebox";
 import type {
   NewsArticleListParams,
   NewsCommentListParams,
@@ -141,10 +138,10 @@ export const jukeboxKeys = {
     [...jukeboxKeys.all, "categories", params] as const,
   category: (id: string | undefined) =>
     [...jukeboxKeys.all, "category", id] as const,
-  // Toutes les pages de morceaux chargées, quelle que soit leur catégorie.
+  // Toutes les listes de morceaux chargées, quelle que soit leur catégorie.
   songLists: () => [...jukeboxKeys.all, "songs"] as const,
-  songs: (params: JukeboxSongListParams | undefined) =>
-    [...jukeboxKeys.songLists(), params ?? null] as const,
+  songs: (categoryId: string | undefined) =>
+    [...jukeboxKeys.songLists(), categoryId ?? null] as const,
 } as const;
 
 // Carnet de contacts du membre connecté.

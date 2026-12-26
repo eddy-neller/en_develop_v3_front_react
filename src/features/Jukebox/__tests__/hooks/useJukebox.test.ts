@@ -15,13 +15,13 @@ vi.mock("@/features/Jukebox/lib/api/jukebox", () => ({
   CATEGORIES_PER_MENU: 100,
   getCategories: vi.fn(),
   getCategory: vi.fn(),
-  getSongs: vi.fn(),
+  getCategorySongs: vi.fn(),
   listenSong: vi.fn(),
 }));
 import {
   getCategories,
   getCategory,
-  getSongs,
+  getCategorySongs,
   listenSong,
 } from "@/features/Jukebox/lib/api/jukebox";
 import {
@@ -36,19 +36,11 @@ const categories = rawCategories as JukeboxCategorySummary[];
 const category = rawCategory as JukeboxCategory;
 const children = rawChildren as JukeboxCategorySummary[];
 const songs = rawSongs as JukeboxSong[];
-const songPage = { items: songs, totalItems: 3, totalPages: 1 };
 const rootParams = {
   level: 0,
   itemsPerPage: 100,
   order: { title: "asc" as const },
 };
-const songParams = (page: number) => ({
-  category: category.id,
-  page,
-  itemsPerPage: 30,
-  order: { nbListen: "desc" as const },
-});
-
 describe("useCategories", () => {
   const setup = () => renderHookTest({ useHook: () => useCategories() });
 
@@ -144,28 +136,24 @@ describe("useCategory", () => {
 });
 
 describe("useSongs", () => {
-  const setup = (page = 1, queryClient?: QueryClient) =>
-    renderHookTest({
-      useHook: () => useSongs(category.id, page),
-      queryClient,
-    });
+  const setup = () => renderHookTest({ useHook: () => useSongs(category.id) });
 
-  it("should load a page of the category's songs, most listened first", async () => {
-    vi.mocked(getSongs).mockResolvedValueOnce(songPage);
-    const { result, queryClient } = setup(2);
+  it("should load every song of the category", async () => {
+    vi.mocked(getCategorySongs).mockResolvedValueOnce(songs);
+    const { result, queryClient } = setup();
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(getSongs).toHaveBeenCalledWith(
-      songParams(2),
+    expect(getCategorySongs).toHaveBeenCalledWith(
+      category.id,
       expect.any(AbortSignal)
     );
-    expect(queryClient.getQueryData(jukeboxKeys.songs(songParams(2)))).toEqual(
-      songPage
+    expect(queryClient.getQueryData(jukeboxKeys.songs(category.id))).toEqual(
+      songs
     );
   });
 
   it("should expose loading errors", async () => {
-    vi.mocked(getSongs).mockRejectedValueOnce(new Error("Failed"));
+    vi.mocked(getCategorySongs).mockRejectedValueOnce(new Error("Failed"));
     const { result } = setup();
 
     await waitFor(() => expect(result.current.isError).toBe(true));
@@ -173,16 +161,16 @@ describe("useSongs", () => {
 
   it("should not fetch without a category", () => {
     const { result } = renderHookTest({
-      useHook: () => useSongs(undefined, 1),
+      useHook: () => useSongs(undefined),
     });
 
     expect(result.current.fetchStatus).toBe("idle");
-    expect(getSongs).not.toHaveBeenCalled();
+    expect(getCategorySongs).not.toHaveBeenCalled();
   });
 });
 
 describe("useSongListen", () => {
-  // Sans observateur, une page mise en cache doit y rester le temps du test.
+  // Sans observateur, une liste mise en cache doit y rester le temps du test.
   const setup = () =>
     renderHookTest({
       useHook: () => useSongListen(),
@@ -191,11 +179,11 @@ describe("useSongListen", () => {
       }),
     });
 
-  it("should count a listen and add it to the cached page without a refetch", async () => {
+  it("should count a listen and add it to the cached list without a refetch", async () => {
     vi.mocked(listenSong).mockResolvedValueOnce(undefined);
     const { result, queryClient } = setup();
-    const key = jukeboxKeys.songs(songParams(2));
-    queryClient.setQueryData(key, songPage);
+    const key = jukeboxKeys.songs(category.id);
+    queryClient.setQueryData(key, songs);
     const invalidateSpy = vi.spyOn(queryClient, "invalidateQueries");
 
     result.current.mutate(songs[1].id);
@@ -203,35 +191,30 @@ describe("useSongListen", () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(listenSong).toHaveBeenCalledWith(songs[1].id);
     expect(
-      queryClient
-        .getQueryData<typeof songPage>(key)
-        ?.items.map((song) => song.nbListen)
+      queryClient.getQueryData<JukeboxSong[]>(key)?.map((song) => song.nbListen)
     ).toEqual([7375, 246, 1]);
     expect(invalidateSpy).not.toHaveBeenCalled();
   });
 
-  it("should update the song on every cached page, whatever its category", async () => {
+  it("should update the song on every cached list, whatever its category", async () => {
     vi.mocked(listenSong).mockResolvedValueOnce(undefined);
     const { result, queryClient } = setup();
-    const otherKey = jukeboxKeys.songs({
-      ...songParams(1),
-      category: categories[1].id,
-    });
-    const shownKey = jukeboxKeys.songs(songParams(2));
-    queryClient.setQueryData(otherKey, songPage);
-    queryClient.setQueryData(shownKey, songPage);
+    const otherKey = jukeboxKeys.songs(categories[1].id);
+    const shownKey = jukeboxKeys.songs(category.id);
+    queryClient.setQueryData(otherKey, songs);
+    queryClient.setQueryData(shownKey, songs);
 
     result.current.mutate(songs[0].id);
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     for (const key of [otherKey, shownKey]) {
-      expect(
-        queryClient.getQueryData<typeof songPage>(key)?.items[0].nbListen
-      ).toBe(7376);
+      expect(queryClient.getQueryData<JukeboxSong[]>(key)?.[0].nbListen).toBe(
+        7376
+      );
     }
   });
 
-  it("should leave an uncached page alone", async () => {
+  it("should leave an uncached list alone", async () => {
     vi.mocked(listenSong).mockResolvedValueOnce(undefined);
     const { result, queryClient } = setup();
 
@@ -239,7 +222,7 @@ describe("useSongListen", () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(
-      queryClient.getQueryData(jukeboxKeys.songs(songParams(2)))
+      queryClient.getQueryData(jukeboxKeys.songs(category.id))
     ).toBeUndefined();
   });
 
