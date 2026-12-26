@@ -47,6 +47,7 @@ membre ou modérateur, et relève tous ses défauts avant de passer à la suivan
 | textes         | ni clé de traduction, ni `{{variable}}`, dans les deux langues   |
 | accessibilité  | règles WCAG 2.2 AA d'axe, en thème clair et sombre               |
 | formulaire     | envoyé vide, il répond avec nos messages, pas ceux du navigateur |
+|                | chaque message d'erreur est relié à son champ                    |
 | erreurs        | ni erreur dans la console, ni réponse 4xx / 5xx                  |
 | menus (à part) | Entrée ouvre, le focus arrive au bon endroit, Échap ferme        |
 

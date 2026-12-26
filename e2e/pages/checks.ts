@@ -175,6 +175,23 @@ export const checkAccessibility = async (
   });
 };
 
+// Un message d'erreur que son champ ne cite pas : revenu sur le champ, un
+// lecteur d'écran l'annonce invalide sans dire pourquoi.
+const findUnlinkedErrors = (page: Page): Promise<string[]> =>
+  page
+    .locator('main form [data-slot="field-error"]')
+    .evaluateAll((errors) =>
+      errors
+        .filter(
+          ({ id }) =>
+            !id ||
+            !document.querySelector(
+              `[aria-invalid="true"][aria-describedby~="${CSS.escape(id)}"]`
+            )
+        )
+        .map((error) => `message sans champ : ${error.textContent}`)
+    );
+
 // Envoie le premier formulaire vide, avec au plus une adresse mal écrite, que
 // les navigateurs vérifient d'eux-mêmes : le site doit répondre, par un message
 // ou par une requête quand il est déjà prérempli.
@@ -209,8 +226,8 @@ export const checkEmptyForm = async (
         { timeout: 3_000 }
       )
       .toBe(true);
-    return [];
   } catch {
     return ["envoyé vide, il ne dit rien"];
   }
+  return findUnlinkedErrors(page);
 };
