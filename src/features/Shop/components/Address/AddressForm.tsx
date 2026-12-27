@@ -152,7 +152,7 @@ export default function AddressForm({
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
+        <form onSubmit={handleSubmit(onSubmit)}>
           <FieldGroup>
             <div className="grid gap-4 md:grid-cols-2">
               <Field data-invalid={!!errors.name}>
@@ -162,6 +162,8 @@ export default function AddressForm({
                 <FieldContent>
                   <Input
                     id="name"
+                    // Le nom donné à l'adresse, pas celui du membre.
+                    autoComplete="off"
                     placeholder={t("form.fields.name.placeholder")}
                     aria-invalid={!!errors.name}
                     {...register("name")}
@@ -179,6 +181,7 @@ export default function AddressForm({
                 <FieldContent>
                   <Input
                     id="company"
+                    autoComplete="organization"
                     placeholder={t("form.fields.company.placeholder")}
                     aria-invalid={!!errors.company}
                     {...register("company")}
@@ -196,6 +199,7 @@ export default function AddressForm({
                 <FieldContent>
                   <Input
                     id="firstname"
+                    autoComplete="given-name"
                     placeholder={t("form.fields.firstname.placeholder")}
                     aria-invalid={!!errors.firstname}
                     {...register("firstname")}
@@ -213,6 +217,7 @@ export default function AddressForm({
                 <FieldContent>
                   <Input
                     id="lastname"
+                    autoComplete="family-name"
                     placeholder={t("form.fields.lastname.placeholder")}
                     aria-invalid={!!errors.lastname}
                     {...register("lastname")}
@@ -231,6 +236,7 @@ export default function AddressForm({
               <FieldContent>
                 <Input
                   id="address"
+                  autoComplete="address-line1"
                   placeholder={t("form.fields.address.placeholder")}
                   aria-invalid={!!errors.address}
                   {...register("address")}
@@ -249,6 +255,7 @@ export default function AddressForm({
                 <FieldContent>
                   <Input
                     id="zip"
+                    autoComplete="postal-code"
                     placeholder={t("form.fields.zip.placeholder")}
                     aria-invalid={!!errors.zip}
                     {...register("zip")}
@@ -264,6 +271,7 @@ export default function AddressForm({
                 <FieldContent>
                   <Input
                     id="city"
+                    autoComplete="address-level2"
                     placeholder={t("form.fields.city.placeholder")}
                     aria-invalid={!!errors.city}
                     {...register("city")}
@@ -281,6 +289,7 @@ export default function AddressForm({
                 <FieldContent>
                   <Input
                     id="country"
+                    autoComplete="country-name"
                     placeholder={t("form.fields.country.placeholder")}
                     aria-invalid={!!errors.country}
                     {...register("country")}
@@ -299,6 +308,7 @@ export default function AddressForm({
               <FieldContent>
                 <Input
                   id="phone"
+                  autoComplete="tel"
                   placeholder={t("form.fields.phone.placeholder")}
                   aria-invalid={!!errors.phone}
                   {...register("phone")}

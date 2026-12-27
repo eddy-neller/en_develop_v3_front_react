@@ -85,6 +85,27 @@ describe("AddressForm", () => {
       expect(screen.getByLabelText(/^phone$/i)).toBeInTheDocument();
     });
 
+    it("should let the browser fill in a saved address", () => {
+      setup();
+
+      for (const [label, value] of [
+        ["Label", "off"],
+        ["Company", "organization"],
+        ["First name", "given-name"],
+        ["Last name", "family-name"],
+        ["Street address", "address-line1"],
+        ["Zip code", "postal-code"],
+        ["City", "address-level2"],
+        ["Country", "country-name"],
+        ["Phone", "tel"],
+      ] as const) {
+        expect(screen.getByLabelText(label)).toHaveAttribute(
+          "autocomplete",
+          value
+        );
+      }
+    });
+
     it("should show the create title when no address is provided", () => {
       setup();
 
