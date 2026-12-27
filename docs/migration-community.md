@@ -226,10 +226,11 @@ utilisateur, et le Forum en dernier.
       Cache isolé par compte (auteur et administrateur voient les articles en
       attente), purgé à la déconnexion. L'écriture des articles existe côté
       back, pas ici.
-- [x] Contact : carnet du membre sur `/user/contact`, en trois onglets gardés
+- [x] Contact : carnet du membre sur `/user/contact`, en quatre onglets gardés
       dans l'URL (`?tab=`) et paginés par 12 (`?page=`) : ses contacts
       (acceptés, qu'il ait envoyé ou reçu la demande), les demandes reçues en
-      attente (accepter, ignorer) et ses demandes envoyées (annuler). Une
+      attente (accepter, ignorer), ses demandes envoyées (annuler) et les
+      demandes reçues qu'il a ignorées, qu'il peut encore accepter. Une
       demande ignorée reste « en attente » pour son auteur, comme sur
       en_develop. Compteur des demandes reçues dans la barre (relu toutes les
       30 s) et entrée « Contacts » dans le menu utilisateur. Cache isolé par

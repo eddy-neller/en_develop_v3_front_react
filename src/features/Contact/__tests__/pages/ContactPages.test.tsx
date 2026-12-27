@@ -12,6 +12,7 @@ import { answerConfirm } from "@/lib/utils/tests/base-tests";
 import { makeAxiosError } from "@/lib/utils/tests/axiosHelper";
 import rawContacts from "@/features/Contact/__tests__/fixtures/contacts.json";
 import rawReceived from "@/features/Contact/__tests__/fixtures/contacts-received.json";
+import rawIgnored from "@/features/Contact/__tests__/fixtures/contacts-ignored.json";
 import rawSent from "@/features/Contact/__tests__/fixtures/contacts-sent.json";
 import rawOtherMember from "@/features/User/__tests__/fixtures/member-other.json";
 import rawAnonymousMember from "@/features/User/__tests__/fixtures/member-anonymous.json";
@@ -46,6 +47,7 @@ import { getMember, getOtherMembers } from "@/features/User/lib/api/member";
 const contacts = rawContacts as Contact[];
 const received = rawReceived as Contact[];
 const sent = rawSent as Contact[];
+const ignored = rawIgnored as Contact[];
 // Un autre membre qu'anna, l'utilisateur connecté.
 const bruno = rawOtherMember as CommunityMember;
 // Un membre dont le pseudo n'est pas encore arrivé.
@@ -262,6 +264,43 @@ describe("Contact pages", () => {
       await waitFor(() =>
         expect(answerContact).toHaveBeenCalledWith(received[0].id, {
           state: "ignored",
+        })
+      );
+      await waitFor(() =>
+        expect(toast.success).toHaveBeenCalledWith(
+          "Request ignored. You can still accept it from “Ignored requests”."
+        )
+      );
+    });
+
+    it("should accept a request ignored earlier", async () => {
+      const user = userEvent.setup();
+      vi.mocked(getReceivedContacts).mockResolvedValue({
+        items: ignored,
+        totalItems: 1,
+        totalPages: 1,
+      });
+      vi.mocked(answerContact).mockResolvedValueOnce(ignored[0]);
+      setup("/user/contact?tab=ignored");
+      const list = await screen.findByRole("list", {
+        name: "Ignored requests",
+      });
+      expect(
+        within(list).queryByRole("button", { name: /ignore the request/i })
+      ).not.toBeInTheDocument();
+      await user.click(
+        within(list).getByRole("button", {
+          name: "Accept the request from farid",
+        })
+      );
+      await answerConfirm(
+        user,
+        "Accept the contact request from farid?",
+        "Accept"
+      );
+      await waitFor(() =>
+        expect(answerContact).toHaveBeenCalledWith(ignored[0].id, {
+          state: "accepted",
         })
       );
     });

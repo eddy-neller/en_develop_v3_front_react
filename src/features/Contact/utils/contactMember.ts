@@ -13,7 +13,12 @@ export const otherMember = (
     ? contact.recipient
     : contact.requester;
 
-const CONTACT_TABS: readonly ContactTab[] = ["accepted", "received", "sent"];
+const CONTACT_TABS: readonly ContactTab[] = [
+  "accepted",
+  "received",
+  "sent",
+  "ignored",
+];
 
 // Onglet gardé dans l'URL (`?tab=received`) ; « Mes contacts » par défaut.
 export const readContactTab = (searchParams: URLSearchParams): ContactTab => {

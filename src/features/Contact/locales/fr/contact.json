@@ -29,12 +29,14 @@
       "label": "Catégories de contacts",
       "accepted": "Mes contacts",
       "received": "Demandes reçues",
-      "sent": "Demandes envoyées"
+      "sent": "Demandes envoyées",
+      "ignored": "Demandes ignorées"
     },
     "empty": {
       "accepted": "Vous n'avez pas encore de contact.",
       "received": "Aucune demande en attente.",
-      "sent": "Vous n'avez envoyé aucune demande."
+      "sent": "Vous n'avez envoyé aucune demande.",
+      "ignored": "Vous n'avez ignoré aucune demande."
     },
     "previous": "Précédent",
     "next": "Suivant"
@@ -60,7 +62,7 @@
       "label": "Ignorer la demande de {{username}}",
       "button": "Ignorer",
       "confirm": "Ignorer la demande de contact de {{username}} ?",
-      "success": "Demande ignorée.",
+      "success": "Demande ignorée. Vous pourrez encore l'accepter depuis « Demandes ignorées ».",
       "error": "Impossible d'ignorer la demande."
     },
     "cancel": {

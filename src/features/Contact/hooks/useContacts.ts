@@ -25,12 +25,14 @@ export const CONTACT_COUNT_INTERVAL = 30_000;
 
 // Paramètres de chaque onglet. Les demandes reçues sont celles qui attendent
 // une réponse ; les envoyées, celles encore ouvertes, en attente ou ignorées,
-// comme sur en_develop : acceptée, une demande est devenue un contact.
+// comme sur en_develop : acceptée, une demande est devenue un contact. Les
+// ignorées sont celles que le membre a reçues et peut encore accepter.
 const tabParams = (tab: ContactTab, page: number): ContactListParams => {
   const params = { page, itemsPerPage: CONTACTS_PER_PAGE };
 
   if (tab === "received") return { ...params, state: "asked" };
   if (tab === "sent") return { ...params, state: ["asked", "ignored"] };
+  if (tab === "ignored") return { ...params, state: "ignored" };
   return params;
 };
 
@@ -38,6 +40,7 @@ const TAB_FETCHERS = {
   accepted: getContacts,
   received: getReceivedContacts,
   sent: getSentContacts,
+  ignored: getReceivedContacts,
 } as const;
 
 export const useContacts = (tab: ContactTab, page: number) => {
@@ -85,7 +88,7 @@ export const useReceivedContactCount = () => {
   });
 };
 
-// Une demande change les trois onglets et le compteur : on relit tout le
+// Une demande change plusieurs onglets et le compteur : on relit tout le
 // carnet du membre connecté. Après un refus aussi (`onSettled`) : la demande a
 // pu être retirée ou acceptée entre-temps, et sa carte ne doit pas rester.
 const useInvalidateContacts = () => {

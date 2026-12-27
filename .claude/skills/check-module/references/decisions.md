@@ -21,5 +21,4 @@ plan est dans `docs/plus-tard.md` ; les écarts du portage, dans `docs/migration
 À rappeler en une ligne si le module est contrôlé, pas à présenter comme une découverte :
 
 - **contactform** : la page confirme l'envoi, mais le back n'enregistre ni n'envoie le message.
-- **contact** : une demande ignorée est une impasse, ni visible ni renouvelable (409).
 - **contact** : la recherche de membres porte aussi sur la ville.

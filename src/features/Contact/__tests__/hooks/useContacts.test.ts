@@ -86,6 +86,16 @@ describe("useContacts", () => {
     );
   });
 
+  it("should load the received requests the member ignored", async () => {
+    vi.mocked(getReceivedContacts).mockResolvedValueOnce(page);
+    const { result } = setup("ignored");
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(getReceivedContacts).toHaveBeenCalledWith(
+      { page: 2, itemsPerPage: CONTACTS_PER_PAGE, state: "ignored" },
+      expect.any(AbortSignal)
+    );
+  });
+
   it("should load only the sent requests still open", async () => {
     vi.mocked(getSentContacts).mockResolvedValueOnce(page);
     const { result } = setup("sent");

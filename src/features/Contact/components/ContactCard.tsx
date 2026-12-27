@@ -78,12 +78,10 @@ export default function ContactCard({
               <UserMinus aria-hidden="true" />,
               "destructive"
             )}
-          {tab === "received" && (
-            <>
-              {actionButton("accept", <Check aria-hidden="true" />, "default")}
-              {actionButton("ignore", <X aria-hidden="true" />, "outline")}
-            </>
-          )}
+          {(tab === "received" || tab === "ignored") &&
+            actionButton("accept", <Check aria-hidden="true" />, "default")}
+          {tab === "received" &&
+            actionButton("ignore", <X aria-hidden="true" />, "outline")}
           {/* Acceptée, la demande est devenue un contact : elle se retire
               depuis « Mes contacts », plus depuis les demandes envoyées. */}
           {tab === "sent" &&

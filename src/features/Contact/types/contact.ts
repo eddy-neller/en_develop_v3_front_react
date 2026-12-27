@@ -27,7 +27,8 @@ export interface ContactCreatePayload {
   recipientId: string;
 }
 
-// La réponse du destinataire, une seule fois.
+// La réponse du destinataire. Ignorée, une demande peut encore être acceptée ;
+// acceptée, elle ne change plus.
 export interface ContactAnswerPayload {
   state: "accepted" | "ignored";
 }
@@ -40,4 +41,4 @@ export interface ContactListParams {
 }
 
 // Onglets de la page des contacts, gardés dans l'URL (`?tab=received`).
-export type ContactTab = "accepted" | "received" | "sent";
+export type ContactTab = "accepted" | "received" | "sent" | "ignored";

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import { toast } from "sonner";
-import { Inbox, Send, Users } from "lucide-react";
+import { Inbox, Send, UserX, Users } from "lucide-react";
 import ErrorLoadingCard from "@/components/ErrorLoadingCard";
 import LastPageRedirect from "@/components/LastPageRedirect";
 import Paginate from "@/components/Paginate";
@@ -33,6 +33,7 @@ const TABS: readonly { value: ContactTab; icon: typeof Users }[] = [
   { value: "accepted", icon: Users },
   { value: "received", icon: Inbox },
   { value: "sent", icon: Send },
+  { value: "ignored", icon: UserX },
 ];
 
 // Contacts et demandes du membre connecté. L'onglet (`?tab=`) et la page
