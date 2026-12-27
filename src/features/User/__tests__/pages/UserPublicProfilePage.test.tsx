@@ -211,6 +211,20 @@ describe("UserPublicProfilePage", () => {
       ).not.toBeInTheDocument();
     });
 
+    // Affiché trop tôt, le bouton changerait sous le clic.
+    it("should offer nothing until it knows what links the members", async () => {
+      signedInAs(member.userAccountId);
+      vi.mocked(getMember).mockResolvedValue(otherMember);
+      vi.mocked(getContactWith).mockImplementation(() => new Promise(() => {}));
+      setup(otherMember.userAccountId);
+
+      await screen.findByRole("link", { name: /send a message/i });
+      expect(getContactWith).toHaveBeenCalled();
+      expect(
+        screen.queryByRole("link", { name: /add as contact/i })
+      ).not.toBeInTheDocument();
+    });
+
     it("should still offer to add the member when the contacts cannot be read", async () => {
       signedInAs(member.userAccountId);
       vi.mocked(getMember).mockResolvedValue(otherMember);
