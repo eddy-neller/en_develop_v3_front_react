@@ -6,6 +6,7 @@ import LoadingButton from "@/components/LoadingButton";
 import {
   Field,
   FieldContent,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -84,9 +85,7 @@ export default function AvatarForm() {
                   aria-invalid={!!errors.avatarFile}
                   {...register("avatarFile")}
                 />
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {t("forms.avatar.hint")}
-                </p>
+                <FieldDescription>{t("forms.avatar.hint")}</FieldDescription>
                 <FieldError
                   errors={errors.avatarFile ? [errors.avatarFile] : undefined}
                 />

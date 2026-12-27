@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import {
   Field,
   FieldContent,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -173,9 +174,9 @@ export default function RegisterForm() {
               <FieldError
                 errors={errors.password ? [errors.password] : undefined}
               />
-              <p className="text-sm text-muted-foreground mt-1">
+              <FieldDescription>
                 {t("forms.register.hint.text")}
-              </p>
+              </FieldDescription>
             </FieldContent>
           </Field>
 

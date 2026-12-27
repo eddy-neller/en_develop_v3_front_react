@@ -175,21 +175,26 @@ export const checkAccessibility = async (
   });
 };
 
-// Un message d'erreur que son champ ne cite pas : revenu sur le champ, un
-// lecteur d'écran l'annonce invalide sans dire pourquoi.
-const findUnlinkedErrors = (page: Page): Promise<string[]> =>
+// Un message d'erreur ou un texte d'aide que son champ ne cite pas : un lecteur
+// d'écran arrivé sur le champ ne le lit pas.
+const findUnlinkedTexts = (page: Page): Promise<string[]> =>
   page
-    .locator('main form [data-slot="field-error"]')
-    .evaluateAll((errors) =>
-      errors
-        .filter(
-          ({ id }) =>
+    .locator(
+      'main form :is([data-slot="field-error"], [data-slot="field-description"])'
+    )
+    .evaluateAll((texts) =>
+      texts
+        .filter(({ id, dataset }) => {
+          const field =
+            dataset.slot === "field-error" ? '[aria-invalid="true"]' : "";
+          return (
             !id ||
             !document.querySelector(
-              `[aria-invalid="true"][aria-describedby~="${CSS.escape(id)}"]`
+              `${field}[aria-describedby~="${CSS.escape(id)}"]`
             )
-        )
-        .map((error) => `message sans champ : ${error.textContent}`)
+          );
+        })
+        .map((text) => `texte sans champ : ${text.textContent}`)
     );
 
 // Envoie le premier formulaire vide, avec au plus une adresse mal écrite, que
@@ -229,5 +234,5 @@ export const checkEmptyForm = async (
   } catch {
     return ["envoyé vide, il ne dit rien"];
   }
-  return findUnlinkedErrors(page);
+  return findUnlinkedTexts(page);
 };

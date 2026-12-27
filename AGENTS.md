@@ -646,7 +646,8 @@ form fields via `handleAxiosError(error, setError, true, defaultMessage)`.
 
 A field in error gets `aria-invalid={!!errors.x}`: `Input` and `Textarea` then
 turn red and point `aria-describedby` at the `FieldError` of the same `Field`
-(or `FieldSet`). Don't write that id by hand, and keep one `FieldError` per
+(or `FieldSet`). They always point at its `FieldDescription`: write a hint with
+it, not with a `<p>`. Don't write these ids by hand, and keep one of each per
 `Field`.
 
 For password-related logic, **reuse `PASSWORD_REGEX` and constants from

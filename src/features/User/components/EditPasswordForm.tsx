@@ -8,6 +8,7 @@ import PasswordInput from "@/components/PasswordInput";
 import {
   Field,
   FieldContent,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -117,9 +118,9 @@ export default function EditPasswordForm() {
                 <FieldError
                   errors={errors.newPassword ? [errors.newPassword] : undefined}
                 />
-                <p className="text-sm text-muted-foreground mt-2">
+                <FieldDescription>
                   {t("forms.editPassword.new.hint")}
-                </p>
+                </FieldDescription>
               </FieldContent>
             </Field>
 

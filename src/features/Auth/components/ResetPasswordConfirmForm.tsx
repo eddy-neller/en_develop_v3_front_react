@@ -8,6 +8,7 @@ import PasswordInput from "@/components/PasswordInput";
 import {
   Field,
   FieldContent,
+  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -132,9 +133,9 @@ export default function ResetPasswordConfirmForm({
               <FieldError
                 errors={errors.newPassword ? [errors.newPassword] : undefined}
               />
-              <p className="text-sm text-muted-foreground mt-1">
+              <FieldDescription>
                 {t("forms.resetConfirm.hint.text")}
-              </p>
+              </FieldDescription>
             </FieldContent>
           </Field>
 

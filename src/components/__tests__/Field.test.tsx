@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import PasswordInput from "@/components/PasswordInput";
-import { Field, FieldError, FieldSet } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldSet,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -46,6 +51,25 @@ describe("Field", () => {
     expect(screen.getByLabelText("Email")).not.toHaveAttribute(
       "aria-describedby"
     );
+  });
+
+  it("should describe a field by its hint, then by its error", () => {
+    const setup = (isInvalid: boolean, hint: string | null) => (
+      <Field>
+        <Input aria-label="Avatar" aria-invalid={isInvalid} />
+        {hint && <FieldDescription>{hint}</FieldDescription>}
+        {isInvalid && <FieldError>Too large.</FieldError>}
+      </Field>
+    );
+    const { rerender } = render(setup(false, "2 MB at most."));
+    const input = screen.getByLabelText("Avatar");
+    expect(input).toHaveAccessibleDescription("2 MB at most.");
+
+    rerender(setup(true, "2 MB at most."));
+    expect(input).toHaveAccessibleDescription("2 MB at most. Too large.");
+
+    rerender(setup(false, null));
+    expect(input).not.toHaveAttribute("aria-describedby");
   });
 
   it("should keep the description given to the field", () => {

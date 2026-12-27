@@ -1,29 +1,68 @@
-import { createContext, useContext, useId, useMemo } from "react"
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+} from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 
-// Local : le cadre d'un champ (Field, FieldSet) donne à son message d'erreur un
-// id, que le champ en erreur cite dans `aria-describedby`.
-const FieldErrorIdContext = createContext<string | undefined>(undefined)
+// Local : le cadre d'un champ (Field, FieldSet) donne un id à son texte d'aide
+// et à son message d'erreur ; le champ les cite dans `aria-describedby`, le
+// second seulement s'il est en erreur.
+interface FieldTexts {
+  hintId: string
+  errorId: string
+  hasHint: boolean
+  setHasHint: (hasHint: boolean) => void
+}
+
+const FieldTextsContext = createContext<FieldTexts | null>(null)
+
+function FieldTextsProvider({ children }: { children: React.ReactNode }) {
+  const id = useId()
+  const [hasHint, setHasHint] = useState(false)
+
+  return (
+    <FieldTextsContext.Provider
+      value={{
+        hintId: `${id}-hint`,
+        errorId: `${id}-error`,
+        hasHint,
+        setHasHint,
+      }}
+    >
+      {children}
+    </FieldTextsContext.Provider>
+  )
+}
 
 function useFieldDescribedBy({
   "aria-invalid": invalid,
   "aria-describedby": describedBy,
 }: React.AriaAttributes) {
-  const errorId = useContext(FieldErrorIdContext)
+  const texts = useContext(FieldTextsContext)
   const isInvalid = !!invalid && invalid !== "false"
 
   return (
-    [describedBy, isInvalid && errorId].filter(Boolean).join(" ") || undefined
+    [
+      describedBy,
+      texts?.hasHint && texts.hintId,
+      isInvalid && texts?.errorId,
+    ]
+      .filter(Boolean)
+      .join(" ") || undefined
   )
 }
 
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
-    <FieldErrorIdContext.Provider value={useId()}>
+    <FieldTextsProvider>
       <fieldset
         data-slot="field-set"
         className={cn(
@@ -33,7 +72,7 @@ function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
         )}
         {...props}
       />
-    </FieldErrorIdContext.Provider>
+    </FieldTextsProvider>
   )
 }
 
@@ -100,7 +139,7 @@ function Field({
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
   return (
-    <FieldErrorIdContext.Provider value={useId()}>
+    <FieldTextsProvider>
       <div
         role="group"
         data-slot="field"
@@ -108,7 +147,7 @@ function Field({
         className={cn(fieldVariants({ orientation }), className)}
         {...props}
       />
-    </FieldErrorIdContext.Provider>
+    </FieldTextsProvider>
   )
 }
 
@@ -157,8 +196,17 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
+  const texts = useContext(FieldTextsContext)
+  const setHasHint = texts?.setHasHint
+
+  useEffect(() => {
+    setHasHint?.(true)
+    return () => setHasHint?.(false)
+  }, [setHasHint])
+
   return (
     <p
+      id={texts?.hintId}
       data-slot="field-description"
       className={cn(
         "text-sm leading-normal font-normal text-muted-foreground group-has-[[data-orientation=horizontal]]/field:text-balance",
@@ -209,7 +257,7 @@ function FieldError({
 }: React.ComponentProps<"div"> & {
   errors?: Array<{ message?: string } | undefined>
 }) {
-  const errorId = useContext(FieldErrorIdContext)
+  const texts = useContext(FieldTextsContext)
   const content = useMemo(() => {
     if (children) {
       return children
@@ -243,7 +291,7 @@ function FieldError({
 
   return (
     <div
-      id={errorId}
+      id={texts?.errorId}
       role="alert"
       data-slot="field-error"
       className={cn("text-sm font-normal text-destructive", className)}
