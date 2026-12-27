@@ -7,6 +7,7 @@
     "addContact": "Add as contact",
     "inContacts": "In your contacts",
     "answerRequest": "Answer their request",
+    "sentRequest": "Request sent",
     "ignoredRequest": "See their ignored request"
   },
   "helmet": {

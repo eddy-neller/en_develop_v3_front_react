@@ -5,11 +5,13 @@ import {
   answerContact,
   deleteContact,
   getContacts,
+  getContactWith,
   getReceivedContactCount,
   getReceivedContacts,
   getSentContacts,
 } from "@/features/Contact/lib/api/contacts";
 import type {
+  Contact,
   ContactAnswerPayload,
   ContactCreatePayload,
   ContactListParams,
@@ -18,8 +20,6 @@ import type {
 import { contactKeys } from "@/lib/utils/queryKeys";
 
 export const CONTACTS_PER_PAGE = 12;
-// Le plus que l'API donne en une page.
-export const MAX_CONTACTS_PER_PAGE = 100;
 // Le compteur de la navigation se relit toutes les 30 s, comme sur en_develop.
 export const CONTACT_COUNT_INTERVAL = 30_000;
 
@@ -57,47 +57,26 @@ export const useContacts = (tab: ContactTab, page: number) => {
   });
 };
 
-const FIRST_LARGEST_PAGE = { page: 1, itemsPerPage: MAX_CONTACTS_PER_PAGE };
-const UNACCEPTED_REQUESTS: ContactListParams = {
-  ...FIRST_LARGEST_PAGE,
-  state: ["asked", "ignored"],
+// L'onglet du carnet où se trouve cette demande, vue par le membre connecté.
+// Ignorée, celle qu'il a envoyée reste « en attente » dans ses envois.
+const findTab = (contact: Contact, memberId: string): ContactTab => {
+  if (contact.state === "accepted") return "accepted";
+  if (contact.requester.userAccountId !== memberId) return "sent";
+  return contact.state === "ignored" ? "ignored" : "received";
 };
 
-// L'onglet où se trouve déjà ce membre : un contact, ou une demande qu'il a
-// envoyée, en attente ou ignorée. L'API ne le dit pas pour un seul membre : on
-// lit la plus grande page. Au-delà, l'envoi d'une demande dit pourquoi il est
-// refusé.
+// Où en est le membre connecté avec ce membre : l'onglet de la demande qui les
+// lie, `undefined` si rien ne les lie ou si l'API n'a pas répondu.
 export const useContactTab = (memberId: string) => {
   const userId = useAuthUser()?.id;
 
-  const contacts = useQuery({
-    queryKey: contactKeys.list(userId, "accepted", FIRST_LARGEST_PAGE),
-    queryFn: ({ signal }) => getContacts(FIRST_LARGEST_PAGE, signal),
-    enabled: !!userId,
-  });
-  const received = useQuery({
-    queryKey: contactKeys.list(userId, "received", UNACCEPTED_REQUESTS),
-    queryFn: ({ signal }) => getReceivedContacts(UNACCEPTED_REQUESTS, signal),
+  const { data, isPending } = useQuery({
+    queryKey: contactKeys.withMember(userId, memberId),
+    queryFn: ({ signal }) => getContactWith(memberId, signal),
     enabled: !!userId,
   });
 
-  const isContact = contacts.data?.items.some(
-    ({ requester, recipient }) =>
-      requester.userAccountId === memberId ||
-      recipient.userAccountId === memberId
-  );
-  const request = received.data?.items.find(
-    ({ requester }) => requester.userAccountId === memberId
-  );
-
-  const findTab = (): Exclude<ContactTab, "sent"> | undefined => {
-    if (isContact) return "accepted";
-    if (request) return request.state === "ignored" ? "ignored" : "received";
-    return undefined;
-  };
-  const tab = findTab();
-
-  return { tab, isPending: !tab && (contacts.isPending || received.isPending) };
+  return { tab: data ? findTab(data, memberId) : undefined, isPending };
 };
 
 export const useReceivedContactCount = () => {

@@ -9,6 +9,7 @@ import rawOtherMember from "@/features/User/__tests__/fixtures/member-other.json
 import rawAnonymous from "@/features/User/__tests__/fixtures/member-anonymous.json";
 import rawContacts from "@/features/Contact/__tests__/fixtures/contacts.json";
 import rawReceived from "@/features/Contact/__tests__/fixtures/contacts-received.json";
+import rawSent from "@/features/Contact/__tests__/fixtures/contacts-sent.json";
 import rawIgnored from "@/features/Contact/__tests__/fixtures/contacts-ignored.json";
 import type { Contact } from "@/features/Contact/types/contact";
 import type { CommunityMember } from "@/features/User/types/member";
@@ -22,9 +23,8 @@ vi.mock("@/features/Contact/lib/api/contacts");
 
 import { getMember } from "@/features/User/lib/api/member";
 import {
-  getContacts,
+  getContactWith,
   getReceivedContactCount,
-  getReceivedContacts,
 } from "@/features/Contact/lib/api/contacts";
 
 const member = rawMember as CommunityMember;
@@ -32,6 +32,7 @@ const anonymous = rawAnonymous as CommunityMember;
 const otherMember = rawOtherMember as CommunityMember;
 const contacts = rawContacts as Contact[];
 const received = rawReceived as Contact[];
+const sent = rawSent as Contact[];
 const ignored = rawIgnored as Contact[];
 
 describe("UserPublicProfilePage", () => {
@@ -44,16 +45,7 @@ describe("UserPublicProfilePage", () => {
 
   beforeEach(() => {
     vi.mocked(getMember).mockResolvedValue(member);
-    vi.mocked(getContacts).mockResolvedValue({
-      items: [],
-      totalItems: 0,
-      totalPages: 1,
-    });
-    vi.mocked(getReceivedContacts).mockResolvedValue({
-      items: [],
-      totalItems: 0,
-      totalPages: 1,
-    });
+    vi.mocked(getContactWith).mockResolvedValue(null);
     vi.mocked(getReceivedContactCount).mockResolvedValue(0);
   });
 
@@ -157,11 +149,7 @@ describe("UserPublicProfilePage", () => {
     it("should say that the member is already a contact", async () => {
       signedInAs(member.userAccountId);
       vi.mocked(getMember).mockResolvedValue(otherMember);
-      vi.mocked(getContacts).mockResolvedValue({
-        items: contacts,
-        totalItems: 2,
-        totalPages: 1,
-      });
+      vi.mocked(getContactWith).mockResolvedValue(contacts[0]);
       setup(otherMember.userAccountId);
 
       expect(
@@ -174,52 +162,59 @@ describe("UserPublicProfilePage", () => {
 
     it.each([
       {
-        state: "pending",
+        state: "pending request the member sent",
         request: received[0],
+        other: received[0].requester,
         name: "Answer their request",
         href: "/user/contact?tab=received",
       },
       {
-        state: "ignored",
+        state: "ignored request the member sent",
         request: ignored[0],
+        other: ignored[0].requester,
         name: "See their ignored request",
         href: "/user/contact?tab=ignored",
       },
-    ])(
-      "should link to the $state request the member sent",
-      async ({ request, name, href }) => {
-        const author = request.requester.userAccountId;
-        signedInAs(member.userAccountId);
-        vi.mocked(getMember).mockResolvedValue({
-          ...otherMember,
-          userAccountId: author,
-        });
-        vi.mocked(getReceivedContacts).mockResolvedValue({
-          items: [...received, ...ignored],
-          totalItems: 2,
-          totalPages: 1,
-        });
-        setup(author);
+      {
+        state: "pending request sent to the member",
+        request: sent[0],
+        other: sent[0].recipient,
+        name: "Request sent",
+        href: "/user/contact?tab=sent",
+      },
+      {
+        state: "request the member ignored, without saying so",
+        request: sent[1],
+        other: sent[1].recipient,
+        name: "Request sent",
+        href: "/user/contact?tab=sent",
+      },
+    ])("should link to the $state", async ({ request, other, name, href }) => {
+      signedInAs(member.userAccountId);
+      vi.mocked(getMember).mockResolvedValue({
+        ...otherMember,
+        userAccountId: other.userAccountId,
+      });
+      vi.mocked(getContactWith).mockResolvedValue(request);
+      setup(other.userAccountId);
 
-        expect(await screen.findByRole("link", { name })).toHaveAttribute(
-          "href",
-          href
-        );
-        expect(getReceivedContacts).toHaveBeenCalledWith(
-          { page: 1, itemsPerPage: 100, state: ["asked", "ignored"] },
-          expect.any(AbortSignal)
-        );
-        expect(
-          screen.queryByRole("link", { name: /add as contact/i })
-        ).not.toBeInTheDocument();
-      }
-    );
+      expect(await screen.findByRole("link", { name })).toHaveAttribute(
+        "href",
+        href
+      );
+      expect(getContactWith).toHaveBeenCalledWith(
+        other.userAccountId,
+        expect.any(AbortSignal)
+      );
+      expect(
+        screen.queryByRole("link", { name: /add as contact/i })
+      ).not.toBeInTheDocument();
+    });
 
     it("should still offer to add the member when the contacts cannot be read", async () => {
       signedInAs(member.userAccountId);
       vi.mocked(getMember).mockResolvedValue(otherMember);
-      vi.mocked(getContacts).mockRejectedValue(new Error("Failed"));
-      vi.mocked(getReceivedContacts).mockRejectedValue(new Error("Failed"));
+      vi.mocked(getContactWith).mockRejectedValue(new Error("Failed"));
       setup(otherMember.userAccountId);
 
       expect(

@@ -10,6 +10,7 @@ import { createQueryClient } from "@/lib/api/queryClient";
 import { contactKeys } from "@/lib/utils/queryKeys";
 vi.mock("@/features/Contact/lib/api/contacts", () => ({
   getContacts: vi.fn(),
+  getContactWith: vi.fn(),
   getReceivedContacts: vi.fn(),
   getSentContacts: vi.fn(),
   getReceivedContactCount: vi.fn(),
@@ -22,6 +23,7 @@ import {
   answerContact,
   deleteContact,
   getContacts,
+  getContactWith,
   getReceivedContactCount,
   getReceivedContacts,
   getSentContacts,
@@ -32,6 +34,7 @@ import {
   useAddContact,
   useAnswerContact,
   useContacts,
+  useContactTab,
   useDeleteContact,
   useReceivedContactCount,
 } from "@/features/Contact/hooks/useContacts";
@@ -137,6 +140,51 @@ describe("useContacts", () => {
     expect(second.result.current.data).toBeUndefined();
     await waitFor(() => expect(second.result.current.isError).toBe(true));
     expect(getContacts).toHaveBeenCalledTimes(2);
+    client.clear();
+  });
+});
+
+describe("useContactTab", () => {
+  const memberId = contacts[0].recipient.userAccountId;
+  const setup = (queryClient?: QueryClient) =>
+    renderHookTest({ useHook: () => useContactTab(memberId), queryClient });
+
+  beforeEach(() => {
+    vi.mocked(useAuthUser).mockReturnValue(member);
+  });
+
+  it("should find the tab of the request under the account key", async () => {
+    vi.mocked(getContactWith).mockResolvedValueOnce(contacts[0]);
+    const { result, queryClient } = setup();
+    await waitFor(() => expect(result.current.tab).toBe("accepted"));
+    expect(
+      queryClient.getQueryData(contactKeys.withMember("user-a", memberId))
+    ).toEqual(contacts[0]);
+  });
+
+  it("should give no tab when nothing links the members", async () => {
+    vi.mocked(getContactWith).mockResolvedValueOnce(null);
+    const { result } = setup();
+    await waitFor(() => expect(result.current.isPending).toBe(false));
+    expect(result.current.tab).toBeUndefined();
+  });
+
+  it("should not serve one account's request to another", async () => {
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+    });
+    vi.mocked(getContactWith).mockResolvedValueOnce(contacts[0]);
+    const first = setup(client);
+    await waitFor(() => expect(first.result.current.tab).toBe("accepted"));
+    first.unmount();
+
+    vi.mocked(useAuthUser).mockReturnValue({ id: "user-b", roles: [] });
+    vi.mocked(getContactWith).mockResolvedValueOnce(null);
+    const second = setup(client);
+    expect(second.result.current.tab).toBeUndefined();
+    await waitFor(() => expect(second.result.current.isPending).toBe(false));
+    expect(second.result.current.tab).toBeUndefined();
+    expect(getContactWith).toHaveBeenCalledTimes(2);
     client.clear();
   });
 });

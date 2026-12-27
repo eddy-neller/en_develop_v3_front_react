@@ -35,6 +35,20 @@ export const getSentContacts = (
   signal?: AbortSignal
 ) => getContactPage("/community/contacts/sent", params, signal);
 
+// La demande qui lie le membre connecté à un autre, quel qu'en soit le sens :
+// l'API rend une liste d'un élément, vide si rien ne les lie.
+export const getContactWith = async (
+  memberId: string,
+  signal?: AbortSignal
+): Promise<Contact | null> => {
+  const response = await httpClient.get<Contact[]>(
+    `/community/contacts/with/${memberId}`,
+    { signal }
+  );
+
+  return response.data[0] ?? null;
+};
+
 // Les demandes qui attendent la réponse du membre.
 export const getReceivedContactCount = async (
   signal?: AbortSignal

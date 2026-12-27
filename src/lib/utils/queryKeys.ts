@@ -154,6 +154,8 @@ export const contactKeys = {
     tab: ContactTab,
     params: ContactListParams
   ) => [...contactKeys.mine(userId), "list", tab, params] as const,
+  withMember: (userId: string | undefined, memberId: string) =>
+    [...contactKeys.mine(userId), "with", memberId] as const,
   receivedCount: (userId: string | undefined) =>
     [...contactKeys.mine(userId), "received-count"] as const,
 } as const;
