@@ -38,6 +38,13 @@ describe("ContactForm", () => {
     expect(submitButton).toBeInTheDocument();
   });
 
+  it("should let the browser fill in the name and the email", () => {
+    const { nameInput, emailInput } = setup();
+
+    expect(nameInput).toHaveAttribute("autocomplete", "name");
+    expect(emailInput).toHaveAttribute("autocomplete", "email");
+  });
+
   it("shows validation errors on empty form", async () => {
     const user = userEvent.setup();
     const { nameInput, emailInput, subjectInput, messageInput, submitButton } =

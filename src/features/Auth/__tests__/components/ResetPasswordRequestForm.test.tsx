@@ -30,6 +30,15 @@ describe("ResetPasswordRequestForm", () => {
     ).toBeInTheDocument();
   });
 
+  it("should let the browser fill in the sign-in email", () => {
+    setup();
+
+    expect(screen.getByRole("textbox")).toHaveAttribute(
+      "autocomplete",
+      "username"
+    );
+  });
+
   it("should show validation errors on empty form submission", async () => {
     setup();
 

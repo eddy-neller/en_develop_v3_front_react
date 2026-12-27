@@ -79,6 +79,7 @@ export default function ResetPasswordRequestForm() {
                 <Input
                   id="email"
                   type="email"
+                  autoComplete="username"
                   placeholder={t("forms.resetRequest.email.placeholder")}
                   className="pl-10"
                   aria-invalid={!!errors.email}

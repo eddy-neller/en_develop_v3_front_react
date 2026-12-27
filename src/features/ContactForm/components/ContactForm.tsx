@@ -69,6 +69,7 @@ export default function ContactForm() {
                 <Input
                   id="name"
                   type="text"
+                  autoComplete="name"
                   placeholder={t("form.name.placeholder")}
                   {...register("name")}
                   aria-invalid={!!errors.name}
@@ -83,6 +84,7 @@ export default function ContactForm() {
                 <Input
                   id="email"
                   type="email"
+                  autoComplete="email"
                   placeholder={t("form.email.placeholder")}
                   {...register("email")}
                   aria-invalid={!!errors.email}

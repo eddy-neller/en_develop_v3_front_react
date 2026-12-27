@@ -37,6 +37,15 @@ describe("RegisterActivationEmailResendForm", () => {
         screen.getByRole("button", { name: /send me a new link/i })
       ).toBeInTheDocument();
     });
+
+    it("should let the browser fill in the sign-in email", () => {
+      setup();
+
+      expect(screen.getByRole("textbox")).toHaveAttribute(
+        "autocomplete",
+        "username"
+      );
+    });
   });
 
   describe("validation", () => {

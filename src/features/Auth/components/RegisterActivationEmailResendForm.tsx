@@ -85,6 +85,7 @@ export default function RegisterActivationEmailResendForm() {
               <Input
                 id="email"
                 type="email"
+                autoComplete="username"
                 placeholder={t(
                   "validation.forms.resendActivation.email.placeholder"
                 )}
