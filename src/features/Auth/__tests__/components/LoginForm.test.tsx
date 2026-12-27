@@ -36,6 +36,20 @@ describe("LoginForm", () => {
     loginSpy.mockClear();
   });
 
+  it("should tell password managers what each field holds", () => {
+    setup();
+
+    for (const [label, value] of [
+      ["Email address", "username"],
+      ["Password", "current-password"],
+    ] as const) {
+      expect(screen.getByLabelText(label)).toHaveAttribute(
+        "autocomplete",
+        value
+      );
+    }
+  });
+
   describe("rendering", () => {
     it("should render the form correctly", () => {
       setup();

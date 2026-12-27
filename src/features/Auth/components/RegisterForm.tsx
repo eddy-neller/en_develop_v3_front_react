@@ -92,24 +92,6 @@ export default function RegisterForm() {
   return (
     <AuthFormCard>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-        {/* Honeypots */}
-        <input
-          type="text"
-          name="fake-username"
-          autoComplete="username"
-          className="sr-only"
-          tabIndex={-1}
-          aria-hidden="true"
-        />
-        <input
-          type="password"
-          name="fake-password"
-          autoComplete="password"
-          className="sr-only"
-          tabIndex={-1}
-          aria-hidden="true"
-        />
-
         <FieldGroup>
           {/* Email */}
           <Field data-invalid={!!errors.email}>
@@ -122,6 +104,8 @@ export default function RegisterForm() {
                 <Input
                   id="email"
                   type="email"
+                  // L'identifiant de connexion est l'e-mail, pas le pseudo.
+                  autoComplete="username"
                   placeholder={t("forms.register.email.placeholder")}
                   className="pl-10"
                   aria-invalid={!!errors.email}
@@ -144,7 +128,7 @@ export default function RegisterForm() {
                   id="username"
                   type="text"
                   placeholder={t("forms.register.username.placeholder")}
-                  autoComplete="off"
+                  autoComplete="nickname"
                   className="pl-10"
                   aria-invalid={!!errors.username}
                   {...register("username")}
@@ -165,7 +149,7 @@ export default function RegisterForm() {
               <PasswordInput
                 id="password"
                 placeholder={t("forms.register.password.placeholder")}
-                autoComplete="off"
+                autoComplete="new-password"
                 aria-invalid={!!errors.password}
                 showLabel={t("forms.register.password.show")}
                 hideLabel={t("forms.register.password.hide")}
@@ -189,6 +173,7 @@ export default function RegisterForm() {
               <PasswordInput
                 id="confirmPassword"
                 placeholder={t("forms.register.confirmPassword.placeholder")}
+                autoComplete="new-password"
                 aria-invalid={!!confirmPasswordError}
                 showLabel={t("forms.register.confirmPassword.show")}
                 hideLabel={t("forms.register.confirmPassword.hide")}

@@ -32,6 +32,21 @@ describe("EditPasswordForm", () => {
     ).toBeInTheDocument();
   });
 
+  it("should tell password managers what each field holds", () => {
+    setup();
+
+    for (const [label, value] of [
+      ["Current password", "current-password"],
+      ["New password", "new-password"],
+      ["Confirm new password", "new-password"],
+    ] as const) {
+      expect(screen.getByLabelText(label)).toHaveAttribute(
+        "autocomplete",
+        value
+      );
+    }
+  });
+
   it("should display validation errors", async () => {
     setup();
 

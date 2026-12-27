@@ -706,7 +706,9 @@ For password-related logic, **reuse `PASSWORD_REGEX` and constants from
   don't set it per form, and give a read-only field `bg-transparent`.
 - **Password fields** use `components/PasswordInput.tsx` (lock, show / hide
   button). Flag a field in error with `aria-invalid={!!error}`: `Input` turns
-  its border red, and screen readers announce it.
+  its border red, and screen readers announce it. `autoComplete` is required:
+  `current-password` to sign in, `new-password` to choose one. The email is
+  the sign-in name, so its field takes `autoComplete="username"`.
 - **Form buttons**: the button that sends a form is a `LoadingButton`, black
   in light mode and white in dark mode. It sets that color itself: don't pass
   another one.

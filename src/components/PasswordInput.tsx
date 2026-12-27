@@ -5,11 +5,13 @@ import { cn } from "@/lib/utils";
 
 interface PasswordInputProps extends Omit<
   ComponentProps<typeof Input>,
-  "type"
+  "type" | "autoComplete"
 > {
   // Noms du bouton : ils désignent le champ quand la page en a plusieurs.
   showLabel: string;
   hideLabel: string;
+  // Dit au gestionnaire de mots de passe s'il remplit le champ ou en propose un.
+  autoComplete: "current-password" | "new-password";
 }
 
 // Champ mot de passe avec son bouton « afficher ». Une erreur se signale par

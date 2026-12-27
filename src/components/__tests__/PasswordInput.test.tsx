@@ -12,6 +12,7 @@ describe("PasswordInput", () => {
           id="password"
           showLabel="Show password"
           hideLabel="Hide password"
+          autoComplete="current-password"
           {...props}
         />
       </>

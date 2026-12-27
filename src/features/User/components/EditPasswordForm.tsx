@@ -73,7 +73,7 @@ export default function EditPasswordForm() {
           {t("forms.editPassword.intro")}
         </p>
 
-        <form onSubmit={handleSubmit(onSubmit)} autoComplete="off">
+        <form onSubmit={handleSubmit(onSubmit)}>
           <FieldGroup>
             {/* Mot de passe actuel */}
             <Field data-invalid={!!errors.currentPassword}>
@@ -84,6 +84,7 @@ export default function EditPasswordForm() {
                 <PasswordInput
                   id="currentPassword"
                   placeholder={t("forms.editPassword.current.placeholder")}
+                  autoComplete="current-password"
                   aria-invalid={!!errors.currentPassword}
                   showLabel={t("forms.editPassword.current.show")}
                   hideLabel={t("forms.editPassword.current.hide")}
@@ -110,6 +111,7 @@ export default function EditPasswordForm() {
                 <PasswordInput
                   id="newPassword"
                   placeholder={t("forms.editPassword.new.placeholder")}
+                  autoComplete="new-password"
                   aria-invalid={!!errors.newPassword}
                   showLabel={t("forms.editPassword.new.show")}
                   hideLabel={t("forms.editPassword.new.hide")}
@@ -133,6 +135,7 @@ export default function EditPasswordForm() {
                 <PasswordInput
                   id="confirmNewPassword"
                   placeholder={t("forms.editPassword.confirm.placeholder")}
+                  autoComplete="new-password"
                   aria-invalid={!!errors.confirmNewPassword}
                   showLabel={t("forms.editPassword.confirm.show")}
                   hideLabel={t("forms.editPassword.confirm.hide")}

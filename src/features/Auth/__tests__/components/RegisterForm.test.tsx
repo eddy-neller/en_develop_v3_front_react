@@ -39,6 +39,22 @@ describe("RegisterForm", () => {
     ).toBeInTheDocument();
   });
 
+  it("should tell password managers what each field holds", () => {
+    setup();
+
+    for (const [label, value] of [
+      ["Email address", "username"],
+      ["Username", "nickname"],
+      ["Password", "new-password"],
+      ["Confirm password", "new-password"],
+    ] as const) {
+      expect(screen.getByLabelText(label)).toHaveAttribute(
+        "autocomplete",
+        value
+      );
+    }
+  });
+
   it("should show validation errors on empty form submission", async () => {
     setup();
 

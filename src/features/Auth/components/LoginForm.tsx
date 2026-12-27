@@ -50,6 +50,7 @@ export default function LoginForm() {
                 <Input
                   id="email"
                   type="email"
+                  autoComplete="username"
                   placeholder={t("login.email.placeholder")}
                   className="pl-10"
                   aria-invalid={!!errors.email}
@@ -68,6 +69,7 @@ export default function LoginForm() {
               <PasswordInput
                 id="password"
                 placeholder={t("login.password.placeholder")}
+                autoComplete="current-password"
                 aria-invalid={!!errors.password}
                 showLabel={t("login.password.show")}
                 hideLabel={t("login.password.hide")}

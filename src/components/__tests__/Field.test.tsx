@@ -27,6 +27,7 @@ describe("Field", () => {
             aria-invalid
             showLabel="Show"
             hideLabel="Hide"
+            autoComplete="current-password"
           />
           <FieldError errors={[{ message: "Password is required" }]} />
         </Field>
