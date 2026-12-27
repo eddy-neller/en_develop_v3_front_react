@@ -6,6 +6,7 @@ import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import { isUnloadHeld } from "@/lib/utils/tests/base-tests";
 import { makeValidationError422 } from "@/lib/utils/tests/axiosHelper";
 import rawComment from "@/features/News/__tests__/fixtures/comment.json";
 import type { NewsComment } from "@/features/News/types/news";
@@ -52,6 +53,16 @@ describe("CommentForm", () => {
         await screen.findByText("Comment must be at least 5 characters")
       ).toBeInTheDocument();
     });
+  });
+
+  it("should warn before leaving once started", async () => {
+    const user = userEvent.setup();
+    setup();
+    expect(isUnloadHeld()).toBe(false);
+
+    await user.type(screen.getByLabelText("Your comment"), "Hello");
+
+    expect(isUnloadHeld()).toBe(true);
   });
 
   describe("on submit", () => {

@@ -28,6 +28,7 @@ import type {
   ShopAddressCreatePayload,
 } from "@/features/Shop/types/address";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
+import { useUnsavedChanges } from "@/lib/navigation/useUnsavedChanges";
 
 interface AddressFormProps {
   address?: ShopAddress | null;
@@ -88,13 +89,14 @@ export default function AddressForm({
     handleSubmit,
     reset,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isDirty },
   } = useForm<AddressFormData>({
     resolver: zodResolver(createAddressFormSchema(t)),
     // Valeurs lues au montage : la page remonte le formulaire (`key`) quand
     // l'adresse éditée change, au lieu de le resynchroniser par un effet.
     defaultValues: toFormValues(address),
   });
+  useUnsavedChanges(isDirty);
 
   const onSubmit = (data: AddressFormData) => {
     const payload = normalizePayload(data);

@@ -21,6 +21,7 @@ import {
   type ContactFormData,
 } from "@/features/ContactForm/schemas/contact";
 import { useTranslation } from "react-i18next";
+import { useUnsavedChanges } from "@/lib/navigation/useUnsavedChanges";
 
 export default function ContactForm() {
   const { t } = useTranslation("contact-us");
@@ -30,10 +31,12 @@ export default function ContactForm() {
     handleSubmit,
     reset,
     setError,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isDirty },
   } = useForm<ContactFormData>({
     resolver: zodResolver(createContactFormSchema(t)),
+    defaultValues: { name: "", email: "", subject: "", message: "" },
   });
+  useUnsavedChanges(isDirty);
 
   const mutation = useMutation({
     mutationFn: (data: ContactFormData) => sendEmail(data),

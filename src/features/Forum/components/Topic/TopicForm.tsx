@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
 import { Eye, Save } from "lucide-react";
 import { toast } from "sonner";
 import LoadingButton from "@/components/LoadingButton";
@@ -25,6 +24,7 @@ import {
 } from "@/features/Forum/schemas/forum";
 import type { ForumPostAuthor, ForumTopic } from "@/features/Forum/types/forum";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
+import { useUnsavedChanges } from "@/lib/navigation/useUnsavedChanges";
 
 interface TopicFormProps {
   readonly categoryId: string;
@@ -41,7 +41,6 @@ export default function TopicForm({
   topic,
 }: TopicFormProps) {
   const { t } = useTranslation("forum-sujet");
-  const navigate = useNavigate();
   const addMutation = useAddTopic();
   const editMutation = useEditTopic();
   const [previewDate, setPreviewDate] = useState<string | null>(null);
@@ -51,7 +50,7 @@ export default function TopicForm({
     handleSubmit,
     control,
     setError,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<TopicFormData>({
     resolver: zodResolver(createTopicSchema(t)),
     defaultValues: {
@@ -59,6 +58,7 @@ export default function TopicForm({
       content: topic?.initialPost?.content ?? "",
     },
   });
+  const navigateAfterSave = useUnsavedChanges(isDirty);
   const title = useWatch({ control, name: "title" });
   const content = useWatch({ control, name: "content" });
 
@@ -77,7 +77,7 @@ export default function TopicForm({
         {
           onSuccess: () => {
             toast.success(t("form.updateSuccess"));
-            navigate(`/forum/topic/${topic.id}`);
+            navigateAfterSave(`/forum/topic/${topic.id}`);
           },
           onError: handleError,
         }
@@ -88,7 +88,7 @@ export default function TopicForm({
         {
           onSuccess: (created) => {
             toast.success(t("form.addSuccess"));
-            navigate(`/forum/topic/${created.id}`);
+            navigateAfterSave(`/forum/topic/${created.id}`);
           },
           onError: handleError,
         }

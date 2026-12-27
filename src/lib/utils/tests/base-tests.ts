@@ -16,3 +16,11 @@ export const answerConfirm = async (
   const dialog = await screen.findByRole("alertdialog", { name: title });
   await user.click(within(dialog).getByRole("button", { name: button }));
 };
+
+// Le formulaire affiché retient-il la fermeture de l'onglet ? Oui s'il est
+// commencé et passe par `useUnsavedChanges`.
+export const isUnloadHeld = (): boolean => {
+  const event = new Event("beforeunload", { cancelable: true });
+  window.dispatchEvent(event);
+  return event.defaultPrevented;
+};

@@ -8,6 +8,11 @@
     "confirm": "Confirmer",
     "cancel": "Annuler"
   },
+  "unsavedChanges": {
+    "title": "Quitter cette page ?",
+    "description": "Ce que vous avez saisi n'est pas enregistré et sera perdu.",
+    "leave": "Quitter la page"
+  },
   "spinner": {
     "loading": "Chargement..."
   },

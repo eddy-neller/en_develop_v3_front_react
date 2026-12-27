@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
 import { ExternalLink, Eye, Save } from "lucide-react";
 import { toast } from "sonner";
 import LoadingButton from "@/components/LoadingButton";
@@ -36,6 +35,7 @@ import {
   type PartnerFormData,
 } from "@/features/Partner/schemas/partner";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
+import { useUnsavedChanges } from "@/lib/navigation/useUnsavedChanges";
 
 interface PartnerPreview {
   readonly date: string;
@@ -49,7 +49,6 @@ interface PartnerAddFormProps {
 
 export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
   const { t, i18n } = useTranslation("partner");
-  const navigate = useNavigate();
   const addPartner = useAddPartner();
   const uploadImage = useUploadPartnerImage();
   // Proposition déjà enregistrée dont l'image n'est pas passée : seul l'envoi
@@ -61,11 +60,12 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
     handleSubmit,
     control,
     setError,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<PartnerFormData>({
     resolver: zodResolver(createPartnerSchema(t)),
     defaultValues: { title: "", url: "", description: { en: "", fr: "" } },
   });
+  const navigateAfterSave = useUnsavedChanges(isDirty);
   const values = useWatch({ control });
   const previewDescription =
     i18n.language.startsWith("fr") && values.description?.fr?.trim()
@@ -84,7 +84,7 @@ export default function PartnerAddForm({ userAccountId }: PartnerAddFormProps) {
       {
         onSuccess: () => {
           toast.success(t("toast.addSuccess"));
-          navigate(`/partner/${id}`);
+          navigateAfterSave(`/partner/${id}`);
         },
         onError: (error) =>
           handleAxiosError(error, setError, true, t("errors.imageGeneric")),

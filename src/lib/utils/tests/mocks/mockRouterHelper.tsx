@@ -1,6 +1,6 @@
 import { vi } from "vitest";
 import type { ComponentProps } from "react";
-import type { Location as RouterLocation, To } from "react-router";
+import type { Blocker, Location as RouterLocation, To } from "react-router";
 
 export const navigate = vi.fn();
 
@@ -63,5 +63,11 @@ vi.mock("react-router", async () => {
     useSearchParams: () => useSearchParams(),
     // Le vrai lit le routeur, absent ici.
     useNavigationType: () => "PUSH",
+    useBlocker: (): Blocker => ({
+      state: "unblocked",
+      reset: undefined,
+      proceed: undefined,
+      location: undefined,
+    }),
   };
 });

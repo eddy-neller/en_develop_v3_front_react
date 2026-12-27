@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
 import { Save } from "lucide-react";
 import { toast } from "sonner";
 import LoadingButton from "@/components/LoadingButton";
@@ -21,27 +20,28 @@ import {
   type SignatureFormData,
 } from "@/features/Guestbook/schemas/signature";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
+import { useUnsavedChanges } from "@/lib/navigation/useUnsavedChanges";
 
 export default function SignatureAddForm() {
   const { t } = useTranslation("guestbook");
-  const navigate = useNavigate();
   const addSignature = useAddSignature();
 
   const {
     register,
     handleSubmit,
     setError,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<SignatureFormData>({
     resolver: zodResolver(createSignatureSchema(t)),
     defaultValues: { auteur: "", message: "" },
   });
+  const navigateAfterSave = useUnsavedChanges(isDirty);
 
   const onSubmit = (data: SignatureFormData) => {
     addSignature.mutate(data, {
       onSuccess: () => {
         toast.success(t("toast.addSuccess"));
-        navigate("/guestbook");
+        navigateAfterSave("/guestbook");
       },
       onError: (error) => {
         handleAxiosError(error, setError, true, t("errors.addGeneric"));

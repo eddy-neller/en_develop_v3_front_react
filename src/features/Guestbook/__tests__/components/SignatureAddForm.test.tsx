@@ -6,6 +6,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type Mock } from "vitest";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import { isUnloadHeld } from "@/lib/utils/tests/base-tests";
 import {
   makeAxiosError,
   makeValidationError422,
@@ -48,6 +49,16 @@ describe("SignatureAddForm", () => {
 
     expect(authorInput).toHaveAttribute("placeholder", "Your name or nickname");
     expect(messageInput).toHaveAttribute("placeholder", "Your message");
+  });
+
+  it("should warn before leaving once started", async () => {
+    const user = userEvent.setup();
+    const { messageInput } = setup();
+    expect(isUnloadHeld()).toBe(false);
+
+    await user.type(messageInput, "Hello");
+
+    expect(isUnloadHeld()).toBe(true);
   });
 
   describe("validation", () => {

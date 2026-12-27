@@ -13,6 +13,7 @@ import {
 } from "@/features/User/schemas/profile";
 import type { CommunityMember } from "@/features/User/types/member";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
+import { useUnsavedChanges } from "@/lib/navigation/useUnsavedChanges";
 
 interface EditProfileFormProps {
   member: CommunityMember;
@@ -50,8 +51,9 @@ export default function EditProfileForm({
   const {
     handleSubmit,
     setError,
-    formState: { isSubmitting },
+    formState: { isSubmitting, isDirty },
   } = form;
+  useUnsavedChanges(isDirty);
 
   // Tous les champs partent : un champ vidé efface la valeur côté back.
   const onSubmit = (data: EditProfileFormData) => {

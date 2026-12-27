@@ -650,6 +650,13 @@ turn red and point `aria-describedby` at the `FieldError` of the same `Field`
 it, not with a `<p>`. Don't write these ids by hand, and keep one of each per
 `Field`.
 
+A form in which the visitor writes something (message, profile, address) asks
+before being left: call `useUnsavedChanges(isDirty)`
+(`lib/navigation/useUnsavedChanges.ts`), with every field in `defaultValues` so
+that `isDirty` is right, and go elsewhere after a save only with the `navigate`
+it returns, the one that does not ask. The sign-in, password and single-file
+forms do without it. In its test, check `isUnloadHeld()` (`base-tests.ts`).
+
 For password-related logic, **reuse `PASSWORD_REGEX` and constants from
 `src/lib/utils/form.ts`** rather than redefining them per schema.
 

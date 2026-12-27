@@ -5,6 +5,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi, type Mock } from "vitest";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import { isUnloadHeld } from "@/lib/utils/tests/base-tests";
 import {
   makeAxiosError,
   makeAxiosResponse,
@@ -219,6 +220,16 @@ describe("AddressForm", () => {
         ).toBeInTheDocument();
       });
     });
+  });
+
+  it("should warn before leaving once started", async () => {
+    const user = userEvent.setup();
+    setup();
+    expect(isUnloadHeld()).toBe(false);
+
+    await user.type(screen.getByLabelText("City"), "Hello");
+
+    expect(isUnloadHeld()).toBe(true);
   });
 
   describe("cancel button", () => {

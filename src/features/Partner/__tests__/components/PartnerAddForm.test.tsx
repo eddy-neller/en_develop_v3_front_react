@@ -6,6 +6,7 @@ import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import i18n from "@/i18n";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import { isUnloadHeld } from "@/lib/utils/tests/base-tests";
 import {
   makeValidationError422,
   makeAxiosError,
@@ -50,6 +51,16 @@ describe("PartnerAddForm", () => {
     await user.upload(screen.getByLabelText("Website image"), imageFile);
     return user;
   };
+  it("should warn before leaving once started", async () => {
+    const user = userEvent.setup();
+    setup();
+    expect(isUnloadHeld()).toBe(false);
+
+    await user.type(screen.getByLabelText("Website name"), "Hello");
+
+    expect(isUnloadHeld()).toBe(true);
+  });
+
   it("should show localized validation errors", async () => {
     const user = userEvent.setup();
     setup();

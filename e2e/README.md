@@ -80,6 +80,7 @@ autre terminal (`npm run dev`), évite cette attente.
 | `support/fixtures.ts`  | `test` étendu (`header`, `openContext`), aides de connexion       |
 | `auth.setup.ts`        | projet `setup` : vérifie la pile, enregistre une session par rôle |
 | `auth/*.spec.ts`       | les scénarios d'authentification                                  |
+| `forms/*.spec.ts`      | la question posée avant de quitter un formulaire commencé         |
 | `layout/*.spec.ts`     | largeur du header, position du footer                             |
 | `pages/`               | la visite des pages (sa config : `playwright.pages.config.ts`)    |
 | `survey/*.spec.ts`     | le vote suivi d'un onglet à l'autre (vote simulé, rien en base)   |

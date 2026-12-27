@@ -1,9 +1,11 @@
 import "@/lib/utils/tests/mocks/mockAuthHelper";
+import "@/lib/utils/tests/mocks/mockRouterHelper";
 import "@/lib/utils/tests/mocks/mockToastHelper";
 import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import { isUnloadHeld } from "@/lib/utils/tests/base-tests";
 import {
   makeAxiosError,
   makeValidationError422,
@@ -58,6 +60,15 @@ describe("EditProfileForm", () => {
     expect(screen.getByLabelText(/^hobbies$/i)).toHaveValue("");
     expect(screen.getByLabelText(/^job$/i)).toHaveValue("");
     expect(screen.getByLabelText(/^website$/i)).toHaveValue("");
+  });
+
+  it("should warn before leaving once started", async () => {
+    const user = setup();
+    expect(isUnloadHeld()).toBe(false);
+
+    await user.type(screen.getByLabelText(/^city$/i), "Hello");
+
+    expect(isUnloadHeld()).toBe(true);
   });
 
   describe("validation", () => {

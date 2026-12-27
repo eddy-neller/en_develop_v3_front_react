@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
 import { Eye, Save } from "lucide-react";
 import { toast } from "sonner";
 import LoadingButton from "@/components/LoadingButton";
@@ -25,6 +24,7 @@ import {
 import type { ForumPost, ForumPostAuthor } from "@/features/Forum/types/forum";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
 import { pageSearch } from "@/lib/utils/pageParam";
+import { useUnsavedChanges } from "@/lib/navigation/useUnsavedChanges";
 
 interface PostFormProps {
   readonly topicId: string;
@@ -43,7 +43,6 @@ export default function PostForm({
   page = 1,
 }: PostFormProps) {
   const { t } = useTranslation("forum-message");
-  const navigate = useNavigate();
   const addMutation = useAddPost();
   const editMutation = useEditPost();
   const [previewDate, setPreviewDate] = useState<string | null>(null);
@@ -53,11 +52,12 @@ export default function PostForm({
     handleSubmit,
     control,
     setError,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<PostFormData>({
     resolver: zodResolver(createPostSchema(t)),
     defaultValues: { content: post?.content ?? "" },
   });
+  const navigateAfterSave = useUnsavedChanges(isDirty);
   const content = useWatch({ control, name: "content" });
 
   const handleError = (error: Error) =>
@@ -76,7 +76,7 @@ export default function PostForm({
         {
           onSuccess: (saved) => {
             toast.success(t("form.updateSuccess"));
-            navigate(
+            navigateAfterSave(
               `/forum/topic/${topicId}${pageSearch(page)}#post-${saved.id}`
             );
           },
@@ -90,7 +90,9 @@ export default function PostForm({
         {
           onSuccess: (saved) => {
             toast.success(t("form.addSuccess"));
-            navigate(`/forum/topic/${topicId}?page=last#post-${saved.id}`);
+            navigateAfterSave(
+              `/forum/topic/${topicId}?page=last#post-${saved.id}`
+            );
           },
           onError: handleError,
         }

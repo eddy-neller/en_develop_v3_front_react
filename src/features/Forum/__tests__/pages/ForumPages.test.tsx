@@ -8,7 +8,7 @@ import {
   useIsAuthenticated,
 } from "@/features/Auth/hooks/useAuthSession";
 import { renderPage } from "@/lib/utils/tests/renderPage";
-import { answerConfirm } from "@/lib/utils/tests/base-tests";
+import { answerConfirm, isUnloadHeld } from "@/lib/utils/tests/base-tests";
 import type { UserType } from "@/lib/utils/tests/userTypes";
 import {
   makeAxiosError,
@@ -657,6 +657,20 @@ describe("Forum pages", () => {
       expect(await screen.findByText("Title refused.")).toBeInTheDocument();
     });
 
+    it("should ask before leaving a started topic", async () => {
+      const user = userEvent.setup();
+      const path = `/forum/category/${introductions.id}/add`;
+      const { router } = setup(path, "UserMember");
+      await user.type(await screen.findByLabelText("Message"), "Welcome");
+
+      await user.click(
+        within(breadcrumb()).getByRole("link", { name: "Forum" })
+      );
+      await answerConfirm(user, "Leave this page?", "Cancel");
+      expect(router.state.location.pathname).toBe(path);
+      expect(screen.getByLabelText("Message")).toHaveValue("Welcome");
+    });
+
     it("should preview the topic with its author", async () => {
       const user = userEvent.setup();
       setup(`/forum/category/${introductions.id}/add`, "UserMember");
@@ -730,6 +744,17 @@ describe("Forum pages", () => {
           hash: `#post-${post.id}`,
         })
       );
+    });
+
+    it("should warn before leaving a started post", async () => {
+      const user = userEvent.setup();
+      setup(`/forum/topic/${topic.id}/add`, "UserMember");
+      const content = await screen.findByLabelText("Message");
+      expect(isUnloadHeld()).toBe(false);
+
+      await user.type(content, "Hello");
+
+      expect(isUnloadHeld()).toBe(true);
     });
 
     it("should edit a post and go back to it on its page", async () => {

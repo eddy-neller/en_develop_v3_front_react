@@ -1,3 +1,4 @@
+import "@/lib/utils/tests/mocks/mockRouterHelper";
 import "@/lib/utils/tests/mocks/mockToastHelper";
 import { toast } from "@/lib/utils/tests/mocks/mockToastHelper";
 import { screen, waitFor } from "@testing-library/react";
@@ -5,6 +6,7 @@ import userEvent from "@testing-library/user-event";
 import ContactForm from "@/features/ContactForm/components/ContactForm";
 import { sendEmail } from "@/features/ContactForm/lib/api/contact";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import { isUnloadHeld } from "@/lib/utils/tests/base-tests";
 import { makeValidationError422 } from "@/lib/utils/tests/axiosHelper";
 
 vi.mock("@/features/ContactForm/lib/api/contact", () => ({
@@ -43,6 +45,16 @@ describe("ContactForm", () => {
 
     expect(nameInput).toHaveAttribute("autocomplete", "name");
     expect(emailInput).toHaveAttribute("autocomplete", "email");
+  });
+
+  it("should warn before leaving once started", async () => {
+    const user = userEvent.setup();
+    const { messageInput } = setup();
+    expect(isUnloadHeld()).toBe(false);
+
+    await user.type(messageInput, "Hello");
+
+    expect(isUnloadHeld()).toBe(true);
   });
 
   it("shows validation errors on empty form", async () => {

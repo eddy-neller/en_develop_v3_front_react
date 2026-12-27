@@ -4,6 +4,7 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useAuthUser } from "@/features/Auth/hooks/useAuthSession";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
+import { isUnloadHeld } from "@/lib/utils/tests/base-tests";
 import rawOtherMember from "@/features/User/__tests__/fixtures/member-other.json";
 import userMember from "@/features/User/__tests__/fixtures/user-member.json";
 import type { CommunityMember } from "@/features/User/types/member";
@@ -45,6 +46,16 @@ describe("MessageForm", () => {
     const list = await screen.findByRole("list", { name: "Members" });
     return within(list).getByRole("button", { name });
   };
+
+  it("should warn before leaving once started", async () => {
+    const user = userEvent.setup();
+    setup(1);
+    expect(isUnloadHeld()).toBe(false);
+
+    await user.type(screen.getByLabelText("Message"), "Hello");
+
+    expect(isUnloadHeld()).toBe(true);
+  });
 
   it("should accept an eighth recipient", async () => {
     setup(7);

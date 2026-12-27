@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
 import { Eye, Save } from "lucide-react";
 import { toast } from "sonner";
 import LoadingButton from "@/components/LoadingButton";
@@ -37,6 +36,7 @@ import type {
 } from "@/features/News/types/news";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
 import { pageSearch } from "@/lib/utils/pageParam";
+import { useUnsavedChanges } from "@/lib/navigation/useUnsavedChanges";
 
 interface CommentFormProps {
   readonly articleId: string;
@@ -55,7 +55,6 @@ export default function CommentForm({
   page = 1,
 }: CommentFormProps) {
   const { t } = useTranslation("news-comment");
-  const navigate = useNavigate();
   const addMutation = useAddComment();
   const editMutation = useEditComment();
   const [previewDate, setPreviewDate] = useState<string | null>(null);
@@ -65,18 +64,19 @@ export default function CommentForm({
     handleSubmit,
     control,
     setError,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<CommentFormData>({
     resolver: zodResolver(createCommentSchema(t)),
     defaultValues: { content: comment?.content ?? "" },
   });
+  const navigateAfterSave = useUnsavedChanges(isDirty);
   const content = useWatch({ control, name: "content" });
 
   // Une correction ramène au commentaire, sur sa page ; un nouveau est le
   // dernier de l'article.
   const handleSuccess = (saved: NewsComment) => {
     toast.success(isEditing ? t("toast.updateSuccess") : t("toast.addSuccess"));
-    navigate(
+    navigateAfterSave(
       `/news/${articleId}${isEditing ? pageSearch(page) : "?page=last"}#comment-${saved.id}`
     );
   };

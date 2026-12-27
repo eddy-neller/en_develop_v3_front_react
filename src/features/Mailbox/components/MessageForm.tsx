@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useController, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router";
 import { Eye, Send, X } from "lucide-react";
 import { toast } from "sonner";
 import LoadingButton from "@/components/LoadingButton";
@@ -38,6 +37,7 @@ import { memberName } from "@/features/Mailbox/utils/memberName";
 import MemberDirectoryPicker from "@/features/User/components/MemberDirectoryPicker";
 import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
 import { cn } from "@/lib/utils";
+import { useUnsavedChanges } from "@/lib/navigation/useUnsavedChanges";
 
 interface MessageFormProps {
   // Les destinataires déjà choisis : l'auteur du message auquel on répond,
@@ -57,7 +57,6 @@ export default function MessageForm({
   sender,
 }: MessageFormProps) {
   const { t } = useTranslation("mailbox");
-  const navigate = useNavigate();
   const mutation = useSendMessage();
   const [previewDate, setPreviewDate] = useState<string | null>(null);
   // Le formulaire ne garde que les identifiants ; les noms affichés viennent
@@ -71,7 +70,7 @@ export default function MessageForm({
     handleSubmit,
     control,
     setError,
-    formState: { errors },
+    formState: { errors, isDirty },
   } = useForm<MessageFormData>({
     resolver: zodResolver(createMessageSchema(t)),
     defaultValues: {
@@ -79,6 +78,7 @@ export default function MessageForm({
       recipientIds: defaultRecipients.map((member) => member.userAccountId),
     },
   });
+  const navigateAfterSave = useUnsavedChanges(isDirty);
   // Enregistré ici, avant les champs rendus plus bas : react-hook-form place le
   // focus sur la première erreur dans l'ordre d'enregistrement.
   const {
@@ -95,7 +95,7 @@ export default function MessageForm({
     mutation.mutate(data, {
       onSuccess: () => {
         toast.success(t("form.success"));
-        navigate("/user/mailbox");
+        navigateAfterSave("/user/mailbox");
       },
       onError: (error) =>
         handleAxiosError(error, setError, true, t("form.error")),
