@@ -241,7 +241,8 @@ utilisateur, et le Forum en dernier.
       triés par pseudo et cherchés par pseudo, dix à la fois (au-delà, on
       affine la recherche). Le membre choisi passe dans l'URL
       (`?member=<id>`), où la demande se confirme ; le profil public d'un
-      membre (« Ajouter en contact ») y mène directement.
+      membre (« Ajouter en contact ») y mène directement, ou ouvre l'onglet de
+      sa demande s'il en a déjà envoyé une.
       Différence imposée par le back : ni avatar ni dernière visite sur la
       carte, le service ne les connaît pas ; l'avatar montre les initiales.
 - [x] Mailbox : boîte du membre sur `/user/mailbox`, en trois dossiers gardés

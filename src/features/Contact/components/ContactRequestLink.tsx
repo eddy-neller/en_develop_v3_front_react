@@ -1,40 +1,54 @@
 import { Link } from "react-router";
-import { UserCheck, UserPlus } from "lucide-react";
+import { Inbox, UserCheck, UserPlus, UserX } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
-import { useIsContact } from "@/features/Contact/hooks/useContacts";
+import { useContactTab } from "@/features/Contact/hooks/useContacts";
 
 interface ContactRequestLinkProps {
   readonly memberId: string;
 }
 
-// « Ajouter en contact », depuis le profil public d'un membre ; déjà ajouté, un
-// lien vers les contacts. Rien avant de savoir : le bouton changerait sous le
-// clic.
+// « Ajouter en contact », depuis le profil public d'un membre. Déjà ajouté, ou
+// auteur d'une demande reçue, un lien vers l'onglet où il se trouve : une
+// nouvelle demande serait refusée. Rien avant de savoir : le bouton changerait
+// sous le clic.
 export default function ContactRequestLink({
   memberId,
 }: ContactRequestLinkProps) {
   const { t } = useTranslation("contact");
-  const { data: isContact, isPending } = useIsContact(memberId);
+  const { tab, isPending } = useContactTab(memberId);
 
   if (isPending) return null;
 
-  if (isContact) {
-    return (
-      <Button asChild variant="outline" size="sm">
-        <Link to="/user/contact">
-          <UserCheck aria-hidden="true" />
-          {t("nav.inContacts")}
-        </Link>
-      </Button>
-    );
-  }
+  const link = {
+    accepted: {
+      to: "/user/contact",
+      icon: UserCheck,
+      label: t("nav.inContacts"),
+    },
+    received: {
+      to: "/user/contact?tab=received",
+      icon: Inbox,
+      label: t("nav.answerRequest"),
+    },
+    ignored: {
+      to: "/user/contact?tab=ignored",
+      icon: UserX,
+      label: t("nav.ignoredRequest"),
+    },
+    none: {
+      to: `/user/contact/add?member=${encodeURIComponent(memberId)}`,
+      icon: UserPlus,
+      label: t("nav.addContact"),
+    },
+  }[tab ?? "none"];
+  const Icon = link.icon;
 
   return (
     <Button asChild variant="outline" size="sm">
-      <Link to={`/user/contact/add?member=${encodeURIComponent(memberId)}`}>
-        <UserPlus aria-hidden="true" />
-        {t("nav.addContact")}
+      <Link to={link.to}>
+        <Icon aria-hidden="true" />
+        {link.label}
       </Link>
     </Button>
   );

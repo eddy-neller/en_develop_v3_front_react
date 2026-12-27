@@ -57,24 +57,47 @@ export const useContacts = (tab: ContactTab, page: number) => {
   });
 };
 
-// Le membre fait-il partie des contacts ? L'API ne le dit pas pour un seul
-// membre : on lit la plus grande page. Au-delà, l'envoi d'une demande dit qu'il
-// en fait déjà partie.
-export const useIsContact = (memberId: string) => {
-  const userId = useAuthUser()?.id;
-  const params = { page: 1, itemsPerPage: MAX_CONTACTS_PER_PAGE };
+const FIRST_LARGEST_PAGE = { page: 1, itemsPerPage: MAX_CONTACTS_PER_PAGE };
+const UNACCEPTED_REQUESTS: ContactListParams = {
+  ...FIRST_LARGEST_PAGE,
+  state: ["asked", "ignored"],
+};
 
-  return useQuery({
-    queryKey: contactKeys.list(userId, "accepted", params),
-    queryFn: ({ signal }) => getContacts(params, signal),
+// L'onglet où se trouve déjà ce membre : un contact, ou une demande qu'il a
+// envoyée, en attente ou ignorée. L'API ne le dit pas pour un seul membre : on
+// lit la plus grande page. Au-delà, l'envoi d'une demande dit pourquoi il est
+// refusé.
+export const useContactTab = (memberId: string) => {
+  const userId = useAuthUser()?.id;
+
+  const contacts = useQuery({
+    queryKey: contactKeys.list(userId, "accepted", FIRST_LARGEST_PAGE),
+    queryFn: ({ signal }) => getContacts(FIRST_LARGEST_PAGE, signal),
     enabled: !!userId,
-    select: ({ items }) =>
-      items.some(
-        ({ requester, recipient }) =>
-          requester.userAccountId === memberId ||
-          recipient.userAccountId === memberId
-      ),
   });
+  const received = useQuery({
+    queryKey: contactKeys.list(userId, "received", UNACCEPTED_REQUESTS),
+    queryFn: ({ signal }) => getReceivedContacts(UNACCEPTED_REQUESTS, signal),
+    enabled: !!userId,
+  });
+
+  const isContact = contacts.data?.items.some(
+    ({ requester, recipient }) =>
+      requester.userAccountId === memberId ||
+      recipient.userAccountId === memberId
+  );
+  const request = received.data?.items.find(
+    ({ requester }) => requester.userAccountId === memberId
+  );
+
+  const findTab = (): Exclude<ContactTab, "sent"> | undefined => {
+    if (isContact) return "accepted";
+    if (request) return request.state === "ignored" ? "ignored" : "received";
+    return undefined;
+  };
+  const tab = findTab();
+
+  return { tab, isPending: !tab && (contacts.isPending || received.isPending) };
 };
 
 export const useReceivedContactCount = () => {

@@ -5,7 +5,9 @@
     "badge_one": "Contacts : {{count}} demande en attente",
     "badge_other": "Contacts : {{count}} demandes en attente",
     "addContact": "Ajouter en contact",
-    "inContacts": "Dans vos contacts"
+    "inContacts": "Dans vos contacts",
+    "answerRequest": "Répondre à sa demande",
+    "ignoredRequest": "Voir sa demande ignorée"
   },
   "helmet": {
     "home": { "title": "E.N Develop - Contacts", "description": "Contacts" },
