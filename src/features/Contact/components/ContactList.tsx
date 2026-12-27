@@ -21,6 +21,7 @@ import {
   otherMember,
   readContactTab,
 } from "@/features/Contact/utils/contactMember";
+import { handleAxiosError } from "@/lib/utils/axiosErrorHandler";
 import {
   isPastLastPage,
   readPageParam,
@@ -68,7 +69,10 @@ export default function ContactList() {
 
     const callbacks = {
       onSuccess: () => toast.success(t(`actions.${action}.success`)),
-      onError: () => toast.error(t(`actions.${action}.error`)),
+      // Le back dit pourquoi il refuse : limite de contacts atteinte, demande
+      // retirée entre-temps…
+      onError: (error: Error) =>
+        handleAxiosError(error, undefined, true, t(`actions.${action}.error`)),
     };
 
     if (action === "accept" || action === "ignore") {

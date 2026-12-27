@@ -220,6 +220,31 @@ describe("Contact pages", () => {
       );
     });
 
+    it("should say why a request cannot be accepted", async () => {
+      const user = userEvent.setup();
+      vi.mocked(answerContact).mockRejectedValueOnce(
+        makeAxiosError(409, "Conflict", {
+          detail: "You cannot have more than 50 contacts.",
+        })
+      );
+      setup("/user/contact?tab=received");
+      await user.click(
+        await screen.findByRole("button", {
+          name: "Accept the request from david",
+        })
+      );
+      await answerConfirm(
+        user,
+        "Accept the contact request from david?",
+        "Accept"
+      );
+      await waitFor(() =>
+        expect(toast.error).toHaveBeenCalledWith(expect.any(String), {
+          description: "You cannot have more than 50 contacts.",
+        })
+      );
+    });
+
     it("should ignore a received request", async () => {
       const user = userEvent.setup();
       vi.mocked(answerContact).mockResolvedValueOnce(received[0]);
@@ -258,9 +283,7 @@ describe("Contact pages", () => {
 
     it("should remove a contact and report a failure", async () => {
       const user = userEvent.setup();
-      vi.mocked(deleteContact).mockRejectedValueOnce(
-        makeAxiosError(500, "Server Error", {})
-      );
+      vi.mocked(deleteContact).mockRejectedValueOnce(new Error("Failed"));
       setup("/user/contact");
       await user.click(
         await screen.findByRole("button", {
