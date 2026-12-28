@@ -786,8 +786,9 @@ pushing (`/livrer` does it).
 - Setup file `src/setupTests.ts`: imports `@testing-library/jest-dom/vitest`,
   loads every translation namespace up front (the app loads them on demand),
   resets `i18n` to `en` before each test, polyfills `scrollTo` /
-  `URL.createObjectURL` / `matchMedia`, and trims Testing Library's verbose DOM
-  dump. `vi.clearAllMocks()` runs before each test; `cleanup()` after.
+  `URL.createObjectURL` / `matchMedia`, and cuts a Testing Library error down to
+  one line plus its place in the test (call `screen.debug()` to see the DOM).
+  `vi.clearAllMocks()` runs before each test; `cleanup()` after.
 - `restoreMocks: true` puts back every `vi.spyOn` before each test: no
   `mockRestore()` to write. It leaves `vi.fn()` alone, so an implementation set
   with `mockReturnValue` lasts until the end of the file.

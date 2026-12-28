@@ -78,24 +78,28 @@ for (const prop of ["clientWidth", "clientHeight"] as const) {
   });
 }
 
+// Fonction de V8 (Node, Chromium), absente des types du navigateur.
+declare global {
+  interface ErrorConstructor {
+    captureStackTrace(target: object, caller?: unknown): void;
+  }
+}
+
 domConfigure({
   // findBy* et waitFor attendent 3 s au lieu d'1 : le premier rendu d'une page
   // charge sa route et ses traductions à la demande, ce qui dépasse 1 s quand
   // la suite sature le processeur (SurveyPage, NewsPages, PartnerPages).
   asyncUtilTimeout: 3000,
-  // Supprimer totalement le dump du DOM
-  getElementError: (message) => {
-    const raw = String(message ?? "");
-    // Remove everything after the roles section if present
-    const trimmed = raw.replace(
-      /\n\nHere are the accessible roles:[\s\S]*$/m,
-      ""
-    );
-    // Keep just the first line (usually “Unable to find …”)
-    const firstLine = trimmed.split("\n")[0].trim() || "Testing Library error";
-    const err = new Error(firstLine);
-    // Optionally also trim the stack so Vitest prints only one line
-    err.stack = firstLine;
-    return err;
+  // Un échec tient en une ligne : ni dump du DOM, ni liste des rôles. La pile
+  // reste celle de l'appel, pour que Vitest montre le fichier et la ligne.
+  getElementError: function getElementError(message) {
+    const firstLine = (message ?? "").split("\n")[0].trim();
+    const error = new Error(firstLine || "Testing Library error");
+    // `findBy*` et `waitFor` reconnaissent leurs erreurs à ce nom, et leur
+    // donnent alors la pile du test au lieu de celle de leur minuteur.
+    error.name = "TestingLibraryElementError";
+    // Sans cette fonction dans la pile, la première ligne est celle du test.
+    Error.captureStackTrace(error, getElementError);
+    return error;
   },
 });
