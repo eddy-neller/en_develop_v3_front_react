@@ -130,7 +130,9 @@ describe("News pages", () => {
       await waitFor(() =>
         expect(document.title).toBe(`E.N Develop - News - ${article.title}`)
       );
-      expect(within(breadcrumb()).getByRole("link", { name: "News" }));
+      expect(
+        within(breadcrumb()).getByRole("link", { name: "News" })
+      ).toHaveAttribute("href", "/news");
       expect(within(breadcrumb()).getByText(article.title)).toHaveAttribute(
         "aria-current",
         "page"

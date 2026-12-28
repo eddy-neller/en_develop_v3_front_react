@@ -5,6 +5,16 @@ import tseslint from "typescript-eslint";
 import eslintReact from "@eslint-react/eslint-plugin";
 import pluginReactHooks from "eslint-plugin-react-hooks";
 import { reactRefresh } from "eslint-plugin-react-refresh";
+import testingLibrary from "eslint-plugin-testing-library";
+import jestDom from "eslint-plugin-jest-dom";
+import vitest from "@vitest/eslint-plugin";
+import playwright from "eslint-plugin-playwright";
+
+const VITEST_FILES = [
+  "src/**/__tests__/**/*.{ts,tsx}",
+  "src/**/*.test.{ts,tsx}",
+  "src/lib/utils/tests/**/*.{ts,tsx}",
+];
 
 export default defineConfig([
   {
@@ -129,13 +139,65 @@ export default defineConfig([
     // `expect.objectContaining()`…) sont typés `any` par la bibliothèque.
     // Les autres règles `no-unsafe-*` restent actives : un `any` stocké dans
     // une variable puis utilisé est toujours signalé.
-    files: [
-      "src/**/__tests__/**/*.{ts,tsx}",
-      "src/**/*.test.{ts,tsx}",
-      "src/lib/utils/tests/**/*.{ts,tsx}",
-    ],
+    files: VITEST_FILES,
     rules: {
       "@typescript-eslint/no-unsafe-assignment": "off",
+    },
+  },
+  {
+    // Règles recommandées des tests : une requête ou une attente sans `await`,
+    // un `expect` sans vérification, un test sans assertion…
+    files: VITEST_FILES,
+    extends: [
+      testingLibrary.configs["flat/react"],
+      jestDom.configs["flat/recommended"],
+      vitest.configs.recommended,
+    ],
+    rules: {
+      // Images décoratives, paragraphes et cadres n'ont pas de rôle à viser :
+      // le DOM reste le seul chemin. L'ordre de préférence des sélecteurs est
+      // dans AGENTS.md.
+      "testing-library/no-container": "off",
+      "testing-library/no-node-access": "off",
+      // Prend `userEvent.setup()` et nos `setup()` de hooks pour des rendus.
+      "testing-library/render-result-naming-convention": "off",
+      "testing-library/no-debugging-utils": "error",
+      "vitest/no-disabled-tests": "error",
+      // Une fonction `expect…` (expectSpinnerWhileLoading, expectGone…) contient
+      // les assertions du test qui l'appelle.
+      "vitest/expect-expect": [
+        "error",
+        { assertFunctionNames: ["expect", "expect*"] },
+      ],
+    },
+  },
+  {
+    files: ["e2e/**/*.ts"],
+    extends: [playwright.configs["flat/recommended"]],
+    rules: {
+      // Le préréglage en laisse la moitié en avertissement, qui ne bloquerait
+      // ni le hook pre-commit ni la CI.
+      ...Object.fromEntries(
+        Object.entries(playwright.configs["flat/recommended"].rules)
+          .filter(([, level]) => level === "warn")
+          .map(([name]) => [name, "error"])
+      ),
+      "playwright/expect-expect": [
+        "error",
+        { assertFunctionPatterns: ["^expect"] },
+      ],
+      // `test.skip(condition, raison)` : pas de donnée à visiter, session
+      // encore valide. Un test coupé sans condition reste refusé.
+      "playwright/no-skipped-test": ["error", { allowConditional: true }],
+    },
+  },
+  {
+    // La visite relève tous les défauts d'une page avant d'échouer, et ne
+    // vérifie que ce que la page possède : ses conditions sont voulues.
+    files: ["e2e/pages/tour.spec.ts"],
+    rules: {
+      "playwright/no-conditional-expect": "off",
+      "playwright/no-conditional-in-test": "off",
     },
   },
 ]);

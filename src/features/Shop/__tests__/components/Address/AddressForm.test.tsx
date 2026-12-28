@@ -199,10 +199,10 @@ describe("AddressForm", () => {
         expect(screen.getByText(/phone is required/i)).toBeInTheDocument();
       });
       // Tous les champs, sauf l'entreprise, qui est facultative.
-      for (const field of screen.getAllByRole("textbox")) {
-        if (field.id === "company") expect(field).toBeValid();
-        else expect(field).toBeInvalid();
-      }
+      const valid = screen
+        .getAllByRole("textbox")
+        .filter((field) => field.getAttribute("aria-invalid") !== "true");
+      expect(valid.map(({ id }) => id)).toEqual(["company"]);
     });
 
     it("should show a min-length error when a required field is too short", async () => {

@@ -453,7 +453,9 @@ describe("Mailbox pages", () => {
       await waitFor(() =>
         expect(router.state.location.search).toBe("?tab=deleted")
       );
-      expect(screen.queryByRole("link", { name: "Reply" })).toBeNull();
+      expect(
+        screen.queryByRole("link", { name: "Reply" })
+      ).not.toBeInTheDocument();
     });
 
     it("should show an error for an unknown message", async () => {
@@ -486,7 +488,9 @@ describe("Mailbox pages", () => {
         name: "Search a member",
       });
       expect(screen.getByText("No recipient chosen yet.")).toBeInTheDocument();
-      expect(screen.queryByRole("list", { name: "Members" })).toBeNull();
+      expect(
+        screen.queryByRole("list", { name: "Members" })
+      ).not.toBeInTheDocument();
       expect(getOtherMembers).not.toHaveBeenCalled();
 
       const list = await searchMember(user, "chl");
@@ -501,14 +505,18 @@ describe("Mailbox pages", () => {
       );
 
       await user.clear(search);
-      expect(screen.queryByRole("list", { name: "Members" })).toBeNull();
+      expect(
+        screen.queryByRole("list", { name: "Members" })
+      ).not.toBeInTheDocument();
     });
 
     it("should not send the form with Enter in the search", async () => {
       const user = userEvent.setup();
       setup("/user/mailbox/add");
       await searchMember(user, "chl{Enter}");
-      expect(screen.queryByText("The subject is required.")).toBeNull();
+      expect(
+        screen.queryByText("The subject is required.")
+      ).not.toBeInTheDocument();
     });
 
     it("should add and remove the chosen recipients", async () => {
@@ -520,7 +528,9 @@ describe("Mailbox pages", () => {
         })
       );
       // Un choix referme la liste et rend le champ, vide, à la saisie.
-      expect(screen.queryByRole("list", { name: "Members" })).toBeNull();
+      expect(
+        screen.queryByRole("list", { name: "Members" })
+      ).not.toBeInTheDocument();
       const search = screen.getByRole("searchbox", { name: "Search a member" });
       expect(search).toHaveValue("");
       expect(search).toHaveFocus();
@@ -639,8 +649,12 @@ describe("Mailbox pages", () => {
         name: "Chosen recipients",
       });
       expect(within(chosen).getByText("bruno")).toBeInTheDocument();
-      expect(screen.queryByRole("button", { name: "Remove bruno" })).toBeNull();
-      expect(screen.queryByRole("list", { name: "Members" })).toBeNull();
+      expect(
+        screen.queryByRole("button", { name: "Remove bruno" })
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole("list", { name: "Members" })
+      ).not.toBeInTheDocument();
       expect(screen.getByLabelText("Subject")).toHaveValue(
         "RE: Dinner on Friday"
       );

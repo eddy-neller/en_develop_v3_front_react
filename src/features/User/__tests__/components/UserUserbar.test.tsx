@@ -10,8 +10,9 @@ describe("UserUserbar", () => {
     render(<UserUserbar userbarUrl={member.userbarUrl} username="anna" />);
 
     const image = screen.getByRole("img", { name: "anna's userbar" });
-    expect(image.getAttribute("src")).toContain(
-      "5f1c2a9e0b7d4c3e8a6f1b2d3c4e5f60.png"
+    expect(image).toHaveAttribute(
+      "src",
+      expect.stringContaining("5f1c2a9e0b7d4c3e8a6f1b2d3c4e5f60.png")
     );
   });
 

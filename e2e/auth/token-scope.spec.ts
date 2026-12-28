@@ -19,6 +19,8 @@ test("should send the token to the API only", async ({ page }) => {
 
   for (const path of PAGES) {
     await page.goto(path);
+    // Toutes les requêtes de la page comptent, même les dernières.
+    // eslint-disable-next-line playwright/no-networkidle
     await page.waitForLoadState("networkidle");
   }
 

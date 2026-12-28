@@ -79,6 +79,8 @@ export const submitCredentials = async (
     const wait = Math.min(retryAfter, 60) * 1000 + 500;
     // L'attente ne doit pas consommer le délai du test (30 s par défaut).
     base.info().setTimeout(base.info().timeout + wait);
+    // Le délai vient de la passerelle : rien dans la page n'annonce sa fin.
+    // eslint-disable-next-line playwright/no-wait-for-timeout
     await page.waitForTimeout(wait);
   }
 };

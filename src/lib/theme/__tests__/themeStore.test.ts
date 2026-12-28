@@ -74,7 +74,7 @@ describe("themeStore", () => {
 
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
     expect(document.documentElement).toHaveClass("dark");
-    expect(document.documentElement.style.colorScheme).toBe("dark");
+    expect(document.documentElement).toHaveStyle({ colorScheme: "dark" });
   });
 
   it("should keep the choice for the visit when the storage refuses it", async () => {

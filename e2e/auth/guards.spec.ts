@@ -56,7 +56,9 @@ test.describe("stale tokens", () => {
     await expect(page).toHaveURL("/login");
     await expect(header.guestMenu).toBeVisible();
     expect(await storedAuthKeys(page)).toEqual([]);
-    // Revenir le lendemain n'appelle pas de message.
+    // Revenir le lendemain n'appelle pas de message. Une absence ne s'attend
+    // pas : on laisse la page finir ses requêtes.
+    // eslint-disable-next-line playwright/no-networkidle
     await page.waitForLoadState("networkidle");
     await expect(page.getByText("Session expired")).toHaveCount(0);
   });

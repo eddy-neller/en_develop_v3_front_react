@@ -131,6 +131,6 @@ describe("AddressCard", () => {
   it("does not disable the delete button by default", () => {
     setup(addressWithoutCompany);
 
-    expect(screen.getByRole("button", { name: /delete/i })).not.toBeDisabled();
+    expect(screen.getByRole("button", { name: /delete/i })).toBeEnabled();
   });
 });

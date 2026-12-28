@@ -269,6 +269,10 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   place: put a shared helper in the feature's `utils/` (e.g.
   `features/Shop/utils/quantity.ts`). Context files, shadcn primitives and
   tests are exempt. Vite/Vitest/Tailwind config files are ignored.
+  Tests follow the recommended rules of Testing Library, jest-dom and Vitest
+  (`src/`) and of Playwright (`e2e/`): a missing `await`, an `expect` without a
+  matcher or a test without an assertion is an error. An assertion helper is
+  named `expect…` (`expectSpinnerWhileLoading`), which is how the rule finds it.
 - **Components are pure**: the same props, state and context give the same
   render. React may run a render several times, interrupt it or start it
   again, and the React Compiler may skip it. While rendering (hook bodies,

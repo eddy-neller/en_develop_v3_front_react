@@ -99,13 +99,9 @@ describe("ResetPasswordPage", () => {
 
     setup();
 
-    await waitFor(() => {
-      const requestLink = screen.getByRole("link", {
-        name: /request a new link/i,
-      });
-      expect(requestLink).toBeInTheDocument();
-      expect(requestLink).toHaveAttribute("href", "/forgot-password");
-    });
+    expect(
+      await screen.findByRole("link", { name: /request a new link/i })
+    ).toHaveAttribute("href", "/forgot-password");
   });
 
   it("should call checkPasswordResetToken with the correct token", async () => {
