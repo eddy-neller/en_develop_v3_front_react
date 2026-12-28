@@ -788,6 +788,9 @@ pushing (`/livrer` does it).
   resets `i18n` to `en` before each test, polyfills `scrollTo` /
   `URL.createObjectURL` / `matchMedia`, and trims Testing Library's verbose DOM
   dump. `vi.clearAllMocks()` runs before each test; `cleanup()` after.
+- `restoreMocks: true` puts back every `vi.spyOn` before each test: no
+  `mockRestore()` to write. It leaves `vi.fn()` alone, so an implementation set
+  with `mockReturnValue` lasts until the end of the file.
 - Reporter: `dot`. Test timeout: **10 s**. Locally, at most **5 workers**, so
   that two suites can run at the same time; CI keeps the Vitest default.
 - **Pool `vmForks`**: jsdom is set up once per worker, not once per file, and

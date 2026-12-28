@@ -17,6 +17,10 @@ export default defineConfig({
     env: { VITE_API_URL: "/api" },
     reporters: ["dot"],
     testTimeout: 10000,
+    // Rend leur vraie fonction aux `vi.spyOn` avant chaque test : un espion
+    // oublié compterait les appels du test suivant, et le résultat dépendrait
+    // de l'ordre des tests.
+    restoreMocks: true,
     // En local, Vitest prendrait presque tous les cœurs : deux suites lancées
     // en même temps satureraient la machine. Les runners CI, plus petits,
     // gardent la valeur par défaut.
