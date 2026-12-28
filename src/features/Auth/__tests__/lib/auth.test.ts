@@ -18,8 +18,13 @@ const mockPost = httpClient.post as Mock;
 
 describe("auth API", () => {
   describe("login", () => {
-    it("should return the access token", async () => {
-      const tokens = { accessToken: "jwt" };
+    it("should return the tokens", async () => {
+      const tokens = {
+        accessToken: "jwt",
+        refreshToken: "refresh",
+        tokenType: "Bearer",
+        expiresIn: 3600,
+      };
       mockPost.mockResolvedValueOnce(makeAxiosResponse(tokens));
 
       await expect(

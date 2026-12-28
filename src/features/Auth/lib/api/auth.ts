@@ -1,10 +1,10 @@
 import httpClient from "@/lib/api/httpClient";
 import type {
   LoginCredentials,
+  LoginResponse,
   PasswordResetCheckPayload,
   PasswordResetConfirmPayload,
   PasswordResetRequestPayload,
-  RefreshTokenResponse,
   RegistrationPayload,
   ResendActivationEmailPayload,
   ValidateActivationPayload,
@@ -12,22 +12,11 @@ import type {
 
 export const login = async (
   credentials: LoginCredentials
-): Promise<RefreshTokenResponse> => {
-  const response = await httpClient.post<RefreshTokenResponse>("/auth/login", {
+): Promise<LoginResponse> => {
+  const response = await httpClient.post<LoginResponse>("/auth/login", {
     email: credentials.email.trim(),
     password: credentials.password,
   });
-
-  return response.data;
-};
-
-export const refreshToken = async (
-  refresh_token: string
-): Promise<RefreshTokenResponse> => {
-  const response = await httpClient.post<RefreshTokenResponse>(
-    "/auth/token/refresh",
-    { refresh_token }
-  );
 
   return response.data;
 };

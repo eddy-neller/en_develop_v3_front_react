@@ -5,10 +5,13 @@ export interface LoginCredentials {
   password: string;
 }
 
-export interface RefreshTokenResponse {
+// Réponse de `POST /auth/login`. Seul `accessToken` sert : le front ne
+// renouvelle pas la session.
+export interface LoginResponse {
   accessToken: string;
-  refresh_token: string;
-  refresh_token_expiration?: number;
+  refreshToken: string;
+  tokenType: string;
+  expiresIn: number;
 }
 
 export interface JwtPayload {
