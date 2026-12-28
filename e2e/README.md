@@ -59,7 +59,9 @@ sans défaut n'est pas forcément juste : la visite ne lit ni le sens d'un texte
 ni l'allure d'une mise en page.
 
 **Une nouvelle route s'ajoute à `pages/pages.ts`** : `src/routes.test.tsx` échoue
-sans elle. Un id du chemin est lu dans l'API par `pages/ids.ts`.
+sans elle. Ses `viewers` disent qui peut l'ouvrir : sans `guest`, la page doit
+être sous `RequireAuthOutlet`. Le même test le vérifie, et `auth/guards.spec.ts`
+l'ouvre en visiteur dans le navigateur. Un id du chemin est lu dans l'API par `pages/ids.ts`.
 
 ## Le serveur
 

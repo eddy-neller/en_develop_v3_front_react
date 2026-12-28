@@ -1188,7 +1188,9 @@ How to run, debug and write them: `e2e/README.md`.
   every route and checks its title, breadcrumb, width, translations,
   accessibility (axe), empty form and errors; it blocks every write. Run it
   before delivering a visible change. A new route must be added to
-  `e2e/pages/pages.ts`: `src/routes.test.tsx` fails without it.
+  `e2e/pages/pages.ts`: `src/routes.test.tsx` fails without it. Its `viewers`
+  say who may open it: a page without `guest` must sit under
+  `RequireAuthOutlet`, which the same test checks.
 - **Agents**: the `/check-module <name>` skill
   (`.claude/skills/check-module/`) checks one module end to end — the tour of
   its pages with screenshots, its tests, its texts, then what needs a look:

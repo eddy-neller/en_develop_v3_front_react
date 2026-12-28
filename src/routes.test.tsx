@@ -1,8 +1,10 @@
+import { isValidElement } from "react";
 import { createRoutesFromElements, type RouteObject } from "react-router";
 import { vi } from "vitest";
 import i18n from "@/i18n";
 import AppRoutes from "@/routes";
-import { PAGES, REDIRECTS } from "../e2e/pages/pages";
+import RequireAuthOutlet from "@/features/Auth/components/RequireAuthOutlet";
+import { MEMBER_ROUTES, PAGES, REDIRECTS } from "../e2e/pages/pages";
 
 const NAMESPACES = Object.keys(
   import.meta.glob("/src/**/locales/en/*.json")
@@ -11,13 +13,30 @@ const NAMESPACES = Object.keys(
 const flatten = (routes: RouteObject[]): RouteObject[] =>
   routes.flatMap((route) => [route, ...flatten(route.children ?? [])]);
 
-// Chemins complets des routes qui affichent quelque chose, sans les layouts.
-const leafPaths = (routes: RouteObject[], parent = ""): string[] =>
-  routes.flatMap(({ path = "", children }) => {
-    const full = `${parent}/${path}`.replace(/\/+/g, "/");
-    return children
-      ? leafPaths(children, full)
-      : [full.replace(/(.)\/$/, "$1")];
+interface Leaf {
+  path: string;
+  // Où sa garde renvoie un visiteur, si elle en a une.
+  guestFallback?: string;
+}
+
+const readGuestFallback = ({ element }: RouteObject): string | undefined =>
+  isValidElement<{ fallbackPath: string }>(element) &&
+  element.type === RequireAuthOutlet
+    ? element.props.fallbackPath
+    : undefined;
+
+// Les routes qui affichent quelque chose, avec leur chemin complet, sans les
+// layouts. Une garde vaut pour toutes les routes placées dessous.
+const leaves = (routes: RouteObject[], parent?: Leaf): Leaf[] =>
+  routes.flatMap((route) => {
+    const path = `${parent?.path ?? ""}/${route.path ?? ""}`.replace(
+      /\/+/g,
+      "/"
+    );
+    const guestFallback = readGuestFallback(route) ?? parent?.guestFallback;
+    return route.children
+      ? leaves(route.children, { path, guestFallback })
+      : [{ path: path.replace(/(.)\/$/, "$1"), guestFallback }];
   });
 
 describe("AppRoutes", () => {
@@ -25,8 +44,25 @@ describe("AppRoutes", () => {
   it("should list every page in the browser tour", () => {
     const visited = [...PAGES.map(({ route }) => route), ...REDIRECTS];
 
-    expect(leafPaths(createRoutesFromElements(AppRoutes)).sort()).toEqual(
-      visited.sort()
+    expect(
+      leaves(createRoutesFromElements(AppRoutes))
+        .map(({ path }) => path)
+        .sort()
+    ).toEqual(visited.sort());
+  });
+
+  // `renderPage` neutralise la garde : une page sortie de `RequireAuthOutlet`
+  // ne ferait échouer aucun test de page.
+  it("should send guests to the login page from the member pages only", () => {
+    const guarded = leaves(createRoutesFromElements(AppRoutes)).filter(
+      ({ path, guestFallback }) => guestFallback && !REDIRECTS.includes(path)
+    );
+
+    expect(guarded.map(({ path }) => path).sort()).toEqual(
+      [...MEMBER_ROUTES].sort()
+    );
+    expect(new Set(guarded.map((leaf) => leaf.guestFallback))).toEqual(
+      new Set(["/login"])
     );
   });
 

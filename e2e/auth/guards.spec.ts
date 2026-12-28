@@ -1,4 +1,5 @@
 import { makeJwt } from "@/lib/utils/tests/makeJwt";
+import { MEMBER_ROUTES } from "../pages/pages";
 import { STORAGE_STATE } from "../support/env";
 import {
   expect,
@@ -8,18 +9,10 @@ import {
   test,
 } from "../support/fixtures";
 
-const PROTECTED_PAGES = [
-  "/user",
-  "/user/profile",
-  "/user/password",
-  "/user/avatar",
-  "/user/addresses",
-  "/cart",
-  // Formulaire de commentaire d'une actualité : l'identifiant importe peu,
-  // le garde redirige avant de charger l'article.
-  "/news/any-article/add",
-  "/news/any-article/edit/any-comment",
-];
+// Un id quelconque suffit : la garde redirige avant de charger la donnée.
+const PROTECTED_PAGES = MEMBER_ROUTES.map((route) =>
+  route.replace(/:\w+/g, "any-id")
+);
 
 test.describe("protected pages", () => {
   for (const path of PROTECTED_PAGES) {

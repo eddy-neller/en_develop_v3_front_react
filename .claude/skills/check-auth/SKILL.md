@@ -122,7 +122,7 @@ que quand son `FAIL` est devenu `PASS`.
 
 ## Faire évoluer
 
-- **Nouvelle page protégée** : l'ajouter à `PROTECTED_PAGES` dans `e2e/auth/guards.spec.ts`.
+- **Nouvelle page protégée** : la déclarer dans `e2e/pages/pages.ts` avec ses `viewers`, sans `guest` ; `e2e/auth/guards.spec.ts` et `src/routes.test.tsx` la contrôlent alors.
 - **Nouvelle famille de cache par utilisateur** : rien à faire ici, `useLogout.test.ts` la
   détecte (`A-unit`).
 - **Nouveau scénario navigateur** : un test dans `e2e/auth/` ; il apparaît seul dans le

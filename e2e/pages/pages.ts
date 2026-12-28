@@ -126,5 +126,10 @@ export const PAGES: readonly TourPage[] = [
   { route: "/*", to: "/page-inconnue" },
 ];
 
+// Pages fermées aux visiteurs : ils doivent être renvoyés à la connexion.
+export const MEMBER_ROUTES: readonly string[] = PAGES.filter(
+  ({ viewers }) => viewers && !viewers.includes("guest")
+).map(({ route }) => route);
+
 // Routes sans page à visiter.
 export const REDIRECTS: readonly string[] = ["/user/edit-profile"];
