@@ -1,0 +1,3275 @@
+{
+  "responses": {
+    "GET /community/members": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CommunityMember-col"
+      }
+    },
+    "GET /community/members/me": {
+      "$ref": "#/$defs/CommunityMember-item"
+    },
+    "PATCH /community/members/me": {
+      "$ref": "#/$defs/CommunityMember-item"
+    },
+    "POST /community/members/me/userbar": {
+      "$ref": "#/$defs/CommunityMember-item"
+    },
+    "GET /community/members/others": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CommunityMember-col"
+      }
+    },
+    "GET /community/members/{userAccountId}": {
+      "$ref": "#/$defs/CommunityMember-item"
+    },
+    "PATCH /community/members/{userAccountId}": {
+      "$ref": "#/$defs/CommunityMember-item"
+    },
+    "POST /community/members/{userAccountId}/userbar": {
+      "$ref": "#/$defs/CommunityMember-item"
+    },
+    "GET /community/contacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Contact-col"
+      }
+    },
+    "POST /community/contacts": {
+      "$ref": "#/$defs/Contact-item"
+    },
+    "GET /community/contacts/received": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Contact-col"
+      }
+    },
+    "GET /community/contacts/sent": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Contact-col"
+      }
+    },
+    "GET /community/contacts/with/{userAccountId}": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Contact-col"
+      }
+    },
+    "GET /community/contacts/{id}": {
+      "$ref": "#/$defs/Contact-item"
+    },
+    "PATCH /community/contacts/{id}": {
+      "$ref": "#/$defs/Contact-item"
+    },
+    "GET /community/contacts/received/count": {
+      "$ref": "#/$defs/ContactCount-item"
+    },
+    "GET /community/forum/categories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ForumCategory-col"
+      }
+    },
+    "POST /community/forum/categories": {
+      "$ref": "#/$defs/ForumCategory-item"
+    },
+    "GET /community/forum/categories/{id}": {
+      "$ref": "#/$defs/ForumCategory-item"
+    },
+    "PATCH /community/forum/categories/{id}": {
+      "$ref": "#/$defs/ForumCategory-item"
+    },
+    "GET /community/forum/posts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ForumPost-col"
+      }
+    },
+    "POST /community/forum/posts": {
+      "$ref": "#/$defs/ForumPost-item"
+    },
+    "GET /community/forum/posts/{id}": {
+      "$ref": "#/$defs/ForumPost-item"
+    },
+    "PATCH /community/forum/posts/{id}": {
+      "$ref": "#/$defs/ForumPost-item"
+    },
+    "GET /community/forum/topics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ForumTopic-col"
+      }
+    },
+    "POST /community/forum/topics": {
+      "$ref": "#/$defs/ForumTopic-item"
+    },
+    "GET /community/forum/topics/{id}": {
+      "$ref": "#/$defs/ForumTopic-item"
+    },
+    "PATCH /community/forum/topics/{id}": {
+      "$ref": "#/$defs/ForumTopic-item"
+    },
+    "PATCH /community/forum/topics/{id}/move": {
+      "$ref": "#/$defs/ForumTopic-item"
+    },
+    "POST /community/forum/topics/moderate": {
+      "$ref": "#/$defs/ForumTopicModeration-item"
+    },
+    "GET /community/gallery/categories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/GalleryCategory-col"
+      }
+    },
+    "POST /community/gallery/categories": {
+      "$ref": "#/$defs/GalleryCategory-item"
+    },
+    "GET /community/gallery/categories/{id}": {
+      "$ref": "#/$defs/GalleryCategory-item"
+    },
+    "PATCH /community/gallery/categories/{id}": {
+      "$ref": "#/$defs/GalleryCategory-item"
+    },
+    "GET /community/gallery/images": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/GalleryImage-col"
+      }
+    },
+    "POST /community/gallery/images": {
+      "$ref": "#/$defs/GalleryImage-item"
+    },
+    "GET /community/gallery/images/{id}": {
+      "$ref": "#/$defs/GalleryImage-item"
+    },
+    "PATCH /community/gallery/images/{id}": {
+      "$ref": "#/$defs/GalleryImage-item"
+    },
+    "POST /community/gallery/images/{id}/image": {
+      "$ref": "#/$defs/GalleryImage-item"
+    },
+    "GET /community/signatures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/GuestbookSignature-col"
+      }
+    },
+    "POST /community/signatures": {
+      "$ref": "#/$defs/GuestbookSignature-item"
+    },
+    "GET /community/signatures/{id}": {
+      "$ref": "#/$defs/GuestbookSignature-item"
+    },
+    "PATCH /community/signatures/{id}": {
+      "$ref": "#/$defs/GuestbookSignature-item"
+    },
+    "GET /community/jukebox/categories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/JukeboxCategory-col"
+      }
+    },
+    "POST /community/jukebox/categories": {
+      "$ref": "#/$defs/JukeboxCategory-item"
+    },
+    "GET /community/jukebox/categories/{id}": {
+      "$ref": "#/$defs/JukeboxCategory-item"
+    },
+    "PATCH /community/jukebox/categories/{id}": {
+      "$ref": "#/$defs/JukeboxCategory-item"
+    },
+    "GET /community/jukebox/categories/{id}/songs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/JukeboxSong-col"
+      }
+    },
+    "GET /community/jukebox/songs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/JukeboxSong-col"
+      }
+    },
+    "POST /community/jukebox/songs": {
+      "$ref": "#/$defs/JukeboxSong-item"
+    },
+    "GET /community/jukebox/songs/{id}": {
+      "$ref": "#/$defs/JukeboxSong-item"
+    },
+    "PATCH /community/jukebox/songs/{id}": {
+      "$ref": "#/$defs/JukeboxSong-item"
+    },
+    "POST /community/jukebox/songs/{id}/audio": {
+      "$ref": "#/$defs/JukeboxSong-item"
+    },
+    "GET /community/mailbox/received/count": {
+      "$ref": "#/$defs/MailboxCount-item"
+    },
+    "POST /community/mailbox/received/moderate": {
+      "$ref": "#/$defs/MailboxModeration-item"
+    },
+    "GET /community/mailbox/received": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MailboxReceivedMessage-col"
+      }
+    },
+    "GET /community/mailbox/received/{id}": {
+      "$ref": "#/$defs/MailboxReceivedMessage-item"
+    },
+    "PATCH /community/mailbox/received/{id}": {
+      "$ref": "#/$defs/MailboxReceivedMessage-item"
+    },
+    "GET /community/mailbox/sent": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MailboxSentMessage-col"
+      }
+    },
+    "POST /community/mailbox/sent": {
+      "$ref": "#/$defs/MailboxSentMessage-item"
+    },
+    "GET /community/mailbox/sent/{id}": {
+      "$ref": "#/$defs/MailboxSentMessage-item"
+    },
+    "GET /community/news/articles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NewsArticle-col"
+      }
+    },
+    "POST /community/news/articles": {
+      "$ref": "#/$defs/NewsArticle-item"
+    },
+    "GET /community/news/articles/{id}": {
+      "$ref": "#/$defs/NewsArticle-item"
+    },
+    "PATCH /community/news/articles/{id}": {
+      "$ref": "#/$defs/NewsArticle-item"
+    },
+    "POST /community/news/articles/{id}/image": {
+      "$ref": "#/$defs/NewsArticle-item"
+    },
+    "GET /community/news/comments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/NewsComment-col"
+      }
+    },
+    "POST /community/news/comments": {
+      "$ref": "#/$defs/NewsComment-item"
+    },
+    "GET /community/news/comments/{id}": {
+      "$ref": "#/$defs/NewsComment-item"
+    },
+    "PATCH /community/news/comments/{id}": {
+      "$ref": "#/$defs/NewsComment-item"
+    },
+    "GET /community/partners": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Partner-col"
+      }
+    },
+    "POST /community/partners": {
+      "$ref": "#/$defs/Partner-item"
+    },
+    "GET /community/partners/{id}": {
+      "$ref": "#/$defs/Partner-item"
+    },
+    "PATCH /community/partners/{id}": {
+      "$ref": "#/$defs/Partner-item"
+    },
+    "POST /community/partners/{id}/image": {
+      "$ref": "#/$defs/Partner-item"
+    },
+    "GET /community/sites": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PortfolioSite-col"
+      }
+    },
+    "POST /community/sites": {
+      "$ref": "#/$defs/PortfolioSite-item"
+    },
+    "GET /community/sites/{id}": {
+      "$ref": "#/$defs/PortfolioSite-item"
+    },
+    "PATCH /community/sites/{id}": {
+      "$ref": "#/$defs/PortfolioSite-item"
+    },
+    "POST /community/sites/{id}/image": {
+      "$ref": "#/$defs/PortfolioSite-item"
+    },
+    "GET /community/survey/answers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SurveyAnswer-col"
+      }
+    },
+    "GET /community/survey/questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SurveyQuestion-col"
+      }
+    },
+    "POST /community/survey/questions": {
+      "$ref": "#/$defs/SurveyQuestion-item"
+    },
+    "GET /community/survey/questions/{id}": {
+      "$ref": "#/$defs/SurveyQuestion-item"
+    },
+    "PATCH /community/survey/questions/{id}": {
+      "$ref": "#/$defs/SurveyQuestion-item"
+    }
+  },
+  "$defs": {
+    "CommunityMember-col": {
+      "type": "object",
+      "required": [
+        "userAccountId",
+        "nbForumPost",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "userAccountId": {
+          "type": "string"
+        },
+        "username": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hobbies": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "job": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "signature": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "website": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "userbarUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nbForumPost": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CommunityMember-item": {
+      "type": "object",
+      "required": [
+        "userAccountId",
+        "nbForumPost",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "userAccountId": {
+          "type": "string"
+        },
+        "username": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hobbies": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "job": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "signature": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "website": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "userbarUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nbForumPost": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Contact-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "state",
+        "requester",
+        "recipient",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "requester": {
+          "type": "object",
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "recipient": {
+          "type": "object",
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Contact-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "state",
+        "requester",
+        "recipient",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "requester": {
+          "type": "object",
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "recipient": {
+          "type": "object",
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ContactCount-item": {
+      "type": "object",
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ForumCategory-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "slug",
+        "position",
+        "nbTopic",
+        "nbPost",
+        "nbTopicTotal",
+        "nbPostTotal",
+        "children",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "position": {
+          "type": "integer"
+        },
+        "nbTopic": {
+          "type": "integer"
+        },
+        "nbPost": {
+          "type": "integer"
+        },
+        "nbTopicTotal": {
+          "type": "integer"
+        },
+        "nbPostTotal": {
+          "type": "integer"
+        },
+        "lastPost": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "string"
+            },
+            "member": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "userAccountId": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "userAccountId",
+                "username"
+              ],
+              "additionalProperties": false
+            },
+            "topicId": {
+              "type": "string"
+            },
+            "topicTitle": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "createdAt",
+            "id",
+            "member",
+            "topicId",
+            "topicTitle"
+          ],
+          "additionalProperties": false
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "lastPost": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "member": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "userAccountId": {
+                        "type": "string"
+                      },
+                      "username": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "userAccountId",
+                      "username"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "topicId": {
+                    "type": "string"
+                  },
+                  "topicTitle": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "createdAt",
+                  "id",
+                  "member",
+                  "topicId",
+                  "topicTitle"
+                ],
+                "additionalProperties": false
+              },
+              "name": {
+                "type": "string"
+              },
+              "nbPost": {
+                "type": "integer"
+              },
+              "nbTopic": {
+                "type": "integer"
+              },
+              "position": {
+                "type": "integer"
+              },
+              "slug": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "description",
+              "id",
+              "lastPost",
+              "name",
+              "nbPost",
+              "nbTopic",
+              "position",
+              "slug"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ForumCategory-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "slug",
+        "position",
+        "nbTopic",
+        "nbPost",
+        "nbTopicTotal",
+        "nbPostTotal",
+        "children",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "position": {
+          "type": "integer"
+        },
+        "nbTopic": {
+          "type": "integer"
+        },
+        "nbPost": {
+          "type": "integer"
+        },
+        "nbTopicTotal": {
+          "type": "integer"
+        },
+        "nbPostTotal": {
+          "type": "integer"
+        },
+        "lastPost": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "string"
+            },
+            "member": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "userAccountId": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "userAccountId",
+                "username"
+              ],
+              "additionalProperties": false
+            },
+            "topicId": {
+              "type": "string"
+            },
+            "topicTitle": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "createdAt",
+            "id",
+            "member",
+            "topicId",
+            "topicTitle"
+          ],
+          "additionalProperties": false
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "lastPost": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "member": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "userAccountId": {
+                        "type": "string"
+                      },
+                      "username": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "userAccountId",
+                      "username"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "topicId": {
+                    "type": "string"
+                  },
+                  "topicTitle": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "createdAt",
+                  "id",
+                  "member",
+                  "topicId",
+                  "topicTitle"
+                ],
+                "additionalProperties": false
+              },
+              "name": {
+                "type": "string"
+              },
+              "nbPost": {
+                "type": "integer"
+              },
+              "nbTopic": {
+                "type": "integer"
+              },
+              "position": {
+                "type": "integer"
+              },
+              "slug": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "description",
+              "id",
+              "lastPost",
+              "name",
+              "nbPost",
+              "nbTopic",
+              "position",
+              "slug"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ForumPost-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "topicId",
+        "content",
+        "initial",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "topicId": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "initial": {
+          "type": "boolean"
+        },
+        "member": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "nbPost": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "quote": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "signature": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "userAccountId": {
+              "type": "string"
+            },
+            "userbarUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "nbPost",
+            "quote",
+            "signature",
+            "userAccountId",
+            "userbarUrl",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ForumPost-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "topicId",
+        "content",
+        "initial",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "topicId": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "initial": {
+          "type": "boolean"
+        },
+        "member": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "nbPost": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "quote": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "signature": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "userAccountId": {
+              "type": "string"
+            },
+            "userbarUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "nbPost",
+            "quote",
+            "signature",
+            "userAccountId",
+            "userbarUrl",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ForumTopic-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "categoryId",
+        "title",
+        "slug",
+        "pinned",
+        "closed",
+        "nbPost",
+        "nbView",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "categoryId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "nbPost": {
+          "type": "integer"
+        },
+        "nbView": {
+          "type": "integer"
+        },
+        "member": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "lastPost": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "string"
+            },
+            "member": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "userAccountId": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "userAccountId",
+                "username"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "createdAt",
+            "id",
+            "member"
+          ],
+          "additionalProperties": false
+        },
+        "initialPost": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "content": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "string"
+            },
+            "member": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "nbPost": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "quote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "signature": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "userAccountId": {
+                  "type": "string"
+                },
+                "userbarUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "nbPost",
+                "quote",
+                "signature",
+                "userAccountId",
+                "userbarUrl",
+                "username"
+              ],
+              "additionalProperties": false
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "content",
+            "createdAt",
+            "id",
+            "member",
+            "updatedAt"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ForumTopic-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "categoryId",
+        "title",
+        "slug",
+        "pinned",
+        "closed",
+        "nbPost",
+        "nbView",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "categoryId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "nbPost": {
+          "type": "integer"
+        },
+        "nbView": {
+          "type": "integer"
+        },
+        "member": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "lastPost": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "string"
+            },
+            "member": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "userAccountId": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "userAccountId",
+                "username"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "createdAt",
+            "id",
+            "member"
+          ],
+          "additionalProperties": false
+        },
+        "initialPost": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "content": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "string"
+            },
+            "member": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "nbPost": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "quote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "signature": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "userAccountId": {
+                  "type": "string"
+                },
+                "userbarUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "nbPost",
+                "quote",
+                "signature",
+                "userAccountId",
+                "userbarUrl",
+                "username"
+              ],
+              "additionalProperties": false
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "content",
+            "createdAt",
+            "id",
+            "member",
+            "updatedAt"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ForumTopicModeration-item": {
+      "type": "object",
+      "required": [
+        "count",
+        "topics"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ForumTopic-ForumTopicModeration.item"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ForumTopic-ForumTopicModeration.item": {
+      "type": "object",
+      "required": [
+        "id",
+        "categoryId",
+        "title",
+        "slug",
+        "pinned",
+        "closed",
+        "nbPost",
+        "nbView",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "categoryId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "nbPost": {
+          "type": "integer"
+        },
+        "nbView": {
+          "type": "integer"
+        },
+        "member": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "lastPost": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "string"
+            },
+            "member": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "userAccountId": {
+                  "type": "string"
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "userAccountId",
+                "username"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "createdAt",
+            "id",
+            "member"
+          ],
+          "additionalProperties": false
+        },
+        "initialPost": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "content": {
+              "type": "string"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "id": {
+              "type": "string"
+            },
+            "member": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "nbPost": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "quote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "signature": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "userAccountId": {
+                  "type": "string"
+                },
+                "userbarUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "username": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "nbPost",
+                "quote",
+                "signature",
+                "userAccountId",
+                "userbarUrl",
+                "username"
+              ],
+              "additionalProperties": false
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "content",
+            "createdAt",
+            "id",
+            "member",
+            "updatedAt"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GalleryCategory-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "level",
+        "nbImage",
+        "nbImageTotal",
+        "hasChildren",
+        "nbChildren",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "level": {
+          "type": "integer"
+        },
+        "nbImage": {
+          "type": "integer"
+        },
+        "nbImageTotal": {
+          "type": "integer"
+        },
+        "hasChildren": {
+          "type": "boolean"
+        },
+        "nbChildren": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GalleryCategory-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "level",
+        "nbImage",
+        "nbImageTotal",
+        "hasChildren",
+        "nbChildren",
+        "ancestors",
+        "children",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "level": {
+          "type": "integer"
+        },
+        "nbImage": {
+          "type": "integer"
+        },
+        "nbImageTotal": {
+          "type": "integer"
+        },
+        "hasChildren": {
+          "type": "boolean"
+        },
+        "nbChildren": {
+          "type": "integer"
+        },
+        "ancestors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "slug",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "slug",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GalleryImage-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "categoryId",
+        "imageUrl",
+        "width",
+        "height",
+        "weight",
+        "nbView",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "categoryId": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "weight": {
+          "type": "integer"
+        },
+        "nbView": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GalleryImage-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "categoryId",
+        "imageUrl",
+        "width",
+        "height",
+        "weight",
+        "nbView",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "categoryId": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "weight": {
+          "type": "integer"
+        },
+        "nbView": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GuestbookSignature-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "auteur",
+        "message",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "auteur": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "GuestbookSignature-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "auteur",
+        "message",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "auteur": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "JukeboxCategory-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "level",
+        "nbSong",
+        "nbSongTotal",
+        "hasChildren",
+        "nbChildren",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "level": {
+          "type": "integer"
+        },
+        "nbSong": {
+          "type": "integer"
+        },
+        "nbSongTotal": {
+          "type": "integer"
+        },
+        "hasChildren": {
+          "type": "boolean"
+        },
+        "nbChildren": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "JukeboxCategory-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "level",
+        "nbSong",
+        "nbSongTotal",
+        "hasChildren",
+        "nbChildren",
+        "ancestors",
+        "children",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "level": {
+          "type": "integer"
+        },
+        "nbSong": {
+          "type": "integer"
+        },
+        "nbSongTotal": {
+          "type": "integer"
+        },
+        "hasChildren": {
+          "type": "boolean"
+        },
+        "nbChildren": {
+          "type": "integer"
+        },
+        "ancestors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "slug",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "slug",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "JukeboxSong-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "categoryId",
+        "title",
+        "songUrl",
+        "duration",
+        "msDuration",
+        "weight",
+        "nbListen",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "categoryId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "songUrl": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "msDuration": {
+          "type": "integer"
+        },
+        "weight": {
+          "type": "integer"
+        },
+        "nbListen": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "JukeboxSong-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "categoryId",
+        "title",
+        "songUrl",
+        "duration",
+        "msDuration",
+        "weight",
+        "nbListen",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "categoryId": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "songUrl": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "msDuration": {
+          "type": "integer"
+        },
+        "weight": {
+          "type": "integer"
+        },
+        "nbListen": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MailboxCount-item": {
+      "type": "object",
+      "required": [
+        "count"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MailboxModeration-item": {
+      "type": "object",
+      "required": [
+        "count",
+        "processedIds"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "processedIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "MailboxReceivedMessage-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "state",
+        "subject",
+        "body",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "sender": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MailboxReceivedMessage-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "state",
+        "subject",
+        "body",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "sender": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MailboxSentMessage-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject",
+        "body",
+        "recipients",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "userAccountId": {
+                "type": "string"
+              },
+              "username": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "userAccountId",
+              "username"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MailboxSentMessage-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "subject",
+        "body",
+        "recipients",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "userAccountId": {
+                "type": "string"
+              },
+              "username": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "userAccountId",
+              "username"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "NewsArticle-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "nbComment",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "nbComment": {
+          "type": "integer"
+        },
+        "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "member": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "published": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "NewsArticle-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "content",
+        "nbComment",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "nbComment": {
+          "type": "integer"
+        },
+        "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "member": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "userAccountId": {
+              "type": "string"
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "userAccountId",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "published": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "translations": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "NewsComment-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "articleId",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "articleId": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "member": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "quote": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "signature": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "userAccountId": {
+              "type": "string"
+            },
+            "userbarUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "quote",
+            "signature",
+            "userAccountId",
+            "userbarUrl",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "NewsComment-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "articleId",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "articleId": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "member": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "quote": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "signature": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "userAccountId": {
+              "type": "string"
+            },
+            "userbarUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "quote",
+            "signature",
+            "userAccountId",
+            "userbarUrl",
+            "username"
+          ],
+          "additionalProperties": false
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Partner-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "nbClic",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "nbClic": {
+          "type": "integer"
+        },
+        "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "userAccountId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Partner-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "url",
+        "description",
+        "nbClic",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "nbClic": {
+          "type": "integer"
+        },
+        "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "userAccountId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "translations": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PortfolioSite-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "date",
+        "nbClic",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "nbClic": {
+          "type": "integer"
+        },
+        "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PortfolioSite-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "url",
+        "date",
+        "role",
+        "technologie",
+        "description",
+        "nbClic",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "technologie": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "nbClic": {
+          "type": "integer"
+        },
+        "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "translations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SurveyAnswer-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "nbVote",
+        "ordre",
+        "questionId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "nbVote": {
+          "type": "integer"
+        },
+        "ordre": {
+          "type": "integer"
+        },
+        "questionId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SurveyQuestion-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "nbAnswer",
+        "nbVote",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "nbAnswer": {
+          "type": "integer"
+        },
+        "nbVote": {
+          "type": "integer"
+        },
+        "published": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SurveyQuestion-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "slug",
+        "nbAnswer",
+        "nbVote",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "nbAnswer": {
+          "type": "integer"
+        },
+        "nbVote": {
+          "type": "integer"
+        },
+        "published": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "answers": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "nbVote": {
+                "type": "integer"
+              },
+              "ordre": {
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "nbVote",
+              "ordre",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

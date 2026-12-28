@@ -1,0 +1,666 @@
+{
+  "responses": {
+    "GET /shop/me/addresses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ShopAddress-col"
+      }
+    },
+    "POST /shop/me/addresses": {
+      "$ref": "#/$defs/ShopAddress-item"
+    },
+    "GET /shop/me/addresses/{id}": {
+      "$ref": "#/$defs/ShopAddress-item"
+    },
+    "PATCH /shop/me/addresses/{id}": {
+      "$ref": "#/$defs/ShopAddress-item"
+    },
+    "POST /shop/me/addresses/{id}/default": {
+      "$ref": "#/$defs/ShopAddress-item"
+    },
+    "GET /shop/me/cart": {
+      "$ref": "#/$defs/ShopCart-item"
+    },
+    "POST /shop/me/cart/items": {
+      "$ref": "#/$defs/ShopCart-item"
+    },
+    "PATCH /shop/me/cart/items/{productId}": {
+      "$ref": "#/$defs/ShopCart-item"
+    },
+    "GET /shop/categories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ShopCategory-col"
+      }
+    },
+    "POST /shop/categories": {
+      "$ref": "#/$defs/ShopCategory-item"
+    },
+    "GET /shop/categories/{id}": {
+      "$ref": "#/$defs/ShopCategory-item"
+    },
+    "PATCH /shop/categories/{id}": {
+      "$ref": "#/$defs/ShopCategory-item"
+    },
+    "GET /shop/customers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ShopCustomer-col"
+      }
+    },
+    "POST /shop/customers": {
+      "$ref": "#/$defs/ShopCustomer-item"
+    },
+    "GET /shop/customers/{id}": {
+      "$ref": "#/$defs/ShopCustomer-item"
+    },
+    "PATCH /shop/customers/{id}": {
+      "$ref": "#/$defs/ShopCustomer-item"
+    },
+    "GET /shop/products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ShopProduct-col"
+      }
+    },
+    "POST /shop/products": {
+      "$ref": "#/$defs/ShopProduct-item"
+    },
+    "GET /shop/products/{id}": {
+      "$ref": "#/$defs/ShopProduct-item"
+    },
+    "PATCH /shop/products/{id}": {
+      "$ref": "#/$defs/ShopProduct-item"
+    },
+    "POST /shop/products/{id}/image": {
+      "$ref": "#/$defs/ShopProduct-item"
+    }
+  },
+  "$defs": {
+    "ShopAddress-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "firstname",
+        "lastname",
+        "address",
+        "zip",
+        "city",
+        "country",
+        "phone",
+        "isDefault",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "firstname": {
+          "type": "string"
+        },
+        "lastname": {
+          "type": "string"
+        },
+        "company": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address": {
+          "type": "string"
+        },
+        "zip": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopAddress-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "firstname",
+        "lastname",
+        "address",
+        "zip",
+        "city",
+        "country",
+        "phone",
+        "isDefault",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "firstname": {
+          "type": "string"
+        },
+        "lastname": {
+          "type": "string"
+        },
+        "company": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address": {
+          "type": "string"
+        },
+        "zip": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopCart-item": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CartLineOutput-ShopCart.item"
+          }
+        },
+        "totalQuantity": {
+          "type": "integer"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "items",
+        "totalQuantity",
+        "subtotal",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "CartLineOutput-ShopCart.item": {
+      "type": "object",
+      "required": [
+        "id",
+        "productId",
+        "productTitle",
+        "productSlug",
+        "unitPrice",
+        "quantity",
+        "lineTotal"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "productId": {
+          "type": "string"
+        },
+        "productTitle": {
+          "type": "string"
+        },
+        "productSlug": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "lineTotal": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopCategory-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "nbProduct",
+        "slug",
+        "level",
+        "hasChildren",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "nbProduct": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "hasChildren": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopCategory-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "nbProduct",
+        "slug",
+        "level",
+        "hasChildren",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nbProduct": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ShopCategory-item"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ShopCategory-item"
+          }
+        },
+        "level": {
+          "type": "integer"
+        },
+        "hasChildren": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopCustomer-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "userAccountId",
+        "status",
+        "accountDeleted",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "userAccountId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "accountDeleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopCustomer-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "userAccountId",
+        "status",
+        "accountDeleted",
+        "nbAddress",
+        "addresses",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "userAccountId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer"
+        },
+        "accountDeleted": {
+          "type": "boolean"
+        },
+        "nbAddress": {
+          "type": "integer"
+        },
+        "addresses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ShopAddress-ShopCustomer.item"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopAddress-ShopCustomer.item": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "firstname",
+        "lastname",
+        "address",
+        "zip",
+        "city",
+        "country",
+        "phone",
+        "isDefault",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "firstname": {
+          "type": "string"
+        },
+        "lastname": {
+          "type": "string"
+        },
+        "company": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "address": {
+          "type": "string"
+        },
+        "zip": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopProduct-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "price",
+        "slug",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "$ref": "#/$defs/ShopCategory-ShopProduct.col"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopCategory-ShopProduct.col": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopProduct-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "subtitle",
+        "description",
+        "price",
+        "slug",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "price": {
+          "type": "number"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "$ref": "#/$defs/ShopCategory-ShopProduct.item"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ShopCategory-ShopProduct.item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "nbProduct",
+        "level"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "nbProduct": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -5,3 +5,5 @@ build
 coverage
 *.lock
 package-lock.json
+# Écrits par `npm run api:schema`
+src/lib/utils/tests/apiSchema

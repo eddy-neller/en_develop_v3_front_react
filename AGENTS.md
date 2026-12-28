@@ -116,6 +116,8 @@ npm run test:ci      # Vitest single run, whole suite (run it before pushing)
 npm run test:staged  # Tests related to the staged files (pre-commit hook)
 npm run test:cov     # Coverage: summary, HTML report → coverage/, thresholds
 npm run test-ui      # Vitest UI
+npm run api:schema   # Copy the response schemas of the back (needs its stack)
+npm run api:check    # Fail if the back changed since that copy
 npm run e2e          # Playwright end-to-end suite (needs the back_php stack)
 npm run e2e:pages    # Playwright tour of every page (needs the back_php stack)
 npm run e2e:ui       # Playwright UI mode
@@ -1107,6 +1109,16 @@ Conventions:
   tweak local to a single assertion.
 - Fixtures must be **valid JSON only** — no comments, no trailing commas, and no
   values a real API response could not return.
+- **`src/fixtures.test.ts` compares every fixture to the schema of the API**: a
+  missing field, one the API does not send or a wrong type fails. Add a new
+  fixture to its `REQUESTS`, with the request it answers.
+
+The schemas in `src/lib/utils/tests/apiSchema/` are copied from the back
+(`/api/docs.jsonopenapi` of each service, dev only): never edit them. After a
+change in the back, run `npm run api:schema`, read `git diff` (it shows what
+changed in the API), then fix the fixtures and types the test points at.
+Fields the API leaves out when they are null are optional there: type them
+`field?: T | null`.
 
 Ad hoc literals that are *not* domain models — a props override, a payload sent
 to a mocked mutation, an auth user stub — stay inline in the test file.
@@ -1194,7 +1206,8 @@ How to run, debug and write them: `e2e/README.md`.
   `@playwright/test`, to get the shared fixtures.
 - **Page tour** (`npm run e2e:pages`, `e2e/pages/`, under a minute): opens
   every route and checks its title, breadcrumb, width, translations,
-  accessibility (axe), empty form and errors; it blocks every write. Run it
+  accessibility (axe), empty form and errors; it blocks every write. It also
+  runs `npm run api:check` against the running back. Run it
   before delivering a visible change. A new route must be added to
   `e2e/pages/pages.ts`: `src/routes.test.tsx` fails without it. Its `viewers`
   say who may open it: a page without `guest` must sit under

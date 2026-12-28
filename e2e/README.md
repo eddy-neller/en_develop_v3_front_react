@@ -50,6 +50,7 @@ membre ou modérateur, et relève tous ses défauts avant de passer à la suivan
 |                | messages d'erreur et textes d'aide sont reliés à leur champ      |
 | erreurs        | ni erreur dans la console, ni réponse 4xx / 5xx                  |
 | menus (à part) | Entrée ouvre, le focus arrive au bon endroit, Échap ferme        |
+| API (à part)   | le back rend encore ce que les fixtures imitent (`api:check`)    |
 
 `TOUR_SHOTS=<dossier>` y enregistre aussi trois captures par page. Le skill
 `/check-module` s'en sert pour contrôler un module à l'œil.

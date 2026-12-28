@@ -1,0 +1,355 @@
+{
+  "responses": {
+    "POST /auth/login": {
+      "$ref": "#/$defs/Auth-item"
+    },
+    "POST /auth/token/refresh": {
+      "$ref": "#/$defs/Auth-item"
+    },
+    "GET /users/me": {
+      "$ref": "#/$defs/Me-item"
+    },
+    "POST /users/me/avatar": {
+      "$ref": "#/$defs/MeAvatar-item"
+    },
+    "POST /users/register": {
+      "$ref": "#/$defs/Onboarding-item"
+    },
+    "GET /users": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/UserManagement-col"
+      }
+    },
+    "POST /users": {
+      "$ref": "#/$defs/UserManagement-item"
+    },
+    "GET /users/{id}": {
+      "$ref": "#/$defs/UserManagement-item"
+    },
+    "PATCH /users/{id}": {
+      "$ref": "#/$defs/UserManagement-item"
+    },
+    "POST /users/{id}/avatar": {
+      "$ref": "#/$defs/UserAvatar-item"
+    }
+  },
+  "$defs": {
+    "Auth-item": {
+      "type": "object",
+      "required": [
+        "accessToken",
+        "refreshToken",
+        "tokenType",
+        "expiresIn"
+      ],
+      "properties": {
+        "accessToken": {
+          "type": "string"
+        },
+        "refreshToken": {
+          "type": "string"
+        },
+        "tokenType": {
+          "type": "string"
+        },
+        "expiresIn": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Me-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "username",
+        "email",
+        "roles",
+        "status",
+        "lastVisit",
+        "nbLogin",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "firstname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "username": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "integer"
+        },
+        "avatarUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastVisit": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nbLogin": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "MeAvatar-item": {
+      "type": "object",
+      "properties": {
+        "avatarUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Onboarding-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "username",
+        "email",
+        "roles",
+        "status",
+        "lastVisit",
+        "nbLogin",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "firstname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "username": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "integer"
+        },
+        "avatarUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastVisit": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nbLogin": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UserManagement-col": {
+      "type": "object",
+      "required": [
+        "id",
+        "username",
+        "email",
+        "roles",
+        "status",
+        "lastVisit",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "firstname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "username": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "integer"
+        },
+        "avatarUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastVisit": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UserManagement-item": {
+      "type": "object",
+      "required": [
+        "id",
+        "username",
+        "email",
+        "roles",
+        "status",
+        "lastVisit",
+        "nbLogin",
+        "createdAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "firstname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "username": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "integer"
+        },
+        "avatarUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastVisit": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nbLogin": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UserAvatar-item": {
+      "type": "object",
+      "properties": {
+        "avatarUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
