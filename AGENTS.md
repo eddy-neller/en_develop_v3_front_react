@@ -1119,6 +1119,7 @@ change in the back, run `npm run api:schema`, read `git diff` (it shows what
 changed in the API), then fix the fixtures and types the test points at.
 Fields the API leaves out when they are null are optional there: type them
 `field?: T | null`.
+How it works, how to read a failure and what it misses: `docs/api-schema.md`.
 
 Ad hoc literals that are *not* domain models — a props override, a payload sent
 to a mocked mutation, an auth user stub — stay inline in the test file.
