@@ -15,18 +15,12 @@ export const updatePassword = async (data: {
   currentPassword: string;
   newPassword: string;
   confirmNewPassword: string;
-}): Promise<User> => {
-  const response = await httpClient.patch<User>(
-    "/users/me/update-password",
-    data,
-    {
-      headers: {
-        "Content-Type": "application/merge-patch+json",
-      },
-    }
-  );
-
-  return response.data;
+}): Promise<void> => {
+  await httpClient.patch("/users/me/update-password", data, {
+    headers: {
+      "Content-Type": "application/merge-patch+json",
+    },
+  });
 };
 
 export const updateAvatar = async (

@@ -41,14 +41,14 @@ describe("user API", () => {
   });
 
   it("should change the password with a merge patch", async () => {
-    mockPatch.mockResolvedValueOnce(makeAxiosResponse(user));
+    mockPatch.mockResolvedValueOnce(makeAxiosResponse(null, 204));
     const payload = {
       currentPassword: "Secret-123",
       newPassword: "New-secret-1",
       confirmNewPassword: "New-secret-1",
     };
 
-    await expect(updatePassword(payload)).resolves.toEqual(user);
+    await expect(updatePassword(payload)).resolves.toBeUndefined();
     expect(mockPatch).toHaveBeenCalledWith(
       "/users/me/update-password",
       payload,

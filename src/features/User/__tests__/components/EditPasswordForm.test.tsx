@@ -8,16 +8,12 @@ import EditPasswordForm from "@/features/User/components/EditPasswordForm";
 import { updatePassword } from "@/features/User/lib/api/user";
 import { makeValidationError422 } from "@/lib/utils/tests/axiosHelper";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
-import rawUser from "@/features/User/__tests__/fixtures/user-member.json";
-import type { User } from "@/features/User/types/user";
 
 vi.mock("@/features/User/lib/api/user", () => ({
   updatePassword: vi.fn(),
 }));
 
 describe("EditPasswordForm", () => {
-  const user = rawUser as User;
-
   const setup = () => {
     renderComponentQuery(<EditPasswordForm />);
   };
@@ -171,7 +167,7 @@ describe("EditPasswordForm", () => {
   });
 
   it("submits a password update", async () => {
-    vi.mocked(updatePassword).mockResolvedValueOnce(user);
+    vi.mocked(updatePassword).mockResolvedValueOnce();
     setup();
 
     await userEvent.type(
