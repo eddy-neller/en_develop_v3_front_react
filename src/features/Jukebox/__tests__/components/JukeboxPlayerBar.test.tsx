@@ -319,6 +319,62 @@ describe("JukeboxPlayerBar", () => {
     ).not.toBeInTheDocument();
   });
 
+  describe("volume brought down to zero", () => {
+    const slider = () => screen.getByRole("slider", { name: "Volume" });
+    // Le curseur passe par chaque valeur, comme sous la souris.
+    const slideTo = (...values: string[]) =>
+      values.forEach((value) =>
+        fireEvent.change(slider(), { target: { value } })
+      );
+
+    it("should mute the song", async () => {
+      const { container } = await setup();
+
+      fireEvent.pointerDown(slider());
+      slideTo("0.5", "0.05", "0");
+
+      expect(audio(container).muted).toBe(true);
+      expect(slider()).toHaveValue("0");
+      expect(slider()).toHaveAttribute("aria-valuetext", "0 %");
+    });
+
+    it("should bring back the volume it had before the slide", async () => {
+      const { container, user } = await setup();
+      fireEvent.pointerDown(slider());
+      slideTo("0.8");
+
+      fireEvent.pointerDown(slider());
+      slideTo("0.5", "0.05", "0");
+      await user.click(screen.getByRole("button", { name: "Unmute" }));
+
+      expect(audio(container).muted).toBe(false);
+      expect(audio(container).volume).toBe(0.8);
+      expect(slider()).toHaveAttribute("aria-valuetext", "80 %");
+    });
+
+    it("should count a key held down as one slide", async () => {
+      const { container, user } = await setup();
+
+      fireEvent.keyDown(slider(), { key: "ArrowLeft" });
+      slideTo("0.95");
+      fireEvent.keyDown(slider(), { key: "ArrowLeft", repeat: true });
+      slideTo("0.05", "0");
+      await user.click(screen.getByRole("button", { name: "Unmute" }));
+
+      expect(audio(container).volume).toBe(1);
+    });
+
+    it("should play again as soon as the slider goes back up", async () => {
+      const { container } = await setup();
+
+      fireEvent.pointerDown(slider());
+      slideTo("0", "0.3");
+
+      expect(audio(container).muted).toBe(false);
+      expect(audio(container).volume).toBe(0.3);
+    });
+  });
+
   describe("unplayable songs", () => {
     it("should name the song and go on with the next one", async () => {
       const { container } = await setup();

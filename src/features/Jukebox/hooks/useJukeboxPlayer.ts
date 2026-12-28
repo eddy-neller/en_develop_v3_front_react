@@ -57,7 +57,11 @@ export const useJukeboxPlayer = () => {
   const [currentTime, setCurrentTime] = useState(0);
   // 0 tant que le fichier n'a pas donné la sienne.
   const [loadedDuration, setLoadedDuration] = useState(0);
+  // Jamais 0 : le curseur à zéro coupe le son (`muted`), et ce niveau est celui
+  // que le bouton rétablit.
   const [volume, setVolume] = useState(1);
+  // Le niveau avant le geste en cours sur le curseur du volume.
+  const volumeBeforeRef = useRef(1);
   const [muted, setMuted] = useState(false);
   const songListen = useSongListen();
 
@@ -189,11 +193,23 @@ export const useJukeboxPlayer = () => {
     }
   };
 
+  const startVolumeChange = () => {
+    volumeBeforeRef.current = volume;
+  };
+
+  // En glissant jusqu'à zéro, le curseur passe par 5 % : le niveau à retrouver
+  // est celui d'avant le geste, pas le dernier entendu.
   const changeVolume = (value: number) => {
+    const silent = value === 0;
+    const level = silent ? volumeBeforeRef.current : value;
     const audio = audioRef.current;
-    if (audio) audio.volume = value;
-    setVolume(value);
-    setMuted(value === 0);
+    if (audio) {
+      // Coupé d'abord : le niveau remonte sans s'entendre.
+      audio.muted = silent;
+      audio.volume = level;
+    }
+    setVolume(level);
+    setMuted(silent);
   };
 
   const toggleMute = () => setMuted((prev) => !prev);
@@ -296,6 +312,7 @@ export const useJukeboxPlayer = () => {
     next,
     previous,
     seek,
+    startVolumeChange,
     changeVolume,
     toggleMute,
     close,

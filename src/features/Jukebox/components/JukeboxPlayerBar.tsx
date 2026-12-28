@@ -24,6 +24,8 @@ interface SliderProps {
   readonly value: number;
   readonly max: number;
   readonly step: number;
+  // Avant le premier `onChange` d'un geste, à la souris comme au clavier.
+  onChangeStart?: () => void;
   onChange: (value: number) => void;
   readonly className?: string;
 }
@@ -36,6 +38,7 @@ const Slider = ({
   value,
   max,
   step,
+  onChangeStart,
   onChange,
   className,
 }: SliderProps) => {
@@ -65,6 +68,11 @@ const Slider = ({
         max={max}
         step={step}
         value={value}
+        onPointerDown={onChangeStart}
+        onKeyDown={(event) => {
+          // Une touche maintenue est un seul geste.
+          if (!event.repeat) onChangeStart?.();
+        }}
         onChange={(event) => onChange(Number(event.currentTarget.value))}
         aria-label={label}
         aria-valuetext={valueText}
@@ -221,6 +229,7 @@ export default function JukeboxPlayerBar({ player }: JukeboxPlayerBarProps) {
               value={muted ? 0 : volume}
               max={1}
               step={0.05}
+              onChangeStart={player.startVolumeChange}
               onChange={player.changeVolume}
               className="w-24"
             />
