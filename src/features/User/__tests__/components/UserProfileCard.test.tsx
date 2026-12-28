@@ -20,11 +20,6 @@ describe("UserProfileCard", () => {
   const user: User = userMock;
   const formattedUser = {
     username: coupeMot(supRepLettre(user.username), 15),
-    ville: coupeMot(supRepLettre(user.ville), 15),
-    passion: coupeMot(supRepLettre(user.passion), 15),
-    travail: coupeMot(supRepLettre(user.travail), 15),
-    citation: coupeMot(supRepLettre(user.citation), 15),
-    signature: coupeMot(supRepLettre(user.signature), 15),
   };
 
   const member = rawMember as CommunityMember;

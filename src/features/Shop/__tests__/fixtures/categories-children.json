@@ -4,13 +4,17 @@
     "title": "Zulu Cases",
     "slug": "zulu-cases",
     "nbProduct": 9,
-    "hasChildren": true
+    "level": 1,
+    "hasChildren": true,
+    "createdAt": "2025-01-14T04:06:10+01:00"
   },
   {
     "id": "child-alpha",
     "title": "Alpha Accessories",
     "slug": "alpha-accessories",
     "nbProduct": 3,
-    "hasChildren": false
+    "level": 1,
+    "hasChildren": false,
+    "createdAt": "2025-01-14T04:06:10+01:00"
   }
 ]

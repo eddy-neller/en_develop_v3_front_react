@@ -1,29 +1,18 @@
+// Compte tel que le renvoie `GET /users/me`. Le profil public (ville, citation,
+// userbar…) vit dans service_community : `CommunityMember`.
 export interface User {
   id: string;
-  firstname: string;
-  lastname: string;
+  firstname?: string | null;
+  lastname?: string | null;
   username: string;
   email: string;
   roles: string[];
   status: number;
-  dateNaissance: string;
-  ville: string;
-  passion: string;
-  travail: string;
-  citation: string;
-  signature: string;
-  siteweb: string;
-  avatarUrl: string;
-  userbarUrl: string;
+  avatarUrl?: string | null;
   lastVisit: string;
   nbLogin: number;
-  nbForumMessage: number;
-  nbMessageSent: number;
-  nbMessageReceived: number;
   createdAt: string;
   updatedAt: string;
-  subscriptionPreferencesPlan?: string;
-  subscriptionPreferencesInterval?: string;
 }
 
 export interface AuthUser {

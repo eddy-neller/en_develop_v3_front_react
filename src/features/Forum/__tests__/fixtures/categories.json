@@ -41,7 +41,8 @@
         "description": "Anything else.",
         "position": 2,
         "nbTopic": 0,
-        "nbPost": 0
+        "nbPost": 0,
+        "lastPost": null
       }
     ],
     "createdAt": "2025-01-01T10:00:00+00:00",

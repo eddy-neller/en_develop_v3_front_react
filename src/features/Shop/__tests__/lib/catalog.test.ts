@@ -31,7 +31,7 @@ describe("shop catalog api", () => {
     vi.clearAllMocks();
   });
 
-  it("loads categories with query params and normalizes missing children", async () => {
+  it("loads categories with query params", async () => {
     const categories = rawCategories as ShopCategory[];
     mockGet.mockResolvedValueOnce(makeAxiosResponse(categories));
 
@@ -46,9 +46,7 @@ describe("shop catalog api", () => {
         order: { title: "asc" },
       },
     });
-    expect(result[0].children).toEqual(categories[0].children);
-    expect(result[0].children?.[0]?.hasChildren).toBe(false);
-    expect(result[0].hasChildren).toBe(true);
+    expect(result).toEqual(categories);
   });
 
   it("loads one category by id", async () => {

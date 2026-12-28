@@ -4,6 +4,7 @@ import CategoryMenu from "@/components/CategoryMenu";
 import mockShopCategories from "@/features/Shop/__tests__/fixtures/categories.json";
 import rawTranslatedCategories from "@/features/Shop/__tests__/fixtures/categories-fr.json";
 import rawChildCategories from "@/features/Shop/__tests__/fixtures/categories-children.json";
+import rawTranslatedChildCategories from "@/features/Shop/__tests__/fixtures/categories-children-fr.json";
 import type { ShopCategory } from "@/features/Shop/types/catalog";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 
@@ -203,8 +204,8 @@ describe("CategoryMenu", () => {
     const parent = shopCategories[0];
     const translatedParent = translatedCategories[0];
     mockGetCategoryChildren
-      .mockResolvedValueOnce(parent.children)
-      .mockResolvedValueOnce(translatedParent.children);
+      .mockResolvedValueOnce(rawChildCategories)
+      .mockResolvedValueOnce(rawTranslatedChildCategories);
 
     const { rerender } = renderComponentQuery(
       <CategoryMenu
@@ -219,11 +220,11 @@ describe("CategoryMenu", () => {
       user.click(
         screen.getByRole("button", { name: `Expand category ${title}` })
       );
-    const findChildOf = ({ children }: ShopCategory) =>
-      screen.findByRole("button", { name: children?.[0].title });
+    const findFirst = ([{ title }]: { title: string }[]) =>
+      screen.findByRole("button", { name: title });
 
     await expand(parent);
-    expect(await findChildOf(parent)).toBeInTheDocument();
+    expect(await findFirst(rawChildCategories)).toBeInTheDocument();
 
     rerender(
       <CategoryMenu
@@ -238,7 +239,7 @@ describe("CategoryMenu", () => {
     expect(await screen.findByText(translatedParent.title)).toBeInTheDocument();
     await expand(translatedParent);
 
-    expect(await findChildOf(translatedParent)).toBeInTheDocument();
+    expect(await findFirst(rawTranslatedChildCategories)).toBeInTheDocument();
     expect(mockGetCategoryChildren).toHaveBeenCalledTimes(2);
   });
 });

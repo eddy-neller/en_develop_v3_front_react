@@ -5,7 +5,7 @@ import { User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 interface UserAvatarProps {
-  avatarUrl?: string;
+  avatarUrl?: string | null;
   username: string;
   // Ajuste la taille (96 px) ou la marge basse par défaut.
   className?: string;
@@ -24,7 +24,7 @@ export default function UserAvatar({
     .toUpperCase()
     .slice(0, 2);
 
-  const fullAvatarUrl = resolveStaticUrl(avatarUrl);
+  const fullAvatarUrl = resolveStaticUrl(avatarUrl ?? undefined);
 
   return (
     <Avatar className={cn("w-24 h-24 mb-4", className)}>
