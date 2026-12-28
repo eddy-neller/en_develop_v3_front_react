@@ -1,11 +1,12 @@
 // Recopie le schéma des réponses de l'API, publié par chaque service du back
-// (`/api/docs.jsonopenapi`, en dev seulement). `src/fixtures.test.ts` y compare
-// les fixtures.
+// (`/api/docs.jsonopenapi`, en dev seulement), et en tire les types TypeScript.
+// `src/fixtures.test.ts` compare les fixtures à la copie.
 //
 //   npm run api:schema   met la copie à jour ; relire ensuite `git diff`
 //   npm run api:check    échoue si le back a changé depuis la copie
 import { readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
+import { toTypes } from "./api-types.mjs";
 
 // Les ports des services : la passerelle ne sert pas leur documentation.
 const SERVICES = {
@@ -18,8 +19,7 @@ const SERVICES = {
 const IGNORED_KEYWORDS = ["description", "default", "example", "readOnly"];
 const REF_PREFIX = "#/components/schemas/";
 
-const fileOf = (service) =>
-  new URL(`../src/lib/utils/tests/apiSchema/${service}.json`, import.meta.url);
+const fileOf = (path) => new URL(`../src/lib/${path}`, import.meta.url);
 
 // Le schéma d'une valeur, réduit à sa forme. Un champ que le back n'annonce pas
 // est refusé (`additionalProperties`) : c'est ainsi qu'un champ retiré ou
@@ -83,12 +83,12 @@ const readLive = async (service) => {
       `${url} : ${response?.status ?? "pas de réponse"}. La pile back_php doit tourner, à jour.`
     );
   }
-  return `${JSON.stringify(toResponses(await response.json()), null, 2)}\n`;
+  return toResponses(await response.json());
 };
 
-const readSaved = (service) => {
+const readSaved = (path) => {
   try {
-    return readFileSync(fileOf(service), "utf8");
+    return readFileSync(fileOf(path), "utf8");
   } catch {
     return "";
   }
@@ -96,21 +96,31 @@ const readSaved = (service) => {
 
 try {
   const services = Object.keys(SERVICES);
-  const live = await Promise.all(services.map(readLive));
-  const changed = services.filter((name, i) => readSaved(name) !== live[i]);
+  const schemas = await Promise.all(services.map(readLive));
+  const files = {
+    ...Object.fromEntries(
+      services.map((service, i) => [
+        `utils/tests/apiSchema/${service}.json`,
+        `${JSON.stringify(schemas[i], null, 2)}\n`,
+      ])
+    ),
+    "api/apiResponses.ts": await toTypes(schemas),
+  };
+  const changed = Object.entries(files).filter(
+    ([path, content]) => readSaved(path) !== content
+  );
+  const paths = changed.map(([path]) => `src/lib/${path}`).join(", ");
 
   if (process.argv.includes("--check")) {
     if (changed.length > 0) {
       throw new Error(
-        `L'API a changé (${changed.join(", ")}) : lancer \`npm run api:schema\`, relire \`git diff\`, puis \`npx vitest run src/fixtures.test.ts\`.`
+        `L'API ne correspond plus à ${paths} : lancer \`npm run api:schema\`, relire \`git diff\`, puis \`npm run typecheck\` et \`npx vitest run src/fixtures.test.ts\`.`
       );
     }
   } else {
-    services.forEach((name, i) => writeFileSync(fileOf(name), live[i]));
+    changed.forEach(([path, content]) => writeFileSync(fileOf(path), content));
   }
-  console.log(
-    changed.length > 0 ? `Mis à jour : ${changed.join(", ")}` : "À jour."
-  );
+  console.log(changed.length > 0 ? `Mis à jour : ${paths}` : "À jour.");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
