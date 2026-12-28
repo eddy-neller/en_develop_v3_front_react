@@ -854,8 +854,11 @@ effects globally:
   `useSearchParams` (plus `setSearchParams(qs)`).
 - **`mockToastHelper.ts`** — mocks `sonner`'s
   `toast.{success,error,warning,info}` (preserves the rest of the module).
-- **`mockFunctionHelper.ts`** — mocks `@/lib/utils/helper.ts` formatters so
-  date-driven snapshots stay stable.
+
+Never mock the formatters of `lib/utils/helper.ts`: a copy of them would be
+tested instead of the real code. For a text that depends on the current time,
+set the clock (`vi.useFakeTimers()` then `vi.setSystemTime(...)`, as in
+`SignatureCard.test.tsx`).
 
 ### Session Tokens (`src/lib/utils/tests/makeJwt.ts`)
 
@@ -896,7 +899,6 @@ everything else:
 import "@/lib/utils/tests/mocks/mockAuthHelper";
 import "@/lib/utils/tests/mocks/mockRouterHelper";
 import "@/lib/utils/tests/mocks/mockToastHelper";
-import "@/lib/utils/tests/mocks/mockFunctionHelper"; // only when testing date/string formatters
 
 // 2. Named exports from mock helpers (after the side-effect import of the same file)
 import { signIn, signOut } from "@/lib/utils/tests/mocks/mockAuthHelper";
