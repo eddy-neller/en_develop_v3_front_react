@@ -114,7 +114,7 @@ npm run lint         # ESLint 10 (flat config)
 npm run test         # Vitest watch mode
 npm run test:ci      # Vitest single run, whole suite (run it before pushing)
 npm run test:staged  # Tests related to the staged files (pre-commit hook)
-npm run test:cov     # Coverage HTML report → coverage/
+npm run test:cov     # Coverage: summary, HTML report → coverage/, thresholds
 npm run test-ui      # Vitest UI
 npm run e2e          # Playwright end-to-end suite (needs the back_php stack)
 npm run e2e:pages    # Playwright tour of every page (needs the back_php stack)
@@ -619,9 +619,9 @@ derived from the session, not kept in sync by hand.
 
 `babel-plugin-react-compiler` runs in `vite.config.ts` and in
 `vitest.config.ts` (`reactCompilerPreset` through `@rolldown/plugin-babel`):
-the tests exercise the compiled code that ships. It memoizes every
-component and hook it accepts, and relies on the Rules of React, which
-`eslint-plugin-react-hooks` checks.
+the tests exercise the compiled code that ships, except when measuring
+coverage. It memoizes every component and hook it accepts, and relies on the
+Rules of React, which `eslint-plugin-react-hooks` checks.
 
 - Existing `useMemo` / `useCallback` stay: the compiler keeps them. New
   code does without them, except for a reference an external system
@@ -804,10 +804,12 @@ pushing (`/livrer` does it).
   `window.location` cannot be replaced (`vi.stubGlobal` throws): put the call
   in a helper and mock it (`lib/utils/reloadPage.ts`). Never set
   `isolate: false`: files would share their modules, mocked or not.
-- **Coverage exclusions** (`vitest.config.ts`): `contexts/`, `layouts/`,
-  `lib/api/`, `lib/utils/`, `types/`, `components/ui/`, `main.tsx`, `i18n.ts`,
-  `features/Auth/utils/authEventListener.ts`. Still test these when behavior is
-  risky, but don't expect them to improve coverage metrics.
+- **Coverage** (`npm run test:cov`, settings in `vitest.config.ts`) covers all
+  of `src/` except the tests, `types/`, `main.tsx` and the shadcn primitives.
+  It runs without the React Compiler, whose added branches would count as
+  untested code. The command fails under the `thresholds`: when that happens,
+  test the missing behavior rather than lower them. Measure the whole suite: on
+  a few files the thresholds always fail.
 
 ### Render Helpers (`src/lib/utils/tests/`)
 

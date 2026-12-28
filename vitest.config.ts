@@ -3,10 +3,15 @@ import babel from "@rolldown/plugin-babel";
 import { reactCompilerPreset } from "@vitejs/plugin-react";
 import * as path from "node:path";
 
+// Le compilateur ajoute ses propres branches (« cette valeur a-t-elle
+// changé ? »), que la couverture prendrait pour du code non testé : 78 % des
+// branches au lieu de 92 %. Elle se mesure donc sur le code écrit.
+const withCoverage = process.argv.some((arg) => arg.startsWith("--coverage"));
+
 export default defineConfig({
   // Les tests passent par le React Compiler comme l'application : un
   // composant que la compilation casserait échoue ici, pas en production.
-  plugins: [babel({ presets: [reactCompilerPreset()] })],
+  plugins: withCoverage ? [] : [babel({ presets: [reactCompilerPreset()] })],
   test: {
     include: ["src/**/*.test.{ts,tsx}", "src/**/__tests__/**/*.{ts,tsx}"],
     environment: "jsdom",
@@ -32,22 +37,21 @@ export default defineConfig({
     pool: "vmForks",
     vmMemoryLimit: "400MB",
     coverage: {
-      reporter: ["html"],
-      include: ["**/src/**"],
+      reporter: ["html", "text-summary"],
+      include: ["src/**/*.{ts,tsx}"],
+      // Seulement ce qui n'est pas notre code à tester.
       exclude: [
-        "**/src/contexts/**",
-        "**/src/**/contexts/**",
-        "**/src/layouts/**",
-        "**/src/**/layouts/**",
-        "**/src/lib/api/**",
-        "**/src/**/lib/api/**",
-        "**/src/**/types/**",
-        "**/src/lib/utils/**",
-        "**/src/main.tsx",
-        "**/src/i18n.ts",
-        "**/src/features/Auth/utils/authEventListener.ts",
-        "**/src/components/ui/**",
+        "src/**/__tests__/**",
+        "src/**/*.test.{ts,tsx}",
+        "src/setupTests.ts",
+        "src/lib/utils/tests/**",
+        "src/**/types/**",
+        "src/main.tsx",
+        "src/components/ui/**",
       ],
+      // Un peu sous le niveau atteint : un filet contre une baisse, pas un
+      // chiffre à poursuivre.
+      thresholds: { statements: 95, branches: 90, functions: 95, lines: 96 },
     },
   },
   resolve: {
