@@ -54,11 +54,8 @@ const bruno = rawOtherMember as CommunityMember;
 const anonymous = rawAnonymousMember as CommunityMember;
 
 describe("Contact pages", () => {
-  let rendered: ReturnType<typeof renderPage> | undefined;
-
   const setup = (path: string) => {
-    rendered = renderPage(path, "UserMember");
-    return rendered;
+    return renderPage(path, "UserMember");
   };
   const breadcrumb = () =>
     screen.getByRole("navigation", { name: /breadcrumb/i });
@@ -91,10 +88,6 @@ describe("Contact pages", () => {
       totalItems: 2,
       totalPages: 1,
     });
-  });
-
-  afterEach(() => {
-    rendered?.queryClient.clear();
   });
 
   describe("ContactHomePage", () => {

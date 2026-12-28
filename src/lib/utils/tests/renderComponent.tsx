@@ -6,22 +6,10 @@ import { render } from "@testing-library/react";
 import { AbilityProvider } from "@casl/react";
 import { defineAbilityFor } from "@/lib/utils/ability";
 import { UserType, userMap } from "@/lib/utils/tests/userTypes";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { User } from "@/features/User/types/user";
 import { ConfirmProvider } from "@/contexts/ConfirmContext";
-
-const createTestQueryClient = () => {
-  return new QueryClient({
-    defaultOptions: {
-      mutations: { retry: false },
-      queries: {
-        retry: false,
-        staleTime: 0,
-        gcTime: 0,
-      },
-    },
-  });
-};
+import { createTestQueryClient } from "@/lib/utils/tests/testQueryClient";
 
 // Providers passés en `wrapper`, pas autour de `ui` : `rerender(<X />)` les
 // réutilise. Sinon il les retirerait de l'arbre et remonterait X à neuf, en

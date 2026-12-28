@@ -827,8 +827,9 @@ Pick the **smallest helper that fits**, never re-build providers manually:
   element in a provider again.
 - **`renderHookTest({ hook, queryClient? })`** (`renderHook.tsx`) — wraps in
   `QueryClientProvider` for **hook tests**.
-- All three create a fresh `QueryClient` with `retry: false`, `staleTime: 0`,
-  `gcTime: 0` and auto-import `mockAuthHelper` + `i18n`.
+- All three create a fresh `QueryClient` at each render
+  (`createTestQueryClient`: `retry: false`, `staleTime: 0`, `gcTime: 0`), so no
+  cache to clear between tests, and auto-import `mockAuthHelper` + `i18n`.
 
 | Scenario | Helper |
 |---|---|

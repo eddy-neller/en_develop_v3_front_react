@@ -17,10 +17,8 @@ import { getMyMember } from "@/features/User/lib/api/member";
 const member = rawMember as CommunityMember;
 
 describe("UserUserbarPage", () => {
-  let rendered: ReturnType<typeof renderPage> | undefined;
-
   const setup = () => {
-    rendered = renderPage("/user/userbar", "UserMember");
+    renderPage("/user/userbar", "UserMember");
   };
 
   beforeEach(() => {
@@ -29,12 +27,6 @@ describe("UserUserbarPage", () => {
       roles: ["ROLE_USER"],
     });
     vi.mocked(getMyMember).mockResolvedValue(member);
-  });
-
-  // renderPage garde un QueryClient pour tout le fichier : le profil d'un
-  // test ne doit pas servir au suivant.
-  afterEach(() => {
-    rendered?.queryClient.clear();
   });
 
   it("should render the page title in the Helmet", async () => {

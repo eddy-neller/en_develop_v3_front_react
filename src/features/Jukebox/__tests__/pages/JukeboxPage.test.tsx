@@ -45,11 +45,7 @@ const longList: JukeboxSong[] = Array.from({ length: 33 }, (_, index) => ({
 }));
 
 describe("JukeboxPage", () => {
-  // renderPage garde un seul QueryClient : chaque test repart d'un cache vide.
-  let view: ReturnType<typeof renderPage> | undefined;
-  const setup = (path = "/jukebox") => (view = renderPage(path));
-
-  afterEach(() => view?.queryClient.clear());
+  const setup = (path = "/jukebox") => renderPage(path);
 
   const pills = () =>
     screen.getByRole("navigation", { name: "Jukebox categories" });

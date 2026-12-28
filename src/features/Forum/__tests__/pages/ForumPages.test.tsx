@@ -78,8 +78,6 @@ const community = categories[0];
 const introductions = community.children[0];
 
 describe("Forum pages", () => {
-  let rendered: ReturnType<typeof renderPage> | undefined;
-
   const setup = (path: string, userType?: UserType) => {
     const account =
       userType === "UserModer" ? userModer : userType ? userMember : undefined;
@@ -87,8 +85,7 @@ describe("Forum pages", () => {
       account ? { id: account.id, roles: account.roles } : null
     );
     vi.mocked(useIsAuthenticated).mockReturnValue(!!account);
-    rendered = renderPage(path, userType);
-    return rendered;
+    return renderPage(path, userType);
   };
   const breadcrumb = () =>
     screen.getByRole("navigation", { name: /breadcrumb/i });
@@ -116,10 +113,6 @@ describe("Forum pages", () => {
     vi.mocked(getPost).mockResolvedValue(post);
     vi.mocked(incrementTopicView).mockResolvedValue(undefined);
     vi.mocked(getMyMember).mockResolvedValue(me);
-  });
-
-  afterEach(() => {
-    rendered?.queryClient.clear();
   });
 
   describe("ForumHomePage", () => {

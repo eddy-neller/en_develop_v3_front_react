@@ -2,19 +2,7 @@ import "@/lib/utils/tests/mocks/mockAuthHelper";
 import "@/i18n";
 import { renderHook } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-const createTestQueryClient = () => {
-  return new QueryClient({
-    defaultOptions: {
-      mutations: { retry: false },
-      queries: {
-        retry: false,
-        staleTime: 0,
-        gcTime: 0,
-      },
-    },
-  });
-};
+import { createTestQueryClient } from "@/lib/utils/tests/testQueryClient";
 
 export interface RenderHookTestOptions<TResult> {
   // Nommée `use…` : react-hooks/rules-of-hooks accepte ainsi l'appel du hook

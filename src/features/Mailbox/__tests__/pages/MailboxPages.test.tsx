@@ -82,11 +82,8 @@ const chloe: CommunityMember = {
 };
 
 describe("Mailbox pages", () => {
-  let rendered: ReturnType<typeof renderPage> | undefined;
-
   const setup = (path: string) => {
-    rendered = renderPage(path, "UserMember");
-    return rendered;
+    return renderPage(path, "UserMember");
   };
   const breadcrumb = () =>
     screen.getByRole("navigation", { name: /breadcrumb/i });
@@ -116,10 +113,6 @@ describe("Mailbox pages", () => {
     });
     vi.mocked(getMyMember).mockResolvedValue(me);
     vi.mocked(getMember).mockResolvedValue(bruno);
-  });
-
-  afterEach(() => {
-    rendered?.queryClient.clear();
   });
 
   describe("InboxPage", () => {

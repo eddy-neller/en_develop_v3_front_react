@@ -36,23 +36,15 @@ const sent = rawSent as Contact[];
 const ignored = rawIgnored as Contact[];
 
 describe("UserPublicProfilePage", () => {
-  let rendered: ReturnType<typeof renderPage> | undefined;
-
   // Visiteur sans compte : la page est publique.
   const setup = (id = member.userAccountId) => {
-    rendered = renderPage(`/public-profile/${id}`);
+    renderPage(`/public-profile/${id}`);
   };
 
   beforeEach(() => {
     vi.mocked(getMember).mockResolvedValue(member);
     vi.mocked(getContactWith).mockResolvedValue(null);
     vi.mocked(getReceivedContactCount).mockResolvedValue(0);
-  });
-
-  // renderPage garde un QueryClient pour tout le fichier : le profil d'un
-  // test ne doit pas servir au suivant.
-  afterEach(() => {
-    rendered?.queryClient.clear();
   });
 
   it("should render the page title in the Helmet", async () => {

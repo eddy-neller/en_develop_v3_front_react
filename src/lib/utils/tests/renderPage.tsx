@@ -13,7 +13,7 @@ import {
 import { HelmetProvider } from "react-helmet-async";
 import { BreadcrumbProvider } from "@/contexts/BreadcrumbContext";
 import { ConfirmProvider } from "@/contexts/ConfirmContext";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import AppRoutes from "@/routes";
 import { UserType, userMap } from "@/lib/utils/tests/userTypes";
 // Le provider de CASL, pour fournir l'ability du type d'utilisateur choisi
@@ -21,15 +21,7 @@ import { UserType, userMap } from "@/lib/utils/tests/userTypes";
 import { AbilityProvider } from "@casl/react";
 import { defineAbilityFor } from "@/lib/utils/ability";
 import { User } from "@/features/User/types/user";
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: false,
-      staleTime: 0,
-    },
-  },
-});
+import { createTestQueryClient } from "@/lib/utils/tests/testQueryClient";
 
 // Unlock protected pages
 vi.mock("@/features/Auth/components/RequireAuthOutlet", () => ({
@@ -46,6 +38,7 @@ export const renderPage = (
 ) => {
   const user = typeUser ? userMap[typeUser] : customUser;
   const ability = defineAbilityFor(user);
+  const queryClient = createTestQueryClient();
 
   const router = createMemoryRouter(createRoutesFromElements(AppRoutes), {
     initialEntries: [
