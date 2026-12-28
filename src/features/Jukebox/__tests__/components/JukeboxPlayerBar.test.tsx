@@ -22,14 +22,19 @@ import { useJukeboxPlayer } from "@/features/Jukebox/hooks/useJukeboxPlayer";
 
 const songs = rawSongs as JukeboxSong[];
 
+interface BenchProps {
+  readonly start?: number;
+  readonly list?: readonly JukeboxSong[];
+}
+
 // La page détient le lecteur : le banc fait de même, avec un bouton qui lance
 // la liste au morceau `start`.
-const Bench = ({ start = 0 }: { start?: number }) => {
+const Bench = ({ start = 0, list = songs }: BenchProps) => {
   const player = useJukeboxPlayer();
 
   return (
     <>
-      <button type="button" onClick={() => player.playAt(songs, start, "Jazz")}>
+      <button type="button" onClick={() => player.playAt(list, start, "Jazz")}>
         Start
       </button>
       <JukeboxPlayerBar player={player} />
@@ -48,9 +53,9 @@ describe("JukeboxPlayerBar", () => {
     vi.mocked(listenSong).mockResolvedValue(undefined);
   });
 
-  const setup = async (start?: number) => {
+  const setup = async (start?: number, list?: readonly JukeboxSong[]) => {
     const user = userEvent.setup();
-    const view = renderComponentQuery(<Bench start={start} />);
+    const view = renderComponentQuery(<Bench start={start} list={list} />);
     await user.click(screen.getByRole("button", { name: "Start" }));
     return { ...view, user };
   };
@@ -60,6 +65,13 @@ describe("JukeboxPlayerBar", () => {
     const element = container.querySelector("audio");
     if (!element) throw new Error("No audio element.");
     return element;
+  };
+
+  // jsdom n'avance pas : on place le morceau à `seconds`, comme s'il jouait.
+  const reachTime = (container: HTMLElement, seconds: number) => {
+    const element = audio(container);
+    element.currentTime = seconds;
+    fireEvent.timeUpdate(element);
   };
 
   it("should stay hidden until a song is played", () => {
@@ -169,6 +181,121 @@ describe("JukeboxPlayerBar", () => {
 
     expect(audio(container).currentTime).toBe(65);
     expect(bar()).toHaveTextContent("1:05");
+  });
+
+  it("should follow the song as it plays", async () => {
+    const { container } = await setup();
+
+    reachTime(container, 65);
+
+    expect(bar()).toHaveTextContent("1:05");
+    expect(
+      screen.getByRole("slider", { name: "Position in the song" })
+    ).toHaveAttribute("aria-valuetext", "1:05 of 3:58");
+  });
+
+  it("should replace the duration of the API with the one of the file", async () => {
+    const { container } = await setup();
+    const setDuration = (value: number) => {
+      Object.defineProperty(audio(container), "duration", {
+        configurable: true,
+        value,
+      });
+      fireEvent.durationChange(audio(container));
+    };
+
+    // Un flux sans fin connue garde celle de l'API.
+    setDuration(Infinity);
+    expect(bar()).toHaveTextContent("3:58");
+
+    setDuration(200);
+    expect(bar()).toHaveTextContent("3:20");
+  });
+
+  it("should go back to the start of the song after a few seconds, then to the previous one", async () => {
+    const { container, user } = await setup(1);
+    const previous = screen.getByRole("button", { name: "Previous" });
+
+    reachTime(container, 4);
+    await user.click(previous);
+    expect(bar()).toHaveTextContent("Quiet Harbour");
+    expect(audio(container).currentTime).toBe(0);
+
+    reachTime(container, 3);
+    await user.click(previous);
+    expect(bar()).toHaveTextContent("Blue Lantern - Night Walk");
+  });
+
+  it("should stay on pause when the browser refuses to play", async () => {
+    const { container, user } = await setup();
+    fireEvent.play(audio(container));
+    play.mockRejectedValueOnce(new DOMException("", "NotAllowedError"));
+
+    // La balise de jsdom est en pause : le bouton demande la lecture.
+    await user.click(screen.getByRole("button", { name: "Pause" }));
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(
+      await screen.findByRole("button", { name: "Play" })
+    ).toBeInTheDocument();
+  });
+
+  it("should pause the song when it is picked again in its list", async () => {
+    const { container, user } = await setup();
+    fireEvent.play(audio(container));
+    Object.defineProperty(audio(container), "paused", {
+      configurable: true,
+      value: false,
+    });
+
+    await user.click(screen.getByRole("button", { name: "Start" }));
+
+    expect(pause).toHaveBeenCalledTimes(1);
+    expect(bar()).toHaveTextContent("Blue Lantern - Night Walk");
+  });
+
+  describe("volume", () => {
+    const changeVolume = (value: string) =>
+      fireEvent.change(screen.getByRole("slider", { name: "Volume" }), {
+        target: { value },
+      });
+
+    it("should change the volume of the song", async () => {
+      const { container } = await setup();
+
+      changeVolume("0.4");
+
+      expect(audio(container).volume).toBe(0.4);
+      expect(screen.getByRole("slider", { name: "Volume" })).toHaveAttribute(
+        "aria-valuetext",
+        "40 %"
+      );
+    });
+
+    it("should mute the song at zero, and unmute it above", async () => {
+      const { container } = await setup();
+
+      changeVolume("0");
+      expect(audio(container).muted).toBe(true);
+
+      changeVolume("0.5");
+      expect(audio(container).muted).toBe(false);
+    });
+
+    it("should keep the volume when the player opens again", async () => {
+      const { container, user } = await setup();
+      changeVolume("0.4");
+      await user.click(
+        screen.getByRole("button", { name: "Close the player" })
+      );
+
+      await user.click(screen.getByRole("button", { name: "Start" }));
+      // Une nouvelle balise, au volume maximal tant qu'elle ne charge rien.
+      expect(audio(container).volume).toBe(1);
+      fireEvent.loadStart(audio(container));
+
+      expect(audio(container).volume).toBe(0.4);
+    });
   });
 
   it("should mute and unmute the song", async () => {
@@ -349,6 +476,20 @@ describe("JukeboxPlayerBar", () => {
       // La relance part du début : elle compte.
       fireEvent.play(audio(container));
       await waitFor(() => expect(listenSong).toHaveBeenCalledTimes(2));
+    });
+
+    it("should start a list of one song again when it repeats", async () => {
+      const { container, user } = await setup(0, songs.slice(0, 1));
+      await user.click(repeatButton());
+      reachTime(container, 200);
+      expect(play).not.toHaveBeenCalled();
+
+      // Même source : la balise ne relancerait rien d'elle-même.
+      fireEvent.ended(audio(container));
+
+      expect(play).toHaveBeenCalledTimes(1);
+      expect(audio(container).currentTime).toBe(0);
+      expect(bar()).toHaveTextContent("Blue Lantern - Night Walk");
     });
 
     it("should still move on with next while the song repeats", async () => {

@@ -269,6 +269,26 @@ describe("JukeboxPage", () => {
       expect(player()).toHaveTextContent("Jazz");
     });
 
+    it("should pause the list that already plays instead of starting it again", async () => {
+      const user = userEvent.setup();
+      setup(`/jukebox?cat=${category.id}`);
+      await user.click(
+        await screen.findByRole("button", { name: `Play ${songs[1].title}` })
+      );
+      fireEvent.play(audio());
+      Object.defineProperty(audio(), "paused", {
+        configurable: true,
+        value: false,
+      });
+
+      const [playlistButton] = screen.getAllByRole("button", { name: "Pause" });
+      expect(player()).not.toContainElement(playlistButton);
+      await user.click(playlistButton);
+
+      expect(HTMLMediaElement.prototype.pause).toHaveBeenCalledTimes(1);
+      expect(player()).toHaveTextContent(songs[1].title);
+    });
+
     it("should play on past the displayed page", async () => {
       vi.mocked(getCategorySongs).mockResolvedValue(longList);
       const user = userEvent.setup();
