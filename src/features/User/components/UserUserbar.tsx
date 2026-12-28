@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { resolveStaticUrl } from "@/lib/utils/url";
 
 interface UserUserbarProps {
-  userbarUrl: string | null;
+  userbarUrl?: string | null;
   username: string;
 }
 

@@ -1,21 +1,10 @@
-// Profil public d'un compte, tenu par service_community (`/community/members`).
-// Un champ vaut `null` tant que le membre ne l'a pas rempli, ou tant que son
-// pseudo n'est pas arrivé d'identity par le bus.
-export interface CommunityMember {
-  userAccountId: string;
-  username: string | null;
-  city: string | null;
-  hobbies: string | null;
-  job: string | null;
-  quote: string | null;
-  signature: string | null;
-  website: string | null;
-  userbarUrl: string | null;
-  // Sujets ouverts et réponses.
-  nbForumPost: number;
-  createdAt: string;
-  updatedAt: string;
-}
+import type { ApiResponse } from "@/lib/api/apiResponses";
+
+// Profil public d'un compte, tenu par service_community. Un champ est absent
+// tant que le membre ne l'a pas rempli, ou tant que son pseudo n'est pas arrivé
+// d'identity par le bus. `nbForumPost` compte les sujets ouverts et les réponses.
+export type CommunityMember =
+  ApiResponse<"GET /community/members/{userAccountId}">;
 
 // Corps de `PATCH /community/members/me`. Un champ absent reste tel quel, une
 // chaîne vide l'efface.

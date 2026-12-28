@@ -1,45 +1,15 @@
-// Auteur d'un article. Absent quand son compte a été supprimé ; `username`
-// vaut `null` tant que son pseudo n'est pas arrivé dans service_community.
-export interface NewsArticleAuthor {
-  userAccountId: string;
-  username: string | null;
-}
+import type { ApiListItem, ApiResponse } from "@/lib/api/apiResponses";
 
-export interface NewsArticleSummary {
-  id: string;
-  title: string;
-  slug: string;
-  nbComment: number;
-  imageUrl?: string | null;
-  member?: NewsArticleAuthor | null;
-  // Pour l'administrateur et l'auteur seulement.
-  published?: boolean | null;
-  createdAt: string;
-}
+// `member`, l'auteur, est absent quand son compte a été supprimé ; `published`
+// ne va qu'à l'administrateur et à l'auteur.
+export type NewsArticleSummary = ApiListItem<"GET /community/news/articles">;
 
-export interface NewsArticle extends NewsArticleSummary {
-  content: string;
-  updatedAt: string;
-}
+export type NewsArticle = ApiResponse<"GET /community/news/articles/{id}">;
 
-// Auteur d'un commentaire et son profil public, sans avatar ni rôles, que
-// service_community ne connaît pas.
-export interface NewsCommentAuthor {
-  userAccountId: string;
-  username: string | null;
-  quote: string | null;
-  signature: string | null;
-  userbarUrl: string | null;
-}
+// Auteur d'un commentaire et son profil public.
+export type NewsCommentAuthor = NonNullable<NewsComment["member"]>;
 
-export interface NewsComment {
-  id: string;
-  articleId: string;
-  content: string;
-  member?: NewsCommentAuthor | null;
-  createdAt: string;
-  updatedAt: string;
-}
+export type NewsComment = ApiResponse<"GET /community/news/comments/{id}">;
 
 export interface NewsCommentCreatePayload {
   articleId: string;

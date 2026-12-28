@@ -167,7 +167,7 @@ export default function MessageForm({
                 onPick={(member) => {
                   const picked: MailboxMember = {
                     userAccountId: member.userAccountId,
-                    username: member.username,
+                    username: member.username ?? null,
                   };
                   setKnownMembers((known) =>
                     new Map(known).set(picked.userAccountId, picked)

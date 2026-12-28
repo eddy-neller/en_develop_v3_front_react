@@ -1,27 +1,20 @@
+import type { ApiResponse } from "@/lib/api/apiResponses";
+
 // Un membre d'une demande de contact. `username` vaut `null` tant que son
-// pseudo n'est pas arrivé dans service_community. Ni avatar ni rôles, que le
-// service ne connaît pas.
-export interface ContactMember {
-  userAccountId: string;
-  username: string | null;
-}
+// pseudo n'est pas arrivé dans service_community.
+export type ContactMember = Contact["requester"];
 
 export type ContactState = "asked" | "accepted" | "ignored";
 
 // Une seule demande entre deux membres, quel qu'en soit le sens : `requester`
 // l'a envoyée, `recipient` l'a reçue. Acceptée, elle devient un contact.
-export interface Contact {
-  id: string;
+export interface Contact extends ApiResponse<"GET /community/contacts/{id}"> {
+  // Le schéma dit seulement `string`.
   state: ContactState;
-  requester: ContactMember;
-  recipient: ContactMember;
-  createdAt: string;
-  updatedAt: string;
 }
 
-export interface ContactCount {
-  count: number;
-}
+export type ContactCount =
+  ApiResponse<"GET /community/contacts/received/count">;
 
 export interface ContactCreatePayload {
   recipientId: string;

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { resolveStaticUrl } from "@/lib/utils/url";
 
 interface SiteScreenshotProps {
-  readonly imageUrl: string | null;
+  readonly imageUrl?: string | null;
   // Texte alternatif ; vide quand le titre du site est déjà lu à côté.
   readonly alt: string;
   // Image entière, jamais agrandie (la fiche), au lieu d'être recadrée en 4/3.

@@ -4,10 +4,10 @@ import Spinner from "@/components/Spinner";
 import { useCatalogContext } from "@/features/Shop/contexts/CatalogContext";
 import { useCategories } from "@/features/Shop/hooks/useCatalog";
 import { getCategoryChildren } from "@/features/Shop/lib/api/catalog";
-import type { ShopCategory } from "@/features/Shop/types/catalog";
+import type { ShopCategorySummary } from "@/features/Shop/types/catalog";
 import { useTranslation } from "react-i18next";
 
-const countProducts = (category: ShopCategory) => category.nbProduct;
+const countProducts = (category: ShopCategorySummary) => category.nbProduct;
 
 const CatalogMenu = () => {
   const { t } = useTranslation("catalog");

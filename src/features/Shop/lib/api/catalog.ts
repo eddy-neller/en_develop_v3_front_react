@@ -7,16 +7,20 @@ import type {
   CategoryListParams,
   ProductListParams,
   ShopCategory,
+  ShopCategorySummary,
   ShopProductDetail,
   ShopProductSummary,
 } from "@/features/Shop/types/catalog";
 
 export const getCategories = async (
   params: CategoryListParams
-): Promise<ShopCategory[]> => {
-  const response = await httpClient.get<ShopCategory[]>("/shop/categories", {
-    params,
-  });
+): Promise<ShopCategorySummary[]> => {
+  const response = await httpClient.get<ShopCategorySummary[]>(
+    "/shop/categories",
+    {
+      params,
+    }
+  );
 
   return response.data;
 };
@@ -29,7 +33,7 @@ export const getCategory = async (id: string): Promise<ShopCategory> => {
 
 export const getCategoryChildren = async (
   parentId: string
-): Promise<ShopCategory[]> => {
+): Promise<ShopCategorySummary[]> => {
   return getCategories({
     parent: parentId,
     itemsPerPage: 100,

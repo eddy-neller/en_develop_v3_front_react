@@ -14,6 +14,7 @@ import rawProduct from "@/features/Shop/__tests__/fixtures/product.json";
 import { makeAxiosResponse } from "@/lib/utils/tests/axiosHelper";
 import type {
   ShopCategory,
+  ShopCategorySummary,
   ShopProductDetail,
   ShopProductSummary,
 } from "@/features/Shop/types/catalog";
@@ -32,7 +33,7 @@ describe("shop catalog api", () => {
   });
 
   it("loads categories with query params", async () => {
-    const categories = rawCategories as ShopCategory[];
+    const categories = rawCategories as ShopCategorySummary[];
     mockGet.mockResolvedValueOnce(makeAxiosResponse(categories));
 
     const result = await getCategories({
@@ -62,7 +63,7 @@ describe("shop catalog api", () => {
   });
 
   it("loads direct category children with parent filter", async () => {
-    const categories = rawCategories as ShopCategory[];
+    const categories = rawCategories as ShopCategorySummary[];
     const parentId = categories[0].id;
     mockGet.mockResolvedValueOnce(makeAxiosResponse(categories));
 

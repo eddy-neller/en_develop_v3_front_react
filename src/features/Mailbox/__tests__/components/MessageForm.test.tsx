@@ -7,15 +7,14 @@ import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import { isUnloadHeld } from "@/lib/utils/tests/base-tests";
 import rawOtherMember from "@/features/User/__tests__/fixtures/member-other.json";
 import userMember from "@/features/User/__tests__/fixtures/user-member.json";
-import type { CommunityMember } from "@/features/User/types/member";
 vi.mock("@/features/User/lib/api/member", () => ({
   getOtherMembers: vi.fn(),
 }));
 import { getOtherMembers } from "@/features/User/lib/api/member";
 import MessageForm from "@/features/Mailbox/components/MessageForm";
 
-const bruno = rawOtherMember as CommunityMember;
-const crowd: CommunityMember[] = Array.from({ length: 9 }, (_, index) => ({
+const bruno = rawOtherMember;
+const crowd = Array.from({ length: 9 }, (_, index) => ({
   ...bruno,
   userAccountId: `b3000000-0000-4000-8000-00000000000${index}`,
   username: `member${index}`,

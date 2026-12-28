@@ -1,10 +1,7 @@
-// Message du livre d'or, tel que le renvoie `GET /community/signatures`.
-export interface Signature {
-  id: string;
-  auteur: string;
-  message: string;
-  createdAt: string;
-}
+import type { ApiListItem } from "@/lib/api/apiResponses";
+
+// Message du livre d'or.
+export type Signature = ApiListItem<"GET /community/signatures">;
 
 export interface SignatureListParams {
   page: number;

@@ -1,18 +1,6 @@
-export interface ShopAddress {
-  id: string;
-  name: string;
-  firstname: string;
-  lastname: string;
-  company?: string | null;
-  address: string;
-  zip: string;
-  city: string;
-  country: string;
-  phone: string;
-  isDefault: boolean;
-  createdAt: string;
-  updatedAt: string;
-}
+import type { ApiResponse } from "@/lib/api/apiResponses";
+
+export type ShopAddress = ApiResponse<"GET /shop/me/addresses/{id}">;
 
 export interface ShopAddressCreatePayload {
   name: string;

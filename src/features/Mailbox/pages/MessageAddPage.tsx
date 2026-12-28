@@ -86,7 +86,7 @@ export default function MessageAddPage() {
     // ouvre le formulaire vide.
     const targetMember: MailboxMember | undefined =
       toId && target.data
-        ? { userAccountId: toId, username: target.data.username }
+        ? { userAccountId: toId, username: target.data.username ?? null }
         : undefined;
 
     return (

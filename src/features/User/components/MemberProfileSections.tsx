@@ -17,7 +17,7 @@ const ProfileRow = ({ label, children }: ProfileRowProps) => (
 );
 
 // Coupe les mots trop longs et les lettres répétées, comme pour le pseudo.
-const formatText = (value: string | null) => coupeMot(supRepLettre(value), 15);
+const formatText = (value?: string | null) => coupeMot(supRepLettre(value), 15);
 
 interface MemberSectionProps {
   member: CommunityMember;

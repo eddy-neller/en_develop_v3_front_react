@@ -1,9 +1,12 @@
-# Les fixtures comparées au schéma de l'API
+# Le schéma de l'API : types et fixtures
 
-Les tests du front simulent l'API avec des fixtures, des réponses JSON écrites à
-la main. Si le back renomme un champ, elles gardent l'ancienne forme : les tests
-restent verts alors que le site est cassé. Pour l'éviter, chaque fixture est
-comparée au schéma que le back publie.
+Le front garde une copie du schéma que le back publie. Elle sert deux fois :
+
+- **les types des réponses en sont générés** : si le back renomme un champ, le
+  typage échoue dans chaque composant qui le lit ;
+- **chaque fixture lui est comparée** : sans cela, les réponses JSON écrites à la
+  main pour les tests garderaient l'ancienne forme, et les tests resteraient
+  verts alors que le site est cassé.
 
 ## Le trajet
 
@@ -11,36 +14,38 @@ comparée au schéma que le back publie.
 back : ressources PHP (types, @var, groupes)
   │
   ▼
-GET /api/docs.jsonopenapi            un par service, en dev et en test seulement
-  │  npm run api:schema   recopie le schéma
-  │  npm run api:check    échoue si le back a changé depuis la copie
-  ▼
-src/lib/utils/tests/apiSchema/*.json la copie, committée
-  │  src/fixtures.test.ts            sans réseau, avec toute la suite Vitest
-  ▼
-src/features/*/__tests__/fixtures/*.json
+GET /api/docs.jsonopenapi              un par service, en dev et en test seulement
+  │  npm run api:schema   recopie le schéma et en tire les types
+  │  npm run api:check    échoue si le back a changé depuis
+  │
+  ├─► src/lib/utils/tests/apiSchema/*.json    la copie, committée
+  │     └─ src/fixtures.test.ts               y compare les fixtures
+  │
+  └─► src/lib/api/apiResponses.ts             les types, committés
+        └─ src/features/*/types/*.ts          les nomment pour le code
 ```
 
-Deux contrôles, deux rôles :
+Trois contrôles, trois rôles :
 
 | Contrôle           | Question                                  | Pile back  | Lancé par                                |
 | ------------------ | ----------------------------------------- | ---------- | ---------------------------------------- |
 | `api:check`        | le back a-t-il changé depuis la copie ?   | nécessaire | la visite des pages, `npm run e2e:pages` |
 | `fixtures.test.ts` | chaque fixture respecte-t-elle la copie ? | inutile    | `npm run test`, `npm run test:ci`        |
+| `typecheck`        | le code lit-il des champs qui existent ?  | inutile    | le hook, `npm run test:ci`               |
 
-Tant que la copie n'est pas mise à jour, `fixtures.test.ts` ne voit pas un
+Tant que la copie n'est pas mise à jour, les deux derniers ne voient pas un
 changement du back : c'est `api:check` qui donne l'alerte.
 
 ## Que faire quand…
 
 ### `api:check` échoue
 
-- **« L'API a changé (shop) »** :
-  1. `npm run api:schema` met la copie à jour ;
-  2. `git diff src/lib/utils/tests/apiSchema` montre ce qui a changé dans l'API ;
-  3. `npx vitest run src/fixtures.test.ts` donne les fixtures à corriger ;
-  4. corriger aussi le type TypeScript, puis ce que `npm run typecheck` signale ;
-  5. committer la copie avec les corrections.
+- **« L'API ne correspond plus à … »** :
+  1. `npm run api:schema` met la copie et les types à jour ;
+  2. `git diff src/lib/api/apiResponses.ts` montre ce qui a changé dans l'API ;
+  3. `npm run typecheck` donne le code à corriger ;
+  4. `npx vitest run src/fixtures.test.ts` donne les fixtures à corriger ;
+  5. committer la copie et les types avec les corrections.
 - **« 404 »** : le service tourne sur une version sans ce schéma.
 - **« pas de réponse »** : la pile `back_php` est arrêtée.
 
@@ -62,6 +67,37 @@ Une ligne par écart, avec l'endroit dans la fixture (`/0` : premier élément) 
 Un renommage donne les deux premiers à la fois. Un champ « en trop » vient
 souvent d'une confusion entre la liste et le détail, qui n'ont pas les mêmes
 champs.
+
+### J'ai besoin du type d'une réponse
+
+Le nommer dans `types/` de la feature, d'après sa requête :
+
+```ts
+import type { ApiListItem, ApiResponse } from "@/lib/api/apiResponses";
+
+// Une réponse seule
+export type ShopProductDetail = ApiResponse<"GET /shop/products/{id}">;
+// Un élément d'une liste
+export type ShopProductSummary = ApiListItem<"GET /shop/products">;
+// Un objet imbriqué
+export type CartLine = Cart["items"][number];
+```
+
+Quand le front en sait plus que le schéma, `extends` précise un champ. TypeScript
+refuse une précision contraire au schéma :
+
+```ts
+export interface Contact extends ApiResponse<"GET /community/contacts/{id}"> {
+  // Le schéma dit seulement `string`.
+  state: ContactState;
+}
+```
+
+Un champ `?: T | null` est absent de la réponse quand il est vide : lire
+`champ ?? null`, ou accepter `undefined`.
+
+Les corps de requête (`XxxPayload`) et les paramètres de liste restent écrits à la
+main : le schéma recopié ne décrit que les réponses.
 
 ### J'ajoute une fixture
 
@@ -125,9 +161,14 @@ seulement la forme des réponses :
   défaut les champs inconnus : sans cette ligne, un champ retiré du back
   passerait inaperçu.
 
-Ces fichiers sont générés : ne jamais les modifier à la main.
+`scripts/api-types.mjs` traduit ensuite cette copie en types. Il ne connaît que
+les mots-clés que le back emploie aujourd'hui : un nouveau (`enum`…) arrête la
+commande avec son nom, au lieu de donner un type faux. L'ajouter alors à `toType`.
 
-## Ce que la comparaison ne voit pas
+Ces fichiers sont générés : ne jamais les modifier à la main. `api:check` le
+verrait.
+
+## Ce que ces contrôles ne voient pas
 
 - **Un `null` que l'API n'enverrait pas** : `"imageUrl": null` est accepté au
   premier niveau, alors que l'API omet le champ.

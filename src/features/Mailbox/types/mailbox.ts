@@ -1,36 +1,22 @@
+import type { ApiResponse } from "@/lib/api/apiResponses";
+
 // Un membre de la messagerie. `username` vaut `null` tant que son pseudo
-// n'est pas arrivé dans service_community. Ni avatar ni rôles.
-export interface MailboxMember {
-  userAccountId: string;
-  username: string | null;
-}
+// n'est pas arrivé dans service_community.
+export type MailboxMember = SentMessage["recipients"][number];
 
 // `deleted` est la corbeille : le message y reste jusqu'à sa suppression.
 export type MessageState = "unread" | "read" | "archived" | "deleted";
 
-// La copie d'un message dans la boîte de son destinataire.
-export interface ReceivedMessage {
-  id: string;
+// La copie d'un message dans la boîte de son destinataire. `sender` est absent
+// quand le compte de l'auteur a été supprimé.
+export interface ReceivedMessage extends ApiResponse<"GET /community/mailbox/received/{id}"> {
+  // Le schéma dit seulement `string`.
   state: MessageState;
-  subject: string;
-  body: string;
-  // Absent quand le compte de l'auteur a été supprimé.
-  sender?: MailboxMember | null;
-  createdAt: string;
-  updatedAt: string;
 }
 
-export interface SentMessage {
-  id: string;
-  subject: string;
-  body: string;
-  recipients: MailboxMember[];
-  createdAt: string;
-}
+export type SentMessage = ApiResponse<"POST /community/mailbox/sent">;
 
-export interface MessageCount {
-  count: number;
-}
+export type MessageCount = ApiResponse<"GET /community/mailbox/received/count">;
 
 export interface SentMessageCreatePayload {
   recipientIds: string[];

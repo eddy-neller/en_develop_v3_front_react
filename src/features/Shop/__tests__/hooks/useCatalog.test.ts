@@ -20,6 +20,7 @@ import rawProduct from "@/features/Shop/__tests__/fixtures/product.json";
 import rawProducts from "@/features/Shop/__tests__/fixtures/products.json";
 import type {
   ShopCategory,
+  ShopCategorySummary,
   ShopProductDetail,
   ShopProductSummary,
 } from "@/features/Shop/types/catalog";
@@ -39,7 +40,7 @@ const mockGetProducts = getProducts as Mock;
 
 describe("useCatalog hooks", () => {
   const category = rawCategory as ShopCategory;
-  const categories = rawCategories as ShopCategory[];
+  const categories = rawCategories as ShopCategorySummary[];
   const product = rawProduct as ShopProductDetail;
   const products: PaginatedResult<ShopProductSummary> = {
     items: rawProducts,

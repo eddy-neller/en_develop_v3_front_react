@@ -1,102 +1,29 @@
-// Auteur en bref (pseudo seul). `null` une fois son compte supprimé ;
-// `username` absent tant que son profil n'est pas arrivé dans le service.
-export interface ForumMember {
-  userAccountId: string;
-  username?: string | null;
-}
+import type { ApiListItem, ApiResponse } from "@/lib/api/apiResponses";
 
-// Auteur sous un message : son profil public et son nombre de messages. Ni
-// avatar ni rôles, que service_community ne connaît pas.
-export interface ForumPostAuthor extends ForumMember {
-  quote?: string | null;
-  signature?: string | null;
-  userbarUrl?: string | null;
-  nbPost?: number | null;
-}
+// Auteur en bref. `username` vaut `null` tant que son profil n'est pas arrivé
+// dans le service.
+export type ForumMember = NonNullable<ForumTopic["member"]>;
+
+// Auteur sous un message : son profil public et son nombre de messages.
+export type ForumPostAuthor = NonNullable<ForumPost["member"]>;
 
 // Dernier message d'une catégorie et de ses sous-catégories.
-export interface ForumCategoryLastPost {
-  id: string;
-  topicId: string;
-  topicTitle: string;
-  createdAt: string;
-  member?: ForumMember | null;
-}
+export type ForumCategoryLastPost = NonNullable<ForumCategory["lastPost"]>;
 
 // Sous-catégorie, comme la renvoie la liste (les thèmes d'en_develop).
-export interface ForumSubcategory {
-  id: string;
-  name: string;
-  slug: string;
-  description?: string | null;
-  position: number;
-  nbTopic: number;
-  nbPost: number;
-  lastPost?: ForumCategoryLastPost | null;
-}
+export type ForumSubcategory = ForumCategory["children"][number];
 
 // Catégorie : une racine ou une sous-catégorie d'une racine (deux niveaux).
 // Les compteurs `nbTopic`/`nbPost` sont ceux de la catégorie seule ;
 // `nbTopicTotal`/`nbPostTotal` et `lastPost` comptent ses sous-catégories.
-export interface ForumCategory {
-  id: string;
-  parentId?: string | null;
-  name: string;
-  slug: string;
-  description?: string | null;
-  position: number;
-  nbTopic: number;
-  nbPost: number;
-  nbTopicTotal: number;
-  nbPostTotal: number;
-  lastPost?: ForumCategoryLastPost | null;
-  children: ForumSubcategory[];
-  createdAt: string;
-  updatedAt: string;
-}
+export type ForumCategory = ApiListItem<"GET /community/forum/categories">;
 
-export interface ForumTopicLastPost {
-  id: string;
-  createdAt: string;
-  member?: ForumMember | null;
-}
+// `nbPost` compte le message initial, `initialPost` est absent des listes, et
+// `member` l'est une fois le compte de l'auteur supprimé.
+export type ForumTopic = ApiResponse<"GET /community/forum/topics/{id}">;
 
-export interface ForumInitialPost {
-  id: string;
-  content: string;
-  member?: ForumPostAuthor | null;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface ForumTopic {
-  id: string;
-  categoryId: string;
-  title: string;
-  slug: string;
-  pinned: boolean;
-  closed: boolean;
-  // Messages du sujet, message initial compris.
-  nbPost: number;
-  nbView: number;
-  member?: ForumMember | null;
-  lastPost?: ForumTopicLastPost | null;
-  // Avec le seul sujet, absent des listes.
-  initialPost?: ForumInitialPost | null;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface ForumPost {
-  id: string;
-  topicId: string;
-  content: string;
-  // Le message qui ouvre le sujet : il ne se supprime pas.
-  initial: boolean;
-  member?: ForumPostAuthor | null;
-  createdAt: string;
-  updatedAt: string;
-}
+// `initial` : le message qui ouvre le sujet, qui ne se supprime pas.
+export type ForumPost = ApiResponse<"GET /community/forum/posts/{id}">;
 
 export interface ForumTopicCreatePayload {
   categoryId: string;

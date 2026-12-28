@@ -1,3 +1,5 @@
+import type { ApiResponse } from "@/lib/api/apiResponses";
+
 export type LangCode = "EN" | "FR";
 
 export interface LoginCredentials {
@@ -5,14 +7,8 @@ export interface LoginCredentials {
   password: string;
 }
 
-// Réponse de `POST /auth/login`. Seul `accessToken` sert : le front ne
-// renouvelle pas la session.
-export interface LoginResponse {
-  accessToken: string;
-  refreshToken: string;
-  tokenType: string;
-  expiresIn: number;
-}
+// Seul `accessToken` sert : le front ne renouvelle pas la session.
+export type LoginResponse = ApiResponse<"POST /auth/login">;
 
 export interface JwtPayload {
   sub: string;

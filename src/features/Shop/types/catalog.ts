@@ -1,36 +1,14 @@
-import { BaseCategory } from "@/lib/utils/category-tree";
+import type { ApiListItem, ApiResponse } from "@/lib/api/apiResponses";
 
-export interface ShopCategory extends BaseCategory {
-  description?: string | null;
-  slug: string;
-  nbProduct: number;
-  level?: number;
-  parent?: string | ShopCategory;
-  children?: ShopCategory[];
-}
+// Catégorie telle que la liste la renvoie.
+export type ShopCategorySummary = ApiListItem<"GET /shop/categories">;
 
-export interface ShopProductSummary {
-  id: string;
-  title: string;
-  price: number;
-  slug: string;
-  imageUrl?: string | null;
-  createdAt: string;
-}
+// Une catégorie lue seule porte aussi sa description et sa place dans l'arbre.
+export type ShopCategory = ApiResponse<"GET /shop/categories/{id}">;
 
-export interface ShopProductDetail extends ShopProductSummary {
-  subtitle: string;
-  description: string;
-}
+export type ShopProductSummary = ApiListItem<"GET /shop/products">;
 
-export interface Product {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-  category: string;
-}
+export type ShopProductDetail = ApiResponse<"GET /shop/products/{id}">;
 
 export interface CategoryListParams {
   level?: number;

@@ -1,47 +1,18 @@
-import type { BaseCategory } from "@/lib/utils/category-tree";
+import type { ApiListItem, ApiResponse } from "@/lib/api/apiResponses";
 
-export interface GalleryCategoryRef {
-  id: string;
-  title: string;
-  slug: string;
-}
+// Catégorie telle que la liste la renvoie. `level` vaut 0 et `parentId` est
+// absent à la racine ; `nbImage` compte la catégorie seule, `nbImageTotal` toute sa
+// branche, `nbChildren` ses sous-catégories directes.
+export type GalleryCategorySummary =
+  ApiListItem<"GET /community/gallery/categories">;
 
-// Catégorie telle que la liste la renvoie.
-export interface GalleryCategorySummary extends BaseCategory {
-  slug: string;
-  // Absent pour une catégorie racine.
-  parentId?: string;
-  // 0 pour une catégorie racine.
-  level: number;
-  // Images rangées directement dans la catégorie.
-  nbImage: number;
-  // Images de toute la branche, la catégorie comprise.
-  nbImageTotal: number;
-  // Sous-catégories directes.
-  nbChildren: number;
-  createdAt: string;
-}
+// Une catégorie lue seule porte sa description et sa place dans l'arbre
+// (`ancestors` va de la racine au parent).
+export type GalleryCategory =
+  ApiResponse<"GET /community/gallery/categories/{id}">;
 
-// Une catégorie lue seule porte sa description et sa place dans l'arbre.
-export interface GalleryCategory extends GalleryCategorySummary {
-  description?: string;
-  // De la racine au parent.
-  ancestors: GalleryCategoryRef[];
-  children: GalleryCategoryRef[];
-  updatedAt: string;
-}
-
-export interface GalleryImage {
-  id: string;
-  categoryId: string;
-  imageUrl: string;
-  width: number;
-  height: number;
-  // Poids du fichier, en octets.
-  weight: number;
-  nbView: number;
-  createdAt: string;
-}
+// `weight` : le poids du fichier, en octets.
+export type GalleryImage = ApiListItem<"GET /community/gallery/images">;
 
 export interface GalleryCategoryListParams {
   level?: number;

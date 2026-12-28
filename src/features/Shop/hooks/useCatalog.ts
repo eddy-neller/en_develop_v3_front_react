@@ -7,6 +7,7 @@ import {
 } from "@/features/Shop/lib/api/catalog";
 import type {
   ShopCategory,
+  ShopCategorySummary,
   ShopProductDetail,
   ShopProductSummary,
 } from "@/features/Shop/types/catalog";
@@ -37,7 +38,7 @@ export const useCategories = () => {
     order: { title: "asc" as const },
   };
 
-  return useQuery<ShopCategory[]>({
+  return useQuery<ShopCategorySummary[]>({
     queryKey: shopKeys.categories(params),
     queryFn: () => getCategories(params),
   });

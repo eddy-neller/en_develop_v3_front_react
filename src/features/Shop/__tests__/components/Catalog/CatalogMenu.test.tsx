@@ -5,7 +5,7 @@ import CatalogMenu from "@/features/Shop/components/Catalog/CatalogMenu";
 import { useCategories } from "@/features/Shop/hooks/useCatalog";
 import { useCatalogContext } from "@/features/Shop/contexts/CatalogContext";
 import rawCategories from "@/features/Shop/__tests__/fixtures/categories.json";
-import type { ShopCategory } from "@/features/Shop/types/catalog";
+import type { ShopCategorySummary } from "@/features/Shop/types/catalog";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 import { expectSpinnerWhileLoading } from "@/lib/utils/tests/base-tests";
 
@@ -22,7 +22,7 @@ const mockUseCatalogContext = useCatalogContext as Mock;
 const setSelectedCategoryId = vi.fn();
 
 describe("CatalogMenu", () => {
-  const categories = rawCategories as ShopCategory[];
+  const categories = rawCategories as ShopCategorySummary[];
 
   beforeEach(() => {
     vi.clearAllMocks();

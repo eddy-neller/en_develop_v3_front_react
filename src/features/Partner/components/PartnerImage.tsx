@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { resolveStaticUrl } from "@/lib/utils/url";
 
 interface PartnerImageProps {
-  readonly imageUrl: string | null;
+  readonly imageUrl?: string | null;
   readonly alt: string;
   // Image entière (la fiche), au lieu d'être recadrée en 4/3 pour la grille.
   readonly whole?: boolean;

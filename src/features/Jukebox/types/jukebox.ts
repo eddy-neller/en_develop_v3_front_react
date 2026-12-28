@@ -1,49 +1,20 @@
-import type { BaseCategory } from "@/lib/utils/category-tree";
+import type { ApiListItem, ApiResponse } from "@/lib/api/apiResponses";
 
-export interface JukeboxCategoryRef {
-  id: string;
-  title: string;
-  slug: string;
-}
+// Catégorie telle que la liste la renvoie. `level` vaut 0 et `parentId` est
+// absent à la racine ; `nbSong` compte la catégorie seule, `nbSongTotal` toute sa
+// branche, `nbChildren` ses sous-catégories directes.
+export type JukeboxCategorySummary =
+  ApiListItem<"GET /community/jukebox/categories">;
 
-// Catégorie telle que la liste la renvoie.
-export interface JukeboxCategorySummary extends BaseCategory {
-  slug: string;
-  // Absent pour une catégorie racine.
-  parentId?: string;
-  // 0 pour une catégorie racine.
-  level: number;
-  // Morceaux rangés directement dans la catégorie.
-  nbSong: number;
-  // Morceaux de toute la branche, la catégorie comprise.
-  nbSongTotal: number;
-  // Sous-catégories directes.
-  nbChildren: number;
-  createdAt: string;
-}
+// Une catégorie lue seule porte sa description et sa place dans l'arbre
+// (`ancestors` va de la racine au parent).
+export type JukeboxCategory =
+  ApiResponse<"GET /community/jukebox/categories/{id}">;
 
-// Une catégorie lue seule porte sa description et sa place dans l'arbre.
-export interface JukeboxCategory extends JukeboxCategorySummary {
-  description?: string;
-  // De la racine au parent.
-  ancestors: JukeboxCategoryRef[];
-  children: JukeboxCategoryRef[];
-  updatedAt: string;
-}
-
-export interface JukeboxSong {
-  id: string;
-  categoryId: string;
-  title: string;
-  songUrl: string;
-  // « MM:SS » ; les minutes ne s'arrêtent pas à 59.
-  duration: string;
-  msDuration: number;
-  // Poids du fichier, en octets.
-  weight: number;
-  nbListen: number;
-  createdAt: string;
-}
+// `weight` : le poids du fichier, en octets. `duration` : « MM:SS », dont les
+// minutes ne s'arrêtent pas à 59.
+export type JukeboxSong =
+  ApiListItem<"GET /community/jukebox/categories/{id}/songs">;
 
 export interface JukeboxCategoryListParams {
   level?: number;

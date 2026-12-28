@@ -5,17 +5,17 @@ import mockShopCategories from "@/features/Shop/__tests__/fixtures/categories.js
 import rawTranslatedCategories from "@/features/Shop/__tests__/fixtures/categories-fr.json";
 import rawChildCategories from "@/features/Shop/__tests__/fixtures/categories-children.json";
 import rawTranslatedChildCategories from "@/features/Shop/__tests__/fixtures/categories-children-fr.json";
-import type { ShopCategory } from "@/features/Shop/types/catalog";
+import type { ShopCategorySummary } from "@/features/Shop/types/catalog";
 import { renderComponentQuery } from "@/lib/utils/tests/renderComponent";
 
-const mockRawCategories = vi.fn<() => ShopCategory[]>();
+const mockRawCategories = vi.fn<() => ShopCategorySummary[]>();
 const mockGetCategoryChildren = vi.fn();
 const onSelectCategory = vi.fn();
-const countProducts = (category: ShopCategory) => category.nbProduct;
+const countProducts = (category: ShopCategorySummary) => category.nbProduct;
 
 describe("CategoryMenu", () => {
-  const shopCategories: ShopCategory[] = mockShopCategories;
-  const translatedCategories = rawTranslatedCategories as ShopCategory[];
+  const shopCategories: ShopCategorySummary[] = mockShopCategories;
+  const translatedCategories = rawTranslatedCategories as ShopCategorySummary[];
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -79,7 +79,7 @@ describe("CategoryMenu", () => {
 
   it("loads and renders child categories when a category is expanded once", async () => {
     const parentCategory = shopCategories[0];
-    const childCategories = rawChildCategories as ShopCategory[];
+    const childCategories = rawChildCategories as ShopCategorySummary[];
 
     mockGetCategoryChildren.mockResolvedValue(childCategories);
     setup();
@@ -216,7 +216,7 @@ describe("CategoryMenu", () => {
         onSelectCategory={onSelectCategory}
       />
     );
-    const expand = ({ title }: ShopCategory) =>
+    const expand = ({ title }: ShopCategorySummary) =>
       user.click(
         screen.getByRole("button", { name: `Expand category ${title}` })
       );

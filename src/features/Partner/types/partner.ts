@@ -1,22 +1,8 @@
-export interface PartnerSummary {
-  id: string;
-  title: string;
-  slug: string;
-  nbClic: number;
-  imageUrl: string | null;
-  createdAt: string;
-  published?: boolean;
-  userAccountId?: string;
-}
+import type { ApiListItem, ApiResponse } from "@/lib/api/apiResponses";
 
-export interface Partner extends PartnerSummary {
-  url: string;
-  description: string;
-  updatedAt: string;
-  translations?: {
-    description: { en: string; fr?: string };
-  };
-}
+export type PartnerSummary = ApiListItem<"GET /community/partners">;
+
+export type Partner = ApiResponse<"GET /community/partners/{id}">;
 
 export interface PartnerCreatePayload {
   title: string;

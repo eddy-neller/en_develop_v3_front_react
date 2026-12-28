@@ -116,7 +116,8 @@ npm run test:ci      # Vitest single run, whole suite (run it before pushing)
 npm run test:staged  # Tests related to the staged files (pre-commit hook)
 npm run test:cov     # Coverage: summary, HTML report → coverage/, thresholds
 npm run test-ui      # Vitest UI
-npm run api:schema   # Copy the response schemas of the back (needs its stack)
+npm run api:schema   # Copy the response schemas of the back, generate their types
+                     # (needs its stack)
 npm run api:check    # Fail if the back changed since that copy
 npm run e2e          # Playwright end-to-end suite (needs the back_php stack)
 npm run e2e:pages    # Playwright tour of every page (needs the back_php stack)
@@ -389,6 +390,13 @@ through `VITE_API_URL` / `VITE_STATIC_URL` (directly or via `httpClient` /
   extend it (`interface LoadingButtonProps extends ButtonProps`) rather than
   intersect it: `extends` rejects an incompatible property at the declaration,
   whereas `&` silently turns it into `never`.
+- **Response types are generated**: never write by hand the shape of what the
+  API returns. Name it in the feature's `types/` from its request:
+  `ApiResponse<"GET /shop/products/{id}">`, `ApiListItem<"GET /shop/products">`
+  (`@/lib/api/apiResponses`, written by `npm run api:schema`, never edited). To
+  narrow a field the schema only calls `string`, extend it
+  (`interface Contact extends ApiResponse<…> { state: ContactState }`). A list
+  and a detail are two types. See `docs/api-schema.md`.
 - **Payloads stay separate from domain models**: always declare a request
   payload (`XxxCreatePayload`, `XxxUpdatePayload`, …) as its own interface,
   independent of the "pure" domain type it creates or updates (`ShopAddress`).
@@ -1116,9 +1124,9 @@ Conventions:
 The schemas in `src/lib/utils/tests/apiSchema/` are copied from the back
 (`/api/docs.jsonopenapi` of each service, dev only): never edit them. After a
 change in the back, run `npm run api:schema`, read `git diff` (it shows what
-changed in the API), then fix the fixtures and types the test points at.
-Fields the API leaves out when they are null are optional there: type them
-`field?: T | null`.
+changed in the API), then fix the code `npm run typecheck` points at and the
+fixtures the test points at. Fields the API leaves out when they are null are
+optional there (`field?: T | null`).
 How it works, how to read a failure and what it misses: `docs/api-schema.md`.
 
 Ad hoc literals that are *not* domain models — a props override, a payload sent

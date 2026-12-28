@@ -12,4 +12,5 @@ export const viewerAuthor = (
   quote: member?.quote ?? null,
   signature: member?.signature ?? null,
   userbarUrl: member?.userbarUrl ?? null,
+  nbPost: null,
 });
