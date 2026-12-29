@@ -1249,12 +1249,14 @@ fills the `.npm/` cache, keyed on `package-lock.json`), then `lint`,
   (`vitest run --shard=$CI_NODE_INDEX/$CI_NODE_TOTAL`). The runners have
   2 vCPU, so the suite is CPU-bound: add shards rather than expect a faster
   single job.
-- **`main`**: `coverage` runs the full suite once with coverage
+- **`main`, started by hand** (`glab ci run -b main`): `coverage` runs the full
+  suite once with coverage
   (`npm run test:cov --ignore-scripts`: the flag skips `pretest:cov`, since the
   `typecheck` job already ran it) and uploads `coverage/` as an artifact.
 
 `workflow:rules` keep one pipeline per change: once a branch has an open MR,
-only the MR pipeline runs. A change that touches no code or config file (only
+only the MR pipeline runs, and a merge starts none on `main`: it is a
+fast-forward, the commit was already tested. A change that touches no code or config file (only
 `*.md`, images…) starts no pipeline at all; extend the `changes` pattern in
 `.gitlab-ci.yml` if a new kind of file must be checked. A newer push cancels
 the running pipeline (`interruptible`).

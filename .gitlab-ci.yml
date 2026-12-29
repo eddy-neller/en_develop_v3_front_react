@@ -19,9 +19,11 @@ workflow:
       when: never
     - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
       when: never
-    # `main` : comparé au commit précédent.
+    # `main` : rien après un merge. C'est une avance rapide, le commit a déjà été
+    # testé dans sa MR. Se lance à la main : `glab ci run -b main`.
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+      when: never
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      changes: *code_changes
     # Autres branches : comparées à `main`. Sans `compare_to`, `changes` vaut
     # toujours vrai au premier push d'une branche, même si elle ne touche que
     # de la doc.
@@ -83,8 +85,8 @@ test:
   rules:
     - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
 
-# `main` : suite complète avec couverture, publiée en artefact. Personne
-# n'attend ce pipeline : le commit a déjà été testé dans sa MR (fast-forward).
+# `main`, pipeline lancé à la main : suite complète avec couverture, publiée en
+# artefact.
 coverage:
   stage: test
   needs: [install]

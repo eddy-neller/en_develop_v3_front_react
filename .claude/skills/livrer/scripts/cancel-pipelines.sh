@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Annule les pipelines en cours ou en attente des refs donnees, tant que les credits CI manquent.
 #
-# Usage : cancel-pipelines.sh <ref>…   (ex. feat/survey refs/merge-requests/31/head main)
+# Usage : cancel-pipelines.sh <ref>…   (ex. feat/survey refs/merge-requests/31/head)
 #
-# Une pipeline met quelques secondes a apparaitre (MR creee, merge sur main) : le script observe
+# Une pipeline met quelques secondes a apparaitre (MR creee) : le script observe
 # les refs pendant GRACE secondes et annule tout ce qui demarre. `ci.skip` au push ne suffit pas :
-# il n'empeche ni la pipeline de la MR, ni celle de main apres le merge. Sans quota, une pipeline
+# il n'empeche pas la pipeline de la MR. Sans quota, une pipeline
 # peut aussi finir d'elle-meme en `failed` (`ci_quota_exceeded`) sans qu'aucun job ne tourne.
 #
 # Un seul appel par ref et par tour : l'API de GitLab repond 429 au-dela de quelques appels par

@@ -36,9 +36,9 @@ pas pour la suivante.
 ## État de la CI
 
 **Depuis le 14/12/2026, le projet n'a plus de minutes CI.** Par défaut, aucune pipeline ne doit
-tourner : on pousse avec `-o ci.skip`, on annule celles qui démarrent quand même (pipeline de la
-MR, pipeline de `main` après le merge), et on merge avec `--auto-merge=false` (sinon glab attend
-une pipeline). Le projet n'exige pas de pipeline verte pour merger. Le hook `pre-commit` (lint,
+tourner : on pousse avec `-o ci.skip`, on annule celle que la MR démarre quand même, et on
+merge avec `--auto-merge=false` (sinon glab attend une pipeline). Le merge, lui, n'en lance aucune
+sur `main` (`workflow:rules`). Le projet n'exige pas de pipeline verte pour merger. Le hook `pre-commit` (lint,
 types, tests) et l'étape 2 tiennent lieu de contrôle.
 
 Quand l'utilisateur dit que les crédits sont revenus, utiliser `/livrer ci` et mettre cette
@@ -175,7 +175,7 @@ Sans CI, annuler la pipeline que la MR déclenche (`ci.skip` ne l'empêche pas) 
 ```
 
 Le script observe GitLab une cinquantaine de secondes et n'a le plus souvent rien à annuler : le
-lancer **en arrière-plan**, ici comme après le merge, et rendre compte de la MR sans l'attendre.
+lancer **en arrière-plan** et rendre compte de la MR sans l'attendre.
 N'y revenir que s'il sort en code 1.
 
 Sans quota, cette pipeline peut aussi finir d'elle-même en `failed` avant d'être annulée, tous ses
@@ -222,7 +222,7 @@ qu'afficher l'état : une MR encore `unchecked` partirait sans contrôle. Le scr
 
 | Code | Sens                                       | Suite                                                                                                                                                                                                |
 | ---- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0    | mergée                                     | sans CI : `cancel-pipelines.sh main` en arrière-plan ; MR suivante, puis étape 9                                                                                                                     |
+| 0    | mergée                                     | MR suivante, puis étape 9                                                                                                                                                                            |
 | 1    | non fusionnable — le script affiche l'état | `need_rebase` : retour à l'étape 5 (rebase, force-push avec `ci.skip`, annuler la pipeline de la MR), puis relancer le script. Autre état (`conflict`, `ci_still_running`…) : s'arrêter et expliquer |
 | 2    | la MR ne porte pas le commit poussé        | s'arrêter : un push est arrivé entre-temps, ou n'est pas parti                                                                                                                                       |
 | 3    | merge refusé ou non confirmé               | montrer la sortie, s'arrêter                                                                                                                                                                         |
