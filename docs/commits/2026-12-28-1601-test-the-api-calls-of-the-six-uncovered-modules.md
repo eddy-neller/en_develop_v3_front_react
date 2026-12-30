@@ -31,4 +31,4 @@ suivant le supprime.
 
 ---
 
-[index](README.md) · [suivant →](2026-12-28-1603-remove-the-unused-refreshtoken-call-and-fix-the-login-type.md)
+[← précédent](2026-12-27-1452-ask-before-leaving-a-form-that-has-been-started.md) · [index](README.md) · [suivant →](2026-12-28-1603-remove-the-unused-refreshtoken-call-and-fix-the-login-type.md)
