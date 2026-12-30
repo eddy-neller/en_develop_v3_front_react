@@ -1,6 +1,6 @@
 # Commits expliqués — front_react
 
-Un fichier par commit de 2026 : le problème de départ, ce qui change fichier par fichier, ce que les
+Un fichier par commit : le problème de départ, ce qui change fichier par fichier, ce que les
 tests prouvent, et le piège à connaître. À lire dans l'ordre : beaucoup de commits s'appuient sur le précédent.
 
 Chaque page décrit le code **au moment du commit**. Pour l'état actuel, le code et `AGENTS.md` font foi.
@@ -13,7 +13,7 @@ Chaque page décrit le code **au moment du commit**. Pour l'état actuel, le cod
 | [Juillet 2026](#juillet-2026)     | 2       |
 | [Septembre 2026](#septembre-2026) | 7       |
 | [Novembre 2026](#novembre-2026)   | 6       |
-| [Décembre 2026](#décembre-2026)   | 380     |
+| [Décembre 2026](#décembre-2026)   | 381     |
 
 ## Avril 2026
 
@@ -576,3 +576,9 @@ Chaque page décrit le code **au moment du commit**. Pour l'état actuel, le cod
 | Heure | Commit                                                                                                                    | Ce qu'il change                                                       |
 | ----- | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | 13:13 | [Lancer la pipeline avant un merge, pas après](2026-12-29-1313-run-the-pipeline-before-a-merge-not-after-it.md) `9556c05` | Le commit qui arrive sur main a déjà été testé dans sa merge request. |
+
+### Mercredi 30 décembre 2026
+
+| Heure | Commit                                                                                                                    | Ce qu'il change                             |
+| ----- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| 20:18 | [Exiger une page par commit avant de pousser](2026-12-30-2018-require-a-page-for-every-commit-before-a-push.md) `0fa8597` | Écrite d'office, et vérifiée par `/livrer`. |

@@ -35,4 +35,4 @@ La mesure de couverture ne tourne que sur `main`. Elle se lance donc maintenant 
 
 ---
 
-[← précédent](2026-12-28-1923-use-the-generated-types-for-the-api-responses.md) · [index](README.md)
+[← précédent](2026-12-28-1923-use-the-generated-types-for-the-api-responses.md) · [index](README.md) · [suivant →](2026-12-30-2018-require-a-page-for-every-commit-before-a-push.md)
