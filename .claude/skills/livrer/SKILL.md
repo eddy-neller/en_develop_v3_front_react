@@ -11,7 +11,7 @@ MR, mergée en **avance rapide** (`merge_method: ff`, sans squash) : une branche
 `main` doit être rebasée avant le merge.
 
 ```
-1. état des lieux → 2. vérifier → 3. découpage ⏸ validation → 4. commits → 5. push
+1. état des lieux → 2. vérifier → 3. découpage ⏸ validation → 4. commits + pages → 5. push
 → 6. MR → 7. pipeline → 8. merge ⏸ (sauf argument `merge`) → 9. ménage
 ```
 
@@ -120,6 +120,13 @@ Pour chaque commit validé, dans l'ordre :
 4. Hook rouge : s'arrêter, montrer, corriger, et reproposer ; `--no-verify` interdit, jamais
    `--amend` sur un commit déjà poussé sans le dire.
 
+### Les pages des commits
+
+Chaque commit de la branche a sa page dans `docs/commits/`, y compris ceux faits avant ce skill ou à
+la main par l'utilisateur. Écrire celles qui manquent avec `/explain-changes` (« Une page par
+commit »), et les committer ensemble, en dernier. Ce commit suit toujours : il n'a pas à figurer dans
+le découpage soumis à validation.
+
 ## 5. Pousser
 
 1. `git fetch -q -p` puis `git rev-list --count HEAD..origin/main`. Si `main` a avancé (le merge
@@ -133,7 +140,18 @@ Pour chaque commit validé, dans l'ordre :
      commits de la base, déjà dans `main` ; vérifier que `git log --oneline origin/main..HEAD` ne
      montre plus que les siens.
      Conflit de rebase : s'arrêter et montrer.
-2. Pousser, en filtrant la sortie (`2>&1 | grep -E 'merge_requests|->|error|rejected'`) :
+     Un conflit de rebase limité à `docs/commits/` se résout avec `pages.py sync`.
+
+2. **Vérifier les pages**, après le rebase et avant tout push :
+
+   ```bash
+   ~/.claude/skills/explain-changes/scripts/pages.py check   # code 1 : on ne pousse pas
+   ```
+
+   « sans page » : l'écrire (étape 4). « hash périmé » : le rebase a changé les hash ; lancer
+   `pages.py sync`, relire les pages qu'il signale, committer `docs/commits/`, et revérifier.
+
+3. Pousser, en filtrant la sortie (`2>&1 | grep -E 'merge_requests|->|error|rejected'`) :
    - sans CI (défaut) : `git push -u -o ci.skip origin <branche>` ;
    - `/livrer ci` : `git push -u origin <branche>`.
 
