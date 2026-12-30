@@ -1,23 +1,56 @@
-# Tester la session dans un vrai navigateur
+# Tester la connexion dans un vrai navigateur
 
 > `34dfb1f` · _Add a Playwright end-to-end suite for the auth session_
-> dimanche 20 décembre 2026, 21:06 · 17 fichiers, +775 −4 · sur `main`
+> dimanche 20 décembre 2026, 21:06 · 17 fichiers, +775 −4
 
 ## En bref
 
-Le faux navigateur des tests ne sait pas ouvrir deux onglets, ni parler au vrai serveur. Cette suite le fait. Elle demande la
-pile PHP en marche.
+Les tests habituels tournent dans un faux navigateur, avec une fausse API. Ils ne savent rien de plusieurs onglets, d'un vrai refus de
+l'API ou de la barre d'adresse. Or la session vient d'être entièrement remplacée.
 
-## Les tests
+```text
+npm run e2e → Vite (port 4300) → passerelle (20800) → service des comptes
+      └─ un vrai Chromium
+```
 
-| Cas                            | Ce qu'il prouve                             |
-| ------------------------------ | ------------------------------------------- |
-| visiteur sur une page réservée | renvoyé, et l'API n'est même pas interrogée |
-| jeton expiré ou refusé         | oublié                                      |
-| deux onglets                   | l'un suit l'autre                           |
-| changement de compte           | rien du précédent                           |
+## Fichier par fichier
 
-Chaque garde a été cassée exprès, pour vérifier que les tests le voient.
+### `playwright.config.ts` _(nouveau)_
+
+Un seul test à la fois : ils partagent les mêmes comptes. Chaque échec garde une trace rejouable.
+
+### `e2e/auth.setup.ts` _(nouveau)_
+
+Il passe en premier, vérifie que l'API répond, et enregistre une session par rôle. Les autres tests **repartent** de cette session. Ce
+n'est pas qu'une question de vitesse : la passerelle n'accepte que dix connexions par minute.
+
+### `e2e/support/fixtures.ts` _(nouveau)_
+
+Les gestes communs. Si la limite est quand même atteinte, il attend le temps indiqué par le serveur, puis recommence.
+
+### `e2e/auth/*.spec.ts` _(nouveaux)_
+
+| Fichier       | Ce qu'il prouve                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| `session`     | la session survit à un rechargement ; la déconnexion efface tout                             |
+| `guards`      | chaque page réservée renvoie à la connexion ; un visiteur ne déclenche **aucun** appel privé |
+| `accounts`    | changer de compte change les droits ; deux onglets se suivent, deux navigateurs non          |
+| `token-scope` | le jeton ne part que vers l'API, et n'apparaît ni dans l'adresse ni dans la page             |
+
+### `.env.e2e.dist` _(nouveau)_
+
+Un modèle **vide**. Les comptes sont dans un fichier ignoré par git.
+
+## Des tests testés
+
+Chaque protection a été retirée exprès. Sans la porte des pages réservées, huit tests échouent.
+
+Le cas des onglets montre pourquoi c'est utile. Le second onglet se déconnectait bien… mais parce que sa propre requête était refusée,
+pas parce qu'il suivait l'autre. Le test **coupe donc son API** : il ne lui reste que la synchronisation.
+
+## Quand les lancer
+
+Ni à chaque commit, ni dans la CI, qui n'a pas la pile. Il faut y penser avant de livrer un changement de connexion ou de routes.
 
 ---
 
