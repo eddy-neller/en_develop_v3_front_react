@@ -13,7 +13,7 @@ Chaque page décrit le code **au moment du commit**. Pour l'état actuel, le cod
 | [Juillet 2026](#juillet-2026)     | 2       |
 | [Septembre 2026](#septembre-2026) | 7       |
 | [Novembre 2026](#novembre-2026)   | 6       |
-| [Décembre 2026](#décembre-2026)   | 381     |
+| [Décembre 2026](#décembre-2026)   | 382     |
 
 ## Avril 2026
 
@@ -582,3 +582,9 @@ Chaque page décrit le code **au moment du commit**. Pour l'état actuel, le cod
 | Heure | Commit                                                                                                                    | Ce qu'il change                             |
 | ----- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | 20:18 | [Exiger une page par commit avant de pousser](2026-12-30-2018-require-a-page-for-every-commit-before-a-push.md) `0fa8597` | Écrite d'office, et vérifiée par `/livrer`. |
+
+### Jeudi 31 décembre 2026
+
+| Heure | Commit                                                                                                     | Ce qu'il change                                                                           |
+| ----- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 17:54 | [La page d'un commit part dans ce commit](2026-12-31-1754-keep-the-page-of-a-commit-inside-that-commit.md) | Plus jamais de commit à part pour les pages : chacune rejoint le commit qu'elle explique. |

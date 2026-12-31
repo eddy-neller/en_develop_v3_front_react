@@ -1284,11 +1284,11 @@ Same policy as the PHP backend (`back_php/AGENTS.md`).
   characters**, sentence case, no conventional-commit prefix, no trailing
   period (e.g. `Add …`, `Fix …`, `Refactor …`, `Memoize cart context value`).
   Use the body for context, breaking changes and design decisions.
-- **Commit pages**: every commit has its page in `docs/commits/`, saying what it
-  changes and why, in plain French. Write it with the `/explain-changes` skill
-  ("Une page par commit") once the commits are made and **before handing back**,
-  without waiting to be asked. The pages of a branch go together in a last commit
-  (`Explain …`), which has no page itself. `/livrer` does not push while one is
+- **Commit pages**: every commit contains its page in `docs/commits/`, saying
+  what it changes and why, in plain French. Write it with the `/explain-changes`
+  skill ("Une page par commit") right after the commit and **before handing
+  back**, without waiting to be asked; it joins that commit with `--amend`.
+  **Never commit a page on its own.** `/livrer` does not push while one is
   missing.
 - **Push**: `git ps && git f` (push to `origin`, then fetch with prune).
 - **Remote**: GitLab (`origin`) is the only remote. GitHub is fed by the GitLab

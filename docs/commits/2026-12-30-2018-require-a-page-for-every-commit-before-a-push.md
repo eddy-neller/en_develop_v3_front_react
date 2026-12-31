@@ -31,4 +31,4 @@ commit, et les pages citeraient l'ancien. Le contrôle passe donc **après** ce 
 
 ---
 
-[← précédent](2026-12-29-1313-run-the-pipeline-before-a-merge-not-after-it.md) · [index](README.md)
+[← précédent](2026-12-29-1313-run-the-pipeline-before-a-merge-not-after-it.md) · [index](README.md) · [suivant →](2026-12-31-1754-keep-the-page-of-a-commit-inside-that-commit.md)

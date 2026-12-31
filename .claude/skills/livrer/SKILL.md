@@ -122,10 +122,11 @@ Pour chaque commit validé, dans l'ordre :
 
 ### Les pages des commits
 
-Chaque commit de la branche a sa page dans `docs/commits/`, y compris ceux faits avant ce skill ou à
-la main par l'utilisateur. Écrire celles qui manquent avec `/explain-changes` (« Une page par
-commit »), et les committer ensemble, en dernier. Ce commit suit toujours : il n'a pas à figurer dans
-le découpage soumis à validation.
+Chaque commit de la branche **contient** sa page dans `docs/commits/`, y compris ceux faits avant ce
+skill ou à la main par l'utilisateur. L'écrire avec `/explain-changes` (« Une page par commit ») juste
+après le commit, avant de passer au suivant : `pages.py add` la met dans ce commit par `--amend`, ce
+qui relance le hook. **Jamais de commit à part pour les pages.** Elles n'ont pas à figurer dans le
+découpage soumis à validation.
 
 ## 5. Pousser
 
@@ -140,7 +141,8 @@ le découpage soumis à validation.
      commits de la base, déjà dans `main` ; vérifier que `git log --oneline origin/main..HEAD` ne
      montre plus que les siens.
      Conflit de rebase : s'arrêter et montrer.
-     Un conflit de rebase limité à `docs/commits/` se résout avec `pages.py sync`.
+     Un conflit de rebase limité à `docs/commits/` se résout avec `pages.py sync`, qui refait
+     l'index et les liens, puis `git add docs/commits` et `git rebase --continue`.
 
 2. **Vérifier les pages**, après le rebase et avant tout push :
 
@@ -148,8 +150,10 @@ le découpage soumis à validation.
    ~/.claude/skills/explain-changes/scripts/pages.py check   # code 1 : on ne pousse pas
    ```
 
-   « sans page » : l'écrire (étape 4). « hash périmé » : le rebase a changé les hash ; lancer
-   `pages.py sync`, relire les pages qu'il signale, committer `docs/commits/`, et revérifier.
+   « sans page » : l'écrire (étape 4) ; pour un commit plus ancien que le dernier,
+   `git rebase origin/main --exec "<pages.py> add <textes.md>"`. « page périmée » : le commit a
+   changé depuis sa page ; `pages.py sync` la met à jour dans le commit, puis la relire. Les deux
+   réécrivent des commits : branche **déjà poussée**, demander avant le force-push.
 
 3. Pousser, en filtrant la sortie (`2>&1 | grep -E 'merge_requests|->|error|rejected'`) :
    - sans CI (défaut) : `git push -u -o ci.skip origin <branche>` ;
